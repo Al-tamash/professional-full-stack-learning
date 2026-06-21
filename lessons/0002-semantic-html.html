@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 2: Semantic HTML — Building Meaningful Pages</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/quiz.js" defer></script>
+  <script src="../assets/fill-blank.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="lesson-phase">Phase 1 — HTML</span>
+      <div class="lesson-meta">Lesson 0002 • Beginner</div>
+      <h1>Semantic HTML</h1>
+      <p>Stop using <code>&lt;div&gt;</code> for everything. Learn the HTML tags that tell the browser (and Google) <em>what</em> your content actually means.</p>
+    </header>
+
+    <main>
+      <h2>1. What Does "Semantic" Mean?</h2>
+      <p><strong>Semantic</strong> = "relating to meaning." In HTML, <strong>semantic tags</strong> are elements that clearly describe their purpose to both the browser and the developer reading the code.</p>
+
+      <p>Compare these two approaches:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">❌ non-semantic.html</span>
+        </div>
+        <pre><code><span class="syn-tag">&lt;div</span> <span class="syn-attr">id</span>=<span class="syn-str">"header"</span><span class="syn-tag">&gt;</span>
+  <span class="syn-tag">&lt;div</span> <span class="syn-attr">id</span>=<span class="syn-str">"nav"</span><span class="syn-tag">&gt;</span> ... <span class="syn-tag">&lt;/div&gt;</span>
+<span class="syn-tag">&lt;/div&gt;</span>
+<span class="syn-tag">&lt;div</span> <span class="syn-attr">id</span>=<span class="syn-str">"main-content"</span><span class="syn-tag">&gt;</span>
+  <span class="syn-tag">&lt;div</span> <span class="syn-attr">class</span>=<span class="syn-str">"article"</span><span class="syn-tag">&gt;</span> ... <span class="syn-tag">&lt;/div&gt;</span>
+<span class="syn-tag">&lt;/div&gt;</span>
+<span class="syn-tag">&lt;div</span> <span class="syn-attr">id</span>=<span class="syn-str">"footer"</span><span class="syn-tag">&gt;</span> ... <span class="syn-tag">&lt;/div&gt;</span></code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">✅ semantic.html</span>
+        </div>
+        <pre><code><span class="syn-tag">&lt;header&gt;</span>
+  <span class="syn-tag">&lt;nav&gt;</span> ... <span class="syn-tag">&lt;/nav&gt;</span>
+<span class="syn-tag">&lt;/header&gt;</span>
+<span class="syn-tag">&lt;main&gt;</span>
+  <span class="syn-tag">&lt;article&gt;</span> ... <span class="syn-tag">&lt;/article&gt;</span>
+<span class="syn-tag">&lt;/main&gt;</span>
+<span class="syn-tag">&lt;footer&gt;</span> ... <span class="syn-tag">&lt;/footer&gt;</span></code></pre>
+      </div>
+
+      <p>Both produce the same visual result. But the semantic version is:</p>
+      <ul>
+        <li><strong>Readable</strong> — any developer can instantly understand the page layout</li>
+        <li><strong>Accessible</strong> — screen readers for blind users can navigate by sections</li>
+        <li><strong>SEO-friendly</strong> — Google understands your content structure better, which helps your page rank higher</li>
+      </ul>
+
+      <p><a href="https://developer.mozilla.org/en-US/docs/Glossary/Semantics#semantics_in_html" target="_blank">Source: MDN — Semantics in HTML</a></p>
+
+      <div class="key-concept">
+        <h4>Key Insight</h4>
+        <p>Professional developers <em>always</em> use semantic HTML. Using <code>&lt;div&gt;</code> for everything is the hallmark of someone who learned from outdated tutorials. When you go to a job interview, clean semantic HTML signals that you know what you're doing.</p>
+      </div>
+
+      <h2>2. The Semantic Page Layout</h2>
+      <p>Here is the standard layout that almost every professional website uses. Memorize this structure — you'll use it in <em>every project</em> you build:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">semantic-layout.html</span>
+        </div>
+        <pre><code><span class="syn-tag">&lt;body&gt;</span>
+
+  <span class="syn-tag">&lt;header&gt;</span>
+    <span class="syn-cmt">&lt;!-- Site logo, site name, navigation --&gt;</span>
+    <span class="syn-tag">&lt;nav&gt;</span>
+      <span class="syn-cmt">&lt;!-- Navigation links go here --&gt;</span>
+    <span class="syn-tag">&lt;/nav&gt;</span>
+  <span class="syn-tag">&lt;/header&gt;</span>
+
+  <span class="syn-tag">&lt;main&gt;</span>
+    <span class="syn-cmt">&lt;!-- The primary content of the page --&gt;</span>
+
+    <span class="syn-tag">&lt;section&gt;</span>
+      <span class="syn-cmt">&lt;!-- A thematic grouping of content --&gt;</span>
+    <span class="syn-tag">&lt;/section&gt;</span>
+
+    <span class="syn-tag">&lt;article&gt;</span>
+      <span class="syn-cmt">&lt;!-- A self-contained piece (blog post, product card) --&gt;</span>
+    <span class="syn-tag">&lt;/article&gt;</span>
+
+  <span class="syn-tag">&lt;/main&gt;</span>
+
+  <span class="syn-tag">&lt;aside&gt;</span>
+    <span class="syn-cmt">&lt;!-- Sidebar content (related links, ads) --&gt;</span>
+  <span class="syn-tag">&lt;/aside&gt;</span>
+
+  <span class="syn-tag">&lt;footer&gt;</span>
+    <span class="syn-cmt">&lt;!-- Copyright, contact info, social links --&gt;</span>
+  <span class="syn-tag">&lt;/footer&gt;</span>
+
+<span class="syn-tag">&lt;/body&gt;</span></code></pre>
+      </div>
+
+      <h2>3. Each Semantic Tag Explained</h2>
+
+      <div class="vocabulary-box">
+        <h4>Semantic Elements Glossary</h4>
+        <div class="vocabulary-grid">
+          <div class="vocabulary-item">
+            <span class="word">&lt;header&gt;</span>
+            <div class="meaning">Introductory content — logo, site name, and navigation. Usually at the top of every page.</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">&lt;nav&gt;</span>
+            <div class="meaning">Navigation links. Tells screen readers: "This is a menu." Nest it inside <code>&lt;header&gt;</code> typically.</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">&lt;main&gt;</span>
+            <div class="meaning">The primary, unique content of the page. There must be only <strong>one</strong> <code>&lt;main&gt;</code> per page.</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">&lt;section&gt;</span>
+            <div class="meaning">A thematic group of related content. Think: "About Us" section, "Features" section, "Pricing" section.</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">&lt;article&gt;</span>
+            <div class="meaning">A self-contained, independently distributable piece of content. Think: blog post, product card, news story.</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">&lt;aside&gt;</span>
+            <div class="meaning">Content tangentially related to the main content — sidebars, pull quotes, related links.</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">&lt;footer&gt;</span>
+            <div class="meaning">Closing content — copyright notice, contact info, social media links. Usually at the bottom.</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">&lt;figure&gt; + &lt;figcaption&gt;</span>
+            <div class="meaning">An image (or diagram) with a caption. Better than a bare <code>&lt;img&gt;</code> because it groups the image with its description.</div>
+          </div>
+        </div>
+      </div>
+
+      <h2>4. Section vs. Article vs. Div — When to Use What</h2>
+      <p>This is the most common point of confusion for beginners. Here's the decision rule:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Question to Ask</th>
+            <th>If YES, Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Could this content be syndicated independently (e.g., posted on another site)?</td>
+            <td><code>&lt;article&gt;</code></td>
+          </tr>
+          <tr>
+            <td>Is this a thematic group with a heading (e.g., "Features", "Pricing")?</td>
+            <td><code>&lt;section&gt;</code></td>
+          </tr>
+          <tr>
+            <td>Does this grouping have no semantic meaning — it's purely for styling?</td>
+            <td><code>&lt;div&gt;</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout tip">
+        <strong>💡 Rule of Thumb</strong>
+        If you're about to write <code>&lt;div&gt;</code>, pause and ask: "Is there a semantic tag that describes what this content <em>is</em>?" If yes, use the semantic tag. If it's purely a styling wrapper, <code>&lt;div&gt;</code> is fine.
+      </div>
+
+      <h2>5. The &lt;title&gt; Tag — Why It Matters More Than You Think</h2>
+      <p>In your Lesson 1 practice, you used <code>&lt;title&gt;Document&lt;/title&gt;</code> — the VS Code default. Here's why that matters:</p>
+
+      <ul>
+        <li><strong>Browser tab:</strong> The title is what users see in the browser tab. "Document" tells them nothing.</li>
+        <li><strong>Google Search:</strong> The <code>&lt;title&gt;</code> is the blue clickable link in Google results. A good title = more clicks.</li>
+        <li><strong>Bookmarks:</strong> When someone bookmarks your page, the title becomes the bookmark name.</li>
+      </ul>
+
+      <p><strong>Good titles are:</strong> Descriptive, concise (50-60 characters), and include your most important keyword. Examples:</p>
+      <ul>
+        <li><code>&lt;title&gt;Altamash — Full Stack Developer Portfolio&lt;/title&gt;</code></li>
+        <li><code>&lt;title&gt;About Us | The Nawaab's Restaurant&lt;/title&gt;</code></li>
+        <li><code>&lt;title&gt;How to Build a REST API with Node.js — Tutorial&lt;/title&gt;</code></li>
+      </ul>
+
+      <p><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/title" target="_blank">Source: MDN — The &lt;title&gt; element</a></p>
+
+      <h2>6. Real-World Example: A Portfolio Page</h2>
+      <p>Here's a complete, semantic HTML page for a developer portfolio. Study the structure — every tag has a reason.</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">portfolio.html</span>
+        </div>
+        <pre><code><span class="syn-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="syn-tag">&lt;html</span> <span class="syn-attr">lang</span>=<span class="syn-str">"en"</span><span class="syn-tag">&gt;</span>
+<span class="syn-tag">&lt;head&gt;</span>
+  <span class="syn-tag">&lt;meta</span> <span class="syn-attr">charset</span>=<span class="syn-str">"UTF-8"</span><span class="syn-tag">&gt;</span>
+  <span class="syn-tag">&lt;meta</span> <span class="syn-attr">name</span>=<span class="syn-str">"viewport"</span> <span class="syn-attr">content</span>=<span class="syn-str">"width=device-width, initial-scale=1.0"</span><span class="syn-tag">&gt;</span>
+  <span class="syn-tag">&lt;title&gt;</span>Altamash — Full Stack Developer<span class="syn-tag">&lt;/title&gt;</span>
+<span class="syn-tag">&lt;/head&gt;</span>
+<span class="syn-tag">&lt;body&gt;</span>
+
+  <span class="syn-tag">&lt;header&gt;</span>
+    <span class="syn-tag">&lt;h1&gt;</span>Altamash<span class="syn-tag">&lt;/h1&gt;</span>
+    <span class="syn-tag">&lt;nav&gt;</span>
+      <span class="syn-tag">&lt;a</span> <span class="syn-attr">href</span>=<span class="syn-str">"#about"</span><span class="syn-tag">&gt;</span>About<span class="syn-tag">&lt;/a&gt;</span>
+      <span class="syn-tag">&lt;a</span> <span class="syn-attr">href</span>=<span class="syn-str">"#skills"</span><span class="syn-tag">&gt;</span>Skills<span class="syn-tag">&lt;/a&gt;</span>
+      <span class="syn-tag">&lt;a</span> <span class="syn-attr">href</span>=<span class="syn-str">"#projects"</span><span class="syn-tag">&gt;</span>Projects<span class="syn-tag">&lt;/a&gt;</span>
+      <span class="syn-tag">&lt;a</span> <span class="syn-attr">href</span>=<span class="syn-str">"#contact"</span><span class="syn-tag">&gt;</span>Contact<span class="syn-tag">&lt;/a&gt;</span>
+    <span class="syn-tag">&lt;/nav&gt;</span>
+  <span class="syn-tag">&lt;/header&gt;</span>
+
+  <span class="syn-tag">&lt;main&gt;</span>
+
+    <span class="syn-tag">&lt;section</span> <span class="syn-attr">id</span>=<span class="syn-str">"about"</span><span class="syn-tag">&gt;</span>
+      <span class="syn-tag">&lt;h2&gt;</span>About Me<span class="syn-tag">&lt;/h2&gt;</span>
+      <span class="syn-tag">&lt;p&gt;</span>I am a full stack developer learning to build
+        modern web applications.<span class="syn-tag">&lt;/p&gt;</span>
+    <span class="syn-tag">&lt;/section&gt;</span>
+
+    <span class="syn-tag">&lt;section</span> <span class="syn-attr">id</span>=<span class="syn-str">"skills"</span><span class="syn-tag">&gt;</span>
+      <span class="syn-tag">&lt;h2&gt;</span>Skills<span class="syn-tag">&lt;/h2&gt;</span>
+      <span class="syn-tag">&lt;ul&gt;</span>
+        <span class="syn-tag">&lt;li&gt;</span>HTML &amp; CSS<span class="syn-tag">&lt;/li&gt;</span>
+        <span class="syn-tag">&lt;li&gt;</span>JavaScript<span class="syn-tag">&lt;/li&gt;</span>
+        <span class="syn-tag">&lt;li&gt;</span>React &amp; Next.js<span class="syn-tag">&lt;/li&gt;</span>
+      <span class="syn-tag">&lt;/ul&gt;</span>
+    <span class="syn-tag">&lt;/section&gt;</span>
+
+    <span class="syn-tag">&lt;section</span> <span class="syn-attr">id</span>=<span class="syn-str">"projects"</span><span class="syn-tag">&gt;</span>
+      <span class="syn-tag">&lt;h2&gt;</span>Projects<span class="syn-tag">&lt;/h2&gt;</span>
+      <span class="syn-tag">&lt;article&gt;</span>
+        <span class="syn-tag">&lt;h3&gt;</span>The Nawaab's Restaurant<span class="syn-tag">&lt;/h3&gt;</span>
+        <span class="syn-tag">&lt;p&gt;</span>A premium restaurant website built with
+          Next.js and Tailwind CSS.<span class="syn-tag">&lt;/p&gt;</span>
+      <span class="syn-tag">&lt;/article&gt;</span>
+    <span class="syn-tag">&lt;/section&gt;</span>
+
+    <span class="syn-tag">&lt;section</span> <span class="syn-attr">id</span>=<span class="syn-str">"contact"</span><span class="syn-tag">&gt;</span>
+      <span class="syn-tag">&lt;h2&gt;</span>Contact<span class="syn-tag">&lt;/h2&gt;</span>
+      <span class="syn-tag">&lt;p&gt;</span>Email: <span class="syn-tag">&lt;a</span> <span class="syn-attr">href</span>=<span class="syn-str">"mailto:hello@example.com"</span><span class="syn-tag">&gt;</span>hello@example.com<span class="syn-tag">&lt;/a&gt;&lt;/p&gt;</span>
+    <span class="syn-tag">&lt;/section&gt;</span>
+
+  <span class="syn-tag">&lt;/main&gt;</span>
+
+  <span class="syn-tag">&lt;footer&gt;</span>
+    <span class="syn-tag">&lt;p&gt;</span>&amp;copy; 2026 Altamash. All rights reserved.<span class="syn-tag">&lt;/p&gt;</span>
+  <span class="syn-tag">&lt;/footer&gt;</span>
+
+<span class="syn-tag">&lt;/body&gt;</span>
+<span class="syn-tag">&lt;/html&gt;</span></code></pre>
+      </div>
+
+      <p>Notice how reading this code, you immediately understand the page layout — even without seeing it in a browser. That's the power of semantic HTML.</p>
+
+      <!-- ==================== PRACTICE ZONE ==================== -->
+      <div class="practice-zone">
+        <h3>Interactive Practice Zone</h3>
+        <p>Test your understanding of semantic HTML elements.</p>
+
+        <!-- Progress Bar -->
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill"></div>
+        </div>
+
+        <!-- Question 1 -->
+        <div class="quiz-step">
+          <div class="quiz-question">Question 1: Which semantic tag should wrap the main navigation links of a website?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="false">&lt;div class="nav"&gt;</button>
+            <button class="quiz-option" data-correct="true">&lt;nav&gt;</button>
+            <button class="quiz-option" data-correct="false">&lt;menu&gt;</button>
+          </div>
+          <div class="quiz-feedback" 
+               data-correct-text="Correct! <nav> is the semantic element specifically designed for navigation links. Screen readers use it to let users jump directly to the menu."
+               data-incorrect-text="Not quite. <nav> is the correct semantic element for navigation. Using <div class='nav'> works visually but provides no meaning to browsers or screen readers.">
+          </div>
+          <button class="quiz-next-btn">Next Question →</button>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="quiz-step">
+          <div class="quiz-question">Question 2: How many &lt;main&gt; elements are allowed on a single HTML page?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="false">As many as you want</button>
+            <button class="quiz-option" data-correct="true">Exactly one</button>
+            <button class="quiz-option" data-correct="false">Exactly two</button>
+          </div>
+          <div class="quiz-feedback" 
+               data-correct-text="Correct! There must be exactly ONE <main> per page. It represents the primary, unique content — the content that makes this page different from every other page on the site."
+               data-incorrect-text="Not quite. The HTML spec requires exactly one <main> element per page. It should wrap the unique content of the page.">
+          </div>
+          <button class="quiz-next-btn">Next Question →</button>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="quiz-step">
+          <div class="quiz-question">Question 3: You want to group an "About Us" section with a heading. Which tag fits best?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="false">&lt;article&gt;</button>
+            <button class="quiz-option" data-correct="false">&lt;div&gt;</button>
+            <button class="quiz-option" data-correct="true">&lt;section&gt;</button>
+          </div>
+          <div class="quiz-feedback" 
+               data-correct-text="Correct! <section> is for thematic groupings of content that have a heading. 'About Us' is a themed section of a page, not a standalone distributable piece (which would be <article>)."
+               data-incorrect-text="Not quite. <section> is the right choice for themed content groups like 'About Us'. <article> is for standalone content (blog posts). <div> has no semantic meaning.">
+          </div>
+          <button class="quiz-next-btn">Next Question →</button>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="quiz-step">
+          <div class="quiz-question">Question 4: A blog post that could be shared on its own should be wrapped in:</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="true">&lt;article&gt;</button>
+            <button class="quiz-option" data-correct="false">&lt;section&gt;</button>
+            <button class="quiz-option" data-correct="false">&lt;aside&gt;</button>
+          </div>
+          <div class="quiz-feedback" 
+               data-correct-text="Correct! <article> represents self-contained content that makes sense independently — blog posts, product cards, news stories, comments."
+               data-incorrect-text="Not quite. <article> is the right choice. The test is: 'Could this content be syndicated or shared independently?' If yes → <article>.">
+          </div>
+          <button class="quiz-next-btn">Next Question →</button>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="quiz-step">
+          <div class="quiz-question">Question 5: Why should you avoid using &lt;div&gt; for everything?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="false">&lt;div&gt; makes pages load slower</button>
+            <button class="quiz-option" data-correct="false">&lt;div&gt; is deprecated in HTML5</button>
+            <button class="quiz-option" data-correct="true">&lt;div&gt; carries no semantic meaning, hurting accessibility and SEO</button>
+          </div>
+          <div class="quiz-feedback" 
+               data-correct-text="Correct! <div> is not deprecated and doesn't affect performance. The problem is that it tells browsers, screen readers, and search engines NOTHING about what the content is. Semantic tags solve this."
+               data-incorrect-text="Not quite. <div> is NOT deprecated and doesn't cause performance issues. The real problem is that <div> has zero semantic meaning — screen readers and search engines can't understand your page structure.">
+          </div>
+          <button class="quiz-next-btn">Show Results →</button>
+        </div>
+
+        <!-- Results Card -->
+        <div class="quiz-step quiz-results-card">
+          <div class="quiz-score-circle">
+            <span class="quiz-score-display">0</span>/<span class="quiz-total-questions-display">5</span>
+          </div>
+          <h4 class="quiz-feedback-heading" style="margin-bottom: 0.5rem; font-size: 1.3rem;">Quiz Completed!</h4>
+          <p>Come back and retry this quiz tomorrow — spaced repetition builds permanent knowledge.</p>
+          <button class="quiz-retry-btn">Retry Quiz</button>
+        </div>
+      </div>
+
+      <!-- ==================== BUILD CHALLENGE ==================== -->
+      <h2>7. Build Challenge: Your Portfolio Page</h2>
+      <p>This is the important part. Create a new file and build a <strong>semantic portfolio page</strong>. Here's exactly what to include:</p>
+
+      <ol>
+        <li>Create a file called <code>practices/lesson2-portfolio.html</code></li>
+        <li>Use the full HTML5 document structure (from Lesson 1 — type it from memory)</li>
+        <li>Give it a <strong>proper</strong> <code>&lt;title&gt;</code> (not "Document"!)</li>
+        <li>Build this structure using <strong>only semantic tags</strong>:
+          <ul>
+            <li><code>&lt;header&gt;</code> with your name in an <code>&lt;h1&gt;</code> and a <code>&lt;nav&gt;</code> with 3-4 links</li>
+            <li><code>&lt;main&gt;</code> containing:
+              <ul>
+                <li>An "About Me" <code>&lt;section&gt;</code></li>
+                <li>A "Skills" <code>&lt;section&gt;</code> with a list</li>
+                <li>A "Projects" <code>&lt;section&gt;</code> with at least one <code>&lt;article&gt;</code> inside</li>
+              </ul>
+            </li>
+            <li><code>&lt;footer&gt;</code> with a copyright line</li>
+          </ul>
+        </li>
+        <li>Open it in your browser and check that it renders correctly</li>
+      </ol>
+
+      <div class="callout warning">
+        <strong>⚠️ The Real Test</strong>
+        Do NOT copy the example code from Section 6 above. Type it yourself from understanding. If you get stuck, re-read the semantic elements glossary, then try again. Struggling is how your brain forms durable memory.
+      </div>
+
+      <p><strong>Primary Source:</strong> For a deeper dive into every semantic element, read <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element#content_sectioning" target="_blank">MDN: Content Sectioning Elements</a>.</p>
+
+      <p><em>Finished the build? Stuck on something? Come back and show me your code — I'll review it and tell you what's next.</em></p>
+    </main>
+
+    <footer class="navigation-footer">
+      <a href="0001-your-first-web-page.html">← Lesson 1: Your First Web Page</a>
+      <a href="0003-html-forms-and-tables.html">Lesson 3: Forms & Tables →</a>
+    </footer>
+  </div>
+</body>
+</html>

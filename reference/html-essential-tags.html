@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reference: HTML Essential Tags</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    /* Reference-specific: tighter layout for quick scanning */
+    .ref-section { margin-bottom: 2.5rem; }
+    .ref-section h3 { 
+      color: var(--accent); 
+      border-bottom: 1px solid var(--border); 
+      padding-bottom: 0.4rem;
+    }
+    table code { font-size: 0.85rem; }
+    .ref-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .ref-badge.self-closing {
+      background: var(--warning-soft);
+      color: #b8860b;
+      border: 1px solid var(--warning);
+    }
+    .ref-badge.block {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .ref-badge.inline {
+      background: var(--success-soft);
+      color: #217a31;
+      border: 1px solid var(--success);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="lesson-meta">Reference Document</div>
+      <h1>HTML Essential Tags</h1>
+      <p>A quick-reference cheat sheet of the most commonly used HTML tags. Print this out or keep it open in a tab while you code.</p>
+    </header>
+
+    <main>
+      <div class="ref-section">
+        <h3>Document Structure</h3>
+        <table>
+          <thead>
+            <tr><th>Tag</th><th>Purpose</th><th>Required?</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>&lt;!DOCTYPE html&gt;</code></td>
+              <td>Declares HTML5 document type</td>
+              <td>Yes — always line 1</td>
+            </tr>
+            <tr>
+              <td><code>&lt;html&gt;</code></td>
+              <td>Root element. Use <code>lang="en"</code> attribute</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td><code>&lt;head&gt;</code></td>
+              <td>Contains metadata (title, charset, CSS links)</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td><code>&lt;body&gt;</code></td>
+              <td>Contains all visible page content</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td><code>&lt;meta&gt;</code> <span class="ref-badge self-closing">self-closing</span></td>
+              <td>Page metadata (charset, viewport, description)</td>
+              <td>Yes (charset + viewport minimum)</td>
+            </tr>
+            <tr>
+              <td><code>&lt;title&gt;</code></td>
+              <td>Browser tab text. Critical for SEO</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td><code>&lt;link&gt;</code> <span class="ref-badge self-closing">self-closing</span></td>
+              <td>Links external resources (CSS files, favicons)</td>
+              <td>When needed</td>
+            </tr>
+            <tr>
+              <td><code>&lt;script&gt;</code></td>
+              <td>Embeds or links JavaScript files</td>
+              <td>When needed</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ref-section">
+        <h3>Text Content</h3>
+        <table>
+          <thead>
+            <tr><th>Tag</th><th>Purpose</th><th>Type</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>&lt;h1&gt;</code> – <code>&lt;h6&gt;</code></td>
+              <td>Headings. h1 = most important, h6 = least</td>
+              <td><span class="ref-badge block">block</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;p&gt;</code></td>
+              <td>Paragraph</td>
+              <td><span class="ref-badge block">block</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;strong&gt;</code></td>
+              <td>Bold / strong importance</td>
+              <td><span class="ref-badge inline">inline</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;em&gt;</code></td>
+              <td>Italic / emphasis</td>
+              <td><span class="ref-badge inline">inline</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;br&gt;</code> <span class="ref-badge self-closing">self-closing</span></td>
+              <td>Line break</td>
+              <td><span class="ref-badge inline">inline</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;hr&gt;</code> <span class="ref-badge self-closing">self-closing</span></td>
+              <td>Horizontal rule (divider line)</td>
+              <td><span class="ref-badge block">block</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;blockquote&gt;</code></td>
+              <td>Block quotation</td>
+              <td><span class="ref-badge block">block</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;code&gt;</code></td>
+              <td>Inline code snippet</td>
+              <td><span class="ref-badge inline">inline</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;pre&gt;</code></td>
+              <td>Preformatted text (preserves whitespace)</td>
+              <td><span class="ref-badge block">block</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ref-section">
+        <h3>Links & Media</h3>
+        <table>
+          <thead>
+            <tr><th>Tag</th><th>Key Attributes</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>&lt;a&gt;</code></td>
+              <td><code>href</code>, <code>target</code></td>
+              <td><code>&lt;a href="url" target="_blank"&gt;Link&lt;/a&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>&lt;img&gt;</code> <span class="ref-badge self-closing">self-closing</span></td>
+              <td><code>src</code>, <code>alt</code> (required!)</td>
+              <td><code>&lt;img src="pic.jpg" alt="description"&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>&lt;video&gt;</code></td>
+              <td><code>src</code>, <code>controls</code></td>
+              <td><code>&lt;video src="vid.mp4" controls&gt;&lt;/video&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>&lt;audio&gt;</code></td>
+              <td><code>src</code>, <code>controls</code></td>
+              <td><code>&lt;audio src="song.mp3" controls&gt;&lt;/audio&gt;</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ref-section">
+        <h3>Lists</h3>
+        <table>
+          <thead>
+            <tr><th>Tag</th><th>Purpose</th><th>Contains</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>&lt;ul&gt;</code></td>
+              <td>Unordered list (bullet points)</td>
+              <td><code>&lt;li&gt;</code> items</td>
+            </tr>
+            <tr>
+              <td><code>&lt;ol&gt;</code></td>
+              <td>Ordered list (numbered)</td>
+              <td><code>&lt;li&gt;</code> items</td>
+            </tr>
+            <tr>
+              <td><code>&lt;li&gt;</code></td>
+              <td>List item</td>
+              <td>Text or other elements</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ref-section">
+        <h3>Containers (Grouping)</h3>
+        <table>
+          <thead>
+            <tr><th>Tag</th><th>Purpose</th><th>Type</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>&lt;div&gt;</code></td>
+              <td>Generic block container (no semantic meaning)</td>
+              <td><span class="ref-badge block">block</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;span&gt;</code></td>
+              <td>Generic inline container (no semantic meaning)</td>
+              <td><span class="ref-badge inline">inline</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="key-concept">
+        <h4>Block vs. Inline</h4>
+        <p><strong>Block</strong> elements take up the full width available and start on a new line (<code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>).</p>
+        <p><strong>Inline</strong> elements only take up as much width as they need and don't break the line (<code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;strong&gt;</code>).</p>
+      </div>
+
+      <p><em>Source: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element" target="_blank">MDN: HTML Element Reference</a></em></p>
+    </main>
+
+    <footer class="navigation-footer">
+      <a href="../lessons/0001-your-first-web-page.html">← Back to Lesson 1</a>
+      <span></span>
+    </footer>
+  </div>
+</body>
+</html>

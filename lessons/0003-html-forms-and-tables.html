@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 3: HTML Forms &amp; Tables — Collecting Data, Displaying Data</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/quiz.js" defer></script>
+  <script src="../assets/fill-blank.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="lesson-phase">Phase 1 — HTML</span>
+      <div class="lesson-meta">Lesson 0003 • Beginner</div>
+      <h1>HTML Forms &amp; Tables</h1>
+      <p>Every web app you'll ever build needs forms to <em>collect</em> data and tables to <em>display</em> it. This lesson teaches you both — and makes you dangerous enough to build a real contact page.</p>
+    </header>
+
+    <main>
+      <!-- ==================== PART 1: FORMS ==================== -->
+      <h2>1. Why Forms Matter</h2>
+      <p>Without forms, the web is a one-way street — users can only <em>read</em>. Forms turn visitors into participants: login screens, contact forms, search bars, checkout flows, newsletter sign-ups. Every SaaS product you'll build starts with a <code>&lt;form&gt;</code>.</p>
+
+      <p>When a user submits a form, the browser bundles all the input values and sends them to a server. You'll learn the server side later (Node.js + Express), but for now, focus on the HTML structure.</p>
+
+      <p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Your_first_form" target="_blank">Source: MDN — Your First Form</a></p>
+
+      <h2>2. The &lt;form&gt; Element</h2>
+      <p>A form is a container. Every input, label, and button lives inside it. The two essential attributes are:</p>
+
+      <div class="vocabulary-box">
+        <h4>Form Attributes</h4>
+        <div class="vocabulary-grid">
+          <div class="vocabulary-item">
+            <span class="word">action</span>
+            <div class="meaning">The URL where form data gets sent when submitted. Example: <code>action="/api/contact"</code></div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">method</span>
+            <div class="meaning"><code>GET</code> = data in URL (search queries). <code>POST</code> = data in request body (passwords, form submissions). Default is GET.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">basic-form.html</span>
+        </div>
+        <pre><code><span class="syn-tag">&lt;form</span> <span class="syn-attr">action</span>=<span class="syn-str">"/api/contact"</span> <span class="syn-attr">method</span>=<span class="syn-str">"POST"</span><span class="syn-tag">&gt;</span>
+  <span class="syn-cmt">&lt;!-- inputs go here --&gt;</span>
+<span class="syn-tag">&lt;/form&gt;</span></code></pre>
+      </div>
+
+      <h2>3. Inputs &amp; Labels — The Core Duo</h2>
+      <p>An <code>&lt;input&gt;</code> alone is a mystery box. Users don't know what to type. A <code>&lt;label&gt;</code> tells them. <strong>Always pair them.</strong></p>
+
+      <div class="key-concept">
+        <h4>The Label-Input Connection</h4>
+        <p>The <code>for</code> attribute on a <code>&lt;label&gt;</code> must match the <code>id</code> on the <code>&lt;input&gt;</code>. This does three things: (1) clicking the label focuses the input, (2) screen readers announce the label when the input is focused, (3) it's a <strong>legal accessibility requirement</strong> for professional websites.</p>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">label-input.html</span>
+        </div>
+        <pre><code><span class="syn-tag">&lt;label</span> <span class="syn-attr">for</span>=<span class="syn-str">"user-name"</span><span class="syn-tag">&gt;</span>Full Name<span class="syn-tag">&lt;/label&gt;</span>
+<span class="syn-tag">&lt;input</span> <span class="syn-attr">type</span>=<span class="syn-str">"text"</span> <span class="syn-attr">id</span>=<span class="syn-str">"user-name"</span> <span class="syn-attr">name</span>=<span class="syn-str">"name"</span><span class="syn-tag">&gt;</span></code></pre>
+      </div>
+
+      <div class="callout tip">
+        <strong>💡 The <code>name</code> Attribute</strong>
+        The <code>name</code> is what the server receives as the key. If <code>name="email"</code> and the user types <code>hello@example.com</code>, the server gets <code>{ email: "hello@example.com" }</code>. No <code>name</code> = the input's value is never sent.
+      </div>
+
+      <h2>4. Common Input Types</h2>
+      <p>The <code>type</code> attribute changes the input's behavior, keyboard, and validation. Memorize these — you'll use them constantly:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>What It Does</th>
+            <th>Mobile Keyboard</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>text</code></td>
+            <td>Single-line text (names, usernames)</td>
+            <td>Standard keyboard</td>
+          </tr>
+          <tr>
+            <td><code>email</code></td>
+            <td>Validates email format, shows @ key</td>
+            <td>Email keyboard</td>
+          </tr>
+          <tr>
+            <td><code>password</code></td>
+            <td>Hides characters with dots</td>
+            <td>Standard keyboard</td>
+          </tr>
+          <tr>
+            <td><code>number</code></td>
+            <td>Only accepts numbers, shows +/- spinners</td>
+            <td>Numeric keypad</td>
+          </tr>
+          <tr>
+            <td><code>tel</code></td>
+            <td>Phone number (no validation, but right keyboard)</td>
+            <td>Phone keypad</td>
+          </tr>
+          <tr>
+            <td><code>url</code></td>
+            <td>Validates URL format</td>
+            <td>.com shortcut key</td>
+          </tr>
+          <tr>
+            <td><code>date</code></td>
+            <td>Date picker (browser-native)</td>
+            <td>Date picker UI</td>
+          </tr>
+          <tr>
+            <td><code>checkbox</code></td>
+            <td>Toggle on/off (agree to terms, preferences)</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><code>radio</code></td>
+            <td>Choose ONE from a group (same <code>name</code>)</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><code>submit</code></td>
+            <td>Submits the form</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#input_types" target="_blank">Source: MDN — Input Types (complete list)</a></p>
+
+      <h2>5. Beyond Inputs: &lt;textarea&gt;, &lt;select&gt;, and &lt;button&gt;</h2>
+
+      <div class="vocabulary-box">
+        <h4>Other Form Elements</h4>
+        <div class="vocabulary-grid">
+          <div class="vocabulary-item">
+            <span class="word">&lt;textarea&gt;</span>
+            <div class="meaning">Multi-line text input. Use for messages, descriptions, comments. Has <code>rows</code> and <code>cols</code> attributes.</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">&lt;select&gt; + &lt;option&gt;</span>
+            <div class="meaning">Dropdown menu. Each choice is an <code>&lt;option&gt;</code> inside the <code>&lt;select&gt;</code>.</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">&lt;button&gt;</span>
+            <div class="meaning">Preferred over <code>&lt;input type="submit"&gt;</code>. Can contain text, icons, or HTML. Use <code>type="submit"</code> inside forms.</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">&lt;fieldset&gt; + &lt;legend&gt;</span>
+            <div class="meaning">Groups related inputs visually and semantically. The <code>&lt;legend&gt;</code> is the group's title. Critical for accessibility.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">form-elements.html</span>
+        </div>
+        <pre><code><span class="syn-tag">&lt;form</span> <span class="syn-attr">action</span>=<span class="syn-str">"/api/contact"</span> <span class="syn-attr">method</span>=<span class="syn-str">"POST"</span><span class="syn-tag">&gt;</span>
+
+  <span class="syn-tag">&lt;fieldset&gt;</span>
+    <span class="syn-tag">&lt;legend&gt;</span>Your Details<span class="syn-tag">&lt;/legend&gt;</span>
+
+    <span class="syn-tag">&lt;label</span> <span class="syn-attr">for</span>=<span class="syn-str">"name"</span><span class="syn-tag">&gt;</span>Full Name<span class="syn-tag">&lt;/label&gt;</span>
+    <span class="syn-tag">&lt;input</span> <span class="syn-attr">type</span>=<span class="syn-str">"text"</span> <span class="syn-attr">id</span>=<span class="syn-str">"name"</span> <span class="syn-attr">name</span>=<span class="syn-str">"name"</span> <span class="syn-attr">required</span><span class="syn-tag">&gt;</span>
+
+    <span class="syn-tag">&lt;label</span> <span class="syn-attr">for</span>=<span class="syn-str">"email"</span><span class="syn-tag">&gt;</span>Email Address<span class="syn-tag">&lt;/label&gt;</span>
+    <span class="syn-tag">&lt;input</span> <span class="syn-attr">type</span>=<span class="syn-str">"email"</span> <span class="syn-attr">id</span>=<span class="syn-str">"email"</span> <span class="syn-attr">name</span>=<span class="syn-str">"email"</span> <span class="syn-attr">required</span><span class="syn-tag">&gt;</span>
+  <span class="syn-tag">&lt;/fieldset&gt;</span>
+
+  <span class="syn-tag">&lt;fieldset&gt;</span>
+    <span class="syn-tag">&lt;legend&gt;</span>Your Message<span class="syn-tag">&lt;/legend&gt;</span>
+
+    <span class="syn-tag">&lt;label</span> <span class="syn-attr">for</span>=<span class="syn-str">"subject"</span><span class="syn-tag">&gt;</span>Subject<span class="syn-tag">&lt;/label&gt;</span>
+    <span class="syn-tag">&lt;select</span> <span class="syn-attr">id</span>=<span class="syn-str">"subject"</span> <span class="syn-attr">name</span>=<span class="syn-str">"subject"</span><span class="syn-tag">&gt;</span>
+      <span class="syn-tag">&lt;option</span> <span class="syn-attr">value</span>=<span class="syn-str">""</span><span class="syn-tag">&gt;</span>Select a topic...<span class="syn-tag">&lt;/option&gt;</span>
+      <span class="syn-tag">&lt;option</span> <span class="syn-attr">value</span>=<span class="syn-str">"hire"</span><span class="syn-tag">&gt;</span>Hire Me<span class="syn-tag">&lt;/option&gt;</span>
+      <span class="syn-tag">&lt;option</span> <span class="syn-attr">value</span>=<span class="syn-str">"freelance"</span><span class="syn-tag">&gt;</span>Freelance Project<span class="syn-tag">&lt;/option&gt;</span>
+      <span class="syn-tag">&lt;option</span> <span class="syn-attr">value</span>=<span class="syn-str">"other"</span><span class="syn-tag">&gt;</span>Other<span class="syn-tag">&lt;/option&gt;</span>
+    <span class="syn-tag">&lt;/select&gt;</span>
+
+    <span class="syn-tag">&lt;label</span> <span class="syn-attr">for</span>=<span class="syn-str">"message"</span><span class="syn-tag">&gt;</span>Message<span class="syn-tag">&lt;/label&gt;</span>
+    <span class="syn-tag">&lt;textarea</span> <span class="syn-attr">id</span>=<span class="syn-str">"message"</span> <span class="syn-attr">name</span>=<span class="syn-str">"message"</span> <span class="syn-attr">rows</span>=<span class="syn-str">"5"</span> <span class="syn-attr">placeholder</span>=<span class="syn-str">"Tell me about your project..."</span><span class="syn-tag">&gt;&lt;/textarea&gt;</span>
+  <span class="syn-tag">&lt;/fieldset&gt;</span>
+
+  <span class="syn-tag">&lt;button</span> <span class="syn-attr">type</span>=<span class="syn-str">"submit"</span><span class="syn-tag">&gt;</span>Send Message<span class="syn-tag">&lt;/button&gt;</span>
+
+<span class="syn-tag">&lt;/form&gt;</span></code></pre>
+      </div>
+
+      <h2>6. Validation Attributes — Free Error Checking</h2>
+      <p>HTML gives you built-in validation for free. No JavaScript needed. The browser checks these rules when the user clicks submit:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Attribute</th>
+            <th>What It Does</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>required</code></td>
+            <td>Field cannot be empty</td>
+            <td><code>&lt;input required&gt;</code></td>
+          </tr>
+          <tr>
+            <td><code>minlength</code></td>
+            <td>Minimum character count</td>
+            <td><code>&lt;input minlength="3"&gt;</code></td>
+          </tr>
+          <tr>
+            <td><code>maxlength</code></td>
+            <td>Maximum character count</td>
+            <td><code>&lt;input maxlength="100"&gt;</code></td>
+          </tr>
+          <tr>
+            <td><code>min</code> / <code>max</code></td>
+            <td>Number range limits</td>
+            <td><code>&lt;input type="number" min="1" max="10"&gt;</code></td>
+          </tr>
+          <tr>
+            <td><code>pattern</code></td>
+            <td>Custom regex pattern</td>
+            <td><code>&lt;input pattern="[0-9]{10}"&gt;</code></td>
+          </tr>
+          <tr>
+            <td><code>placeholder</code></td>
+            <td>Hint text (not a substitute for a label!)</td>
+            <td><code>&lt;input placeholder="e.g. John"&gt;</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout warning">
+        <strong>⚠️ Never Trust Client-Side Validation Alone</strong>
+        HTML validation is a UX convenience — it helps users fix mistakes before submitting. But a malicious user can bypass it trivially (open DevTools → remove the <code>required</code> attribute). You <strong>must always validate on the server too</strong>. You'll learn server-side validation when we reach Node.js + Express.
+      </div>
+
+      <p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation" target="_blank">Source: MDN — Client-Side Form Validation</a></p>
+
+      <!-- ==================== PART 2: TABLES ==================== -->
+      <h2>7. HTML Tables — Displaying Structured Data</h2>
+      <p>Tables are for <strong>tabular data</strong> — anything that belongs in rows and columns: pricing plans, schedules, leaderboards, order histories. They are NOT for page layout (that's what CSS Flexbox and Grid are for — you'll learn those next).</p>
+
+      <div class="key-concept">
+        <h4>When to Use a Table</h4>
+        <p>Ask: "Would this data make sense in a spreadsheet?" If yes → use a <code>&lt;table&gt;</code>. If you're just arranging elements side by side → use CSS, not a table.</p>
+      </div>
+
+      <h2>8. Table Anatomy</h2>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">table-structure.html</span>
+        </div>
+        <pre><code><span class="syn-tag">&lt;table&gt;</span>
+
+  <span class="syn-tag">&lt;thead&gt;</span>
+    <span class="syn-tag">&lt;tr&gt;</span>
+      <span class="syn-tag">&lt;th&gt;</span>Plan<span class="syn-tag">&lt;/th&gt;</span>
+      <span class="syn-tag">&lt;th&gt;</span>Price/month<span class="syn-tag">&lt;/th&gt;</span>
+      <span class="syn-tag">&lt;th&gt;</span>Features<span class="syn-tag">&lt;/th&gt;</span>
+    <span class="syn-tag">&lt;/tr&gt;</span>
+  <span class="syn-tag">&lt;/thead&gt;</span>
+
+  <span class="syn-tag">&lt;tbody&gt;</span>
+    <span class="syn-tag">&lt;tr&gt;</span>
+      <span class="syn-tag">&lt;td&gt;</span>Free<span class="syn-tag">&lt;/td&gt;</span>
+      <span class="syn-tag">&lt;td&gt;</span>$0<span class="syn-tag">&lt;/td&gt;</span>
+      <span class="syn-tag">&lt;td&gt;</span>3 projects, community support<span class="syn-tag">&lt;/td&gt;</span>
+    <span class="syn-tag">&lt;/tr&gt;</span>
+    <span class="syn-tag">&lt;tr&gt;</span>
+      <span class="syn-tag">&lt;td&gt;</span>Pro<span class="syn-tag">&lt;/td&gt;</span>
+      <span class="syn-tag">&lt;td&gt;</span>$19<span class="syn-tag">&lt;/td&gt;</span>
+      <span class="syn-tag">&lt;td&gt;</span>Unlimited projects, priority support<span class="syn-tag">&lt;/td&gt;</span>
+    <span class="syn-tag">&lt;/tr&gt;</span>
+    <span class="syn-tag">&lt;tr&gt;</span>
+      <span class="syn-tag">&lt;td&gt;</span>Enterprise<span class="syn-tag">&lt;/td&gt;</span>
+      <span class="syn-tag">&lt;td&gt;</span>$99<span class="syn-tag">&lt;/td&gt;</span>
+      <span class="syn-tag">&lt;td&gt;</span>Custom solutions, dedicated support<span class="syn-tag">&lt;/td&gt;</span>
+    <span class="syn-tag">&lt;/tr&gt;</span>
+  <span class="syn-tag">&lt;/tbody&gt;</span>
+
+  <span class="syn-tag">&lt;tfoot&gt;</span>
+    <span class="syn-tag">&lt;tr&gt;</span>
+      <span class="syn-tag">&lt;td</span> <span class="syn-attr">colspan</span>=<span class="syn-str">"3"</span><span class="syn-tag">&gt;</span>All plans include a 14-day free trial<span class="syn-tag">&lt;/td&gt;</span>
+    <span class="syn-tag">&lt;/tr&gt;</span>
+  <span class="syn-tag">&lt;/tfoot&gt;</span>
+
+<span class="syn-tag">&lt;/table&gt;</span></code></pre>
+      </div>
+
+      <div class="vocabulary-box">
+        <h4>Table Elements Glossary</h4>
+        <div class="vocabulary-grid">
+          <div class="vocabulary-item">
+            <span class="word">&lt;table&gt;</span>
+            <div class="meaning">The table container. Everything goes inside it.</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">&lt;thead&gt;</span>
+            <div class="meaning">Table head — contains the header row(s). Screen readers use this to announce column names.</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">&lt;tbody&gt;</span>
+            <div class="meaning">Table body — the actual data rows.</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">&lt;tfoot&gt;</span>
+            <div class="meaning">Table foot — summary rows, totals, footnotes.</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">&lt;tr&gt;</span>
+            <div class="meaning">Table row. Contains <code>&lt;th&gt;</code> or <code>&lt;td&gt;</code> cells.</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">&lt;th&gt;</span>
+            <div class="meaning">Table header cell. Bold by default. Use in <code>&lt;thead&gt;</code>. Tells screen readers "this is a column name."</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">&lt;td&gt;</span>
+            <div class="meaning">Table data cell. A regular cell containing data.</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">colspan</span>
+            <div class="meaning">Attribute that makes a cell span multiple columns. Example: <code>colspan="3"</code> merges 3 columns into one wide cell.</div>
+          </div>
+        </div>
+      </div>
+
+      <p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics" target="_blank">Source: MDN — HTML Table Basics</a></p>
+
+      <!-- ==================== PRACTICE ZONE ==================== -->
+      <div class="practice-zone">
+        <h3>Interactive Practice Zone</h3>
+        <p>Test your understanding of forms and tables.</p>
+
+        <!-- Progress Bar -->
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill"></div>
+        </div>
+
+        <!-- Question 1 -->
+        <div class="quiz-step">
+          <div class="quiz-question">Question 1: What attribute connects a <code>&lt;label&gt;</code> to its <code>&lt;input&gt;</code>?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="false">The name attribute on the label</button>
+            <button class="quiz-option" data-correct="true">The for attribute matching the input's id</button>
+            <button class="quiz-option" data-correct="false">The class attribute on both elements</button>
+          </div>
+          <div class="quiz-feedback"
+               data-correct-text="Correct! The label's for attribute must match the input's id. This connects them for accessibility, and clicking the label focuses the input."
+               data-incorrect-text="Not quite. The label's for attribute must match the input's id attribute. This is how they are semantically linked.">
+          </div>
+          <button class="quiz-next-btn">Next Question →</button>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="quiz-step">
+          <div class="quiz-question">Question 2: Which input type shows a date picker in the browser?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="false">type="calendar"</button>
+            <button class="quiz-option" data-correct="false">type="datetime"</button>
+            <button class="quiz-option" data-correct="true">type="date"</button>
+          </div>
+          <div class="quiz-feedback"
+               data-correct-text="Correct! type='date' triggers the browser's built-in date picker. No JavaScript or libraries needed."
+               data-incorrect-text="Not quite. The correct type is 'date'. There's no type='calendar'. (type='datetime' is deprecated — use type='datetime-local' if you need date + time.)">
+          </div>
+          <button class="quiz-next-btn">Next Question →</button>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="quiz-step">
+          <div class="quiz-question">Question 3: What does the <code>required</code> attribute do on an input?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="true">Prevents form submission if the field is empty</button>
+            <button class="quiz-option" data-correct="false">Makes the input field wider on the page</button>
+            <button class="quiz-option" data-correct="false">Sends the field data to the server first</button>
+          </div>
+          <div class="quiz-feedback"
+               data-correct-text="Correct! The browser blocks form submission and shows an error message if a required field is empty. It's free validation — no JavaScript needed."
+               data-incorrect-text="Not quite. 'required' is a validation attribute — it prevents form submission when the field is left empty.">
+          </div>
+          <button class="quiz-next-btn">Next Question →</button>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="quiz-step">
+          <div class="quiz-question">Question 4: In a table, which tag represents a header cell?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="false">&lt;td&gt;</button>
+            <button class="quiz-option" data-correct="true">&lt;th&gt;</button>
+            <button class="quiz-option" data-correct="false">&lt;thead&gt;</button>
+          </div>
+          <div class="quiz-feedback"
+               data-correct-text="Correct! &lt;th&gt; is a table header cell — it's bold by default and tells screen readers it's a column label. &lt;thead&gt; is the section that contains header rows, but &lt;th&gt; is the actual cell."
+               data-incorrect-text="Not quite. &lt;th&gt; = header cell (bold, used in column/row headers). &lt;td&gt; = data cell. &lt;thead&gt; = the section wrapping header rows.">
+          </div>
+          <button class="quiz-next-btn">Next Question →</button>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="quiz-step">
+          <div class="quiz-question">Question 5: What does <code>colspan="3"</code> do on a <code>&lt;td&gt;</code>?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="false">Creates 3 separate cells in the row</button>
+            <button class="quiz-option" data-correct="false">Adds 3 pixels of padding to the cell</button>
+            <button class="quiz-option" data-correct="true">Makes the cell span across 3 columns</button>
+          </div>
+          <div class="quiz-feedback"
+               data-correct-text="Correct! colspan='3' merges the cell across 3 columns. Useful for footnotes, totals rows, or banner messages that span the full table width."
+               data-incorrect-text="Not quite. colspan makes one cell stretch across multiple columns. colspan='3' means the cell occupies the space of 3 normal cells.">
+          </div>
+          <button class="quiz-next-btn">Next Question →</button>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="quiz-step">
+          <div class="quiz-question">Question 6: Why should you NOT use HTML tables for page layout?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="false">Tables are slower to render than divs</button>
+            <button class="quiz-option" data-correct="true">Tables are semantically for data — use CSS Flexbox/Grid for layout</button>
+            <button class="quiz-option" data-correct="false">Tables are deprecated in HTML5</button>
+          </div>
+          <div class="quiz-feedback"
+               data-correct-text="Correct! Tables are NOT deprecated — they're perfect for tabular data. But using them for layout confuses screen readers and search engines. CSS Flexbox and Grid (coming in your next lessons) are the right tools for layout."
+               data-incorrect-text="Not quite. Tables aren't deprecated or slower. The issue is semantic: tables mean 'this is data in rows and columns.' Layout is CSS's job (Flexbox, Grid).">
+          </div>
+          <button class="quiz-next-btn">Show Results →</button>
+        </div>
+
+        <!-- Results Card -->
+        <div class="quiz-step quiz-results-card">
+          <div class="quiz-score-circle">
+            <span class="quiz-score-display">0</span>/<span class="quiz-total-questions-display">6</span>
+          </div>
+          <h4 class="quiz-feedback-heading" style="margin-bottom: 0.5rem; font-size: 1.3rem;">Quiz Completed!</h4>
+          <p>Come back and retry this quiz tomorrow — spaced repetition builds permanent knowledge.</p>
+          <button class="quiz-retry-btn">Retry Quiz</button>
+        </div>
+      </div>
+
+      <!-- ==================== FILL IN THE BLANK ==================== -->
+      <h2>9. Fill in the Blank: Write a Contact Form</h2>
+      <p>Complete this form structure from memory. Each blank is one word or tag name.</p>
+
+      <div class="fill-blank-exercise" data-answers='["form", "POST", "label", "for", "email", "name", "textarea", "button"]'>
+        <div class="fill-blank-line">
+          <span>&lt;</span>
+          <input class="fill-blank-input" data-index="0" placeholder="???">
+          <span>action="/api/contact" method="</span>
+          <input class="fill-blank-input" data-index="1" placeholder="???">
+          <span>"&gt;</span>
+        </div>
+
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;&lt;</span>
+          <input class="fill-blank-input" data-index="2" placeholder="???">
+          <span></span>
+          <input class="fill-blank-input" data-index="3" placeholder="???">
+          <span>="user-email"&gt;Email&lt;/label&gt;</span>
+        </div>
+
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;&lt;input type="</span>
+          <input class="fill-blank-input" data-index="4" placeholder="???">
+          <span>" id="user-email"</span>
+          <input class="fill-blank-input" data-index="5" placeholder="???">
+          <span>="email" required&gt;</span>
+        </div>
+
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;&lt;</span>
+          <input class="fill-blank-input" data-index="6" placeholder="???">
+          <span>name="message" rows="5"&gt;&lt;/textarea&gt;</span>
+        </div>
+
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;&lt;</span>
+          <input class="fill-blank-input" data-index="7" placeholder="???">
+          <span>type="submit"&gt;Send&lt;/button&gt;</span>
+        </div>
+
+        <div class="fill-blank-line">
+          <span>&lt;/form&gt;</span>
+        </div>
+
+        <button class="fill-blank-check-btn">Check Answers</button>
+        <div class="fill-blank-feedback"></div>
+      </div>
+
+      <!-- ==================== BUILD CHALLENGE ==================== -->
+      <h2>10. Build Challenge: Contact Page + Pricing Table</h2>
+      <p>Time to build something real. Create a file that contains <strong>both a contact form and a pricing table</strong>. Here's your spec:</p>
+
+      <ol>
+        <li>Create a file called <code>practices/lesson3-contact-page.html</code></li>
+        <li>Use the semantic HTML structure from Lesson 2 (<code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>)</li>
+        <li>Give it a proper <code>&lt;title&gt;</code></li>
+        <li>In <code>&lt;main&gt;</code>, build <strong>two sections</strong>:
+          <ul>
+            <li><strong>Section 1 — Contact Form</strong> with:
+              <ul>
+                <li>A <code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code> for "Personal Info"</li>
+                <li>Name input (<code>type="text"</code>, <code>required</code>)</li>
+                <li>Email input (<code>type="email"</code>, <code>required</code>)</li>
+                <li>Phone input (<code>type="tel"</code>)</li>
+                <li>A <code>&lt;select&gt;</code> dropdown for the subject</li>
+                <li>A <code>&lt;textarea&gt;</code> for the message</li>
+                <li>A <code>&lt;button type="submit"&gt;</code></li>
+              </ul>
+            </li>
+            <li><strong>Section 2 — Pricing Table</strong> with:
+              <ul>
+                <li>A <code>&lt;table&gt;</code> with <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, and <code>&lt;tfoot&gt;</code></li>
+                <li>At least 3 columns and 3 rows of data</li>
+                <li>A <code>colspan</code> footer row</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>Add <code>required</code> attributes on the must-fill fields</li>
+        <li>Open it in your browser — try submitting the form with empty required fields to see native validation</li>
+      </ol>
+
+      <div class="callout warning">
+        <strong>⚠️ Type From Understanding</strong>
+        Do NOT copy the code examples above. Write it yourself. If you get stuck, re-read the relevant section, close your eyes, recall the structure, then type. The struggle is the learning.
+      </div>
+
+      <p><strong>Primary Source:</strong> Read the complete <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms" target="_blank">MDN: Web Forms Guide</a> for a deeper dive into every form element and its attributes.</p>
+
+      <p><em>Finished the build? Stuck on something? Come back and show me your code — I'll review it and tell you what's next.</em></p>
+    </main>
+
+    <footer class="navigation-footer">
+      <a href="0002-semantic-html.html">← Lesson 2: Semantic HTML</a>
+      <a href="0004-css-foundations.html">Lesson 4: CSS Foundations →</a>
+    </footer>
+  </div>
+</body>
+</html>

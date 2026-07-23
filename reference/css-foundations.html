@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reference: CSS Foundations</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .ref-section { margin-bottom: 2.5rem; }
+    .ref-section h3 { 
+      color: var(--accent); 
+      border-bottom: 1px solid var(--border); 
+      padding-bottom: 0.4rem;
+    }
+    table code { font-size: 0.85rem; }
+    .ref-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .ref-badge.preferred {
+      background: var(--success-soft);
+      color: #217a31;
+      border: 1px solid var(--success);
+    }
+    .ref-badge.avoid {
+      background: var(--error-soft);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+    .ref-badge.default {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .swatch {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      vertical-align: middle;
+      margin-right: 4px;
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="lesson-meta">Reference Document</div>
+      <h1>CSS Foundations</h1>
+      <p>Quick-reference cheat sheet for selectors, the box model, colors, units, typography, and specificity. Keep this open while you style.</p>
+    </header>
+
+    <main>
+      <div class="ref-section">
+        <h3>Selectors</h3>
+        <table>
+          <thead>
+            <tr><th>Selector</th><th>Syntax</th><th>Selects</th><th>Specificity</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Universal</td>
+              <td><code>* { }</code></td>
+              <td>Every element</td>
+              <td>0-0-0</td>
+            </tr>
+            <tr>
+              <td>Element</td>
+              <td><code>p { }</code></td>
+              <td>All <code>&lt;p&gt;</code> tags</td>
+              <td>0-0-1</td>
+            </tr>
+            <tr>
+              <td>Class <span class="ref-badge preferred">preferred</span></td>
+              <td><code>.card { }</code></td>
+              <td>All <code>class="card"</code></td>
+              <td>0-1-0</td>
+            </tr>
+            <tr>
+              <td>ID <span class="ref-badge avoid">avoid for CSS</span></td>
+              <td><code>#hero { }</code></td>
+              <td>The one <code>id="hero"</code></td>
+              <td>1-0-0</td>
+            </tr>
+            <tr>
+              <td>Descendant</td>
+              <td><code>nav a { }</code></td>
+              <td><code>&lt;a&gt;</code> inside <code>&lt;nav&gt;</code></td>
+              <td>sum of parts</td>
+            </tr>
+            <tr>
+              <td>Multiple</td>
+              <td><code>h1, h2 { }</code></td>
+              <td>Both <code>&lt;h1&gt;</code> and <code>&lt;h2&gt;</code></td>
+              <td>each independently</td>
+            </tr>
+            <tr>
+              <td>Chained</td>
+              <td><code>.card.featured { }</code></td>
+              <td>Elements with <em>both</em> classes</td>
+              <td>0-2-0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ref-section">
+        <h3>Box Model</h3>
+        <table>
+          <thead>
+            <tr><th>Layer</th><th>Property</th><th>What It Does</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Content</td>
+              <td><code>width</code>, <code>height</code></td>
+              <td>Size of the content area</td>
+            </tr>
+            <tr>
+              <td>Padding</td>
+              <td><code>padding</code></td>
+              <td>Space inside the border (background fills it)</td>
+            </tr>
+            <tr>
+              <td>Border</td>
+              <td><code>border</code></td>
+              <td>Visible line: <code>width style color</code></td>
+            </tr>
+            <tr>
+              <td>Margin</td>
+              <td><code>margin</code></td>
+              <td>Space outside the border (transparent)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="key-concept" style="margin-top: 1rem;">
+          <h4>Shorthand Patterns</h4>
+          <p>
+            <code>padding: 1rem;</code> → all 4 sides<br>
+            <code>padding: 1rem 2rem;</code> → top/bottom, left/right<br>
+            <code>padding: 1rem 2rem 0.5rem;</code> → top, left/right, bottom<br>
+            <code>padding: 1rem 2rem 0.5rem 0;</code> → top, right, bottom, left (clockwise)
+          </p>
+        </div>
+      </div>
+
+      <div class="ref-section">
+        <h3>Units</h3>
+        <table>
+          <thead>
+            <tr><th>Unit</th><th>Type</th><th>Use For</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>px</code></td>
+              <td>Absolute</td>
+              <td>Borders, shadows, tiny details</td>
+            </tr>
+            <tr>
+              <td><code>rem</code> <span class="ref-badge preferred">go-to</span></td>
+              <td>Relative (root font)</td>
+              <td>Font sizes, spacing, padding, margins</td>
+            </tr>
+            <tr>
+              <td><code>em</code></td>
+              <td>Relative (parent font)</td>
+              <td>Internal component spacing</td>
+            </tr>
+            <tr>
+              <td><code>%</code></td>
+              <td>Relative (parent size)</td>
+              <td>Widths, responsive layouts</td>
+            </tr>
+            <tr>
+              <td><code>vh</code> / <code>vw</code></td>
+              <td>Viewport-relative</td>
+              <td>Full-screen sections, hero areas</td>
+            </tr>
+            <tr>
+              <td><code>ch</code></td>
+              <td>Character width</td>
+              <td>Paragraph max-width (65ch is ideal)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-muted);"><strong>1rem = 16px</strong> (default). So 1.5rem = 24px, 2rem = 32px, 0.5rem = 8px.</p>
+      </div>
+
+      <div class="ref-section">
+        <h3>Color Formats</h3>
+        <table>
+          <thead>
+            <tr><th>Format</th><th>Example</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Named</td>
+              <td><span class="swatch" style="background: red;"></span> <code>red</code></td>
+              <td>Quick prototyping only</td>
+            </tr>
+            <tr>
+              <td>Hex</td>
+              <td><span class="swatch" style="background: #8b5cf6;"></span> <code>#8b5cf6</code></td>
+              <td>Most common in production</td>
+            </tr>
+            <tr>
+              <td>RGB</td>
+              <td><span class="swatch" style="background: rgb(139,92,246);"></span> <code>rgb(139, 92, 246)</code></td>
+              <td>Good for computed colors</td>
+            </tr>
+            <tr>
+              <td>RGBA</td>
+              <td><span class="swatch" style="background: rgba(139,92,246,0.5);"></span> <code>rgba(139, 92, 246, 0.5)</code></td>
+              <td>When you need transparency</td>
+            </tr>
+            <tr>
+              <td>HSL <span class="ref-badge preferred">intuitive</span></td>
+              <td><span class="swatch" style="background: hsl(262,90%,66%);"></span> <code>hsl(262, 90%, 66%)</code></td>
+              <td>Best for building palettes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ref-section">
+        <h3>Typography Properties</h3>
+        <table>
+          <thead>
+            <tr><th>Property</th><th>Example</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>font-family</code></td>
+              <td><code>'Inter', sans-serif</code></td>
+              <td>Always include a fallback</td>
+            </tr>
+            <tr>
+              <td><code>font-size</code></td>
+              <td><code>1rem</code> (body), <code>2.5rem</code> (h1)</td>
+              <td>Use <code>rem</code> for accessibility</td>
+            </tr>
+            <tr>
+              <td><code>font-weight</code></td>
+              <td><code>400</code> / <code>600</code> / <code>700</code></td>
+              <td>400=regular, 600=semi-bold, 700=bold</td>
+            </tr>
+            <tr>
+              <td><code>line-height</code></td>
+              <td><code>1.6</code> (body), <code>1.1</code> (headings)</td>
+              <td>Unitless numbers are preferred</td>
+            </tr>
+            <tr>
+              <td><code>letter-spacing</code></td>
+              <td><code>-0.02em</code> (large text)</td>
+              <td>Tighten large headings, loosen small caps</td>
+            </tr>
+            <tr>
+              <td><code>text-align</code></td>
+              <td><code>left</code> / <code>center</code> / <code>right</code></td>
+              <td>Left is default for Latin text</td>
+            </tr>
+            <tr>
+              <td><code>text-decoration</code></td>
+              <td><code>none</code> / <code>underline</code></td>
+              <td>Use to remove link underlines</td>
+            </tr>
+            <tr>
+              <td><code>text-transform</code></td>
+              <td><code>uppercase</code> / <code>capitalize</code></td>
+              <td>Visual only — doesn't change HTML</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ref-section">
+        <h3>Essential Reset</h3>
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-filename">Always start with this</span>
+          </div>
+          <pre><code><span class="syn-tag">*</span> {
+  <span class="syn-attr">box-sizing</span>: <span class="syn-str">border-box</span>;
+  <span class="syn-attr">margin</span>: <span class="syn-num">0</span>;
+  <span class="syn-attr">padding</span>: <span class="syn-num">0</span>;
+}
+
+<span class="syn-tag">body</span> {
+  <span class="syn-attr">font-family</span>: <span class="syn-str">'Inter'</span>, <span class="syn-str">system-ui</span>, <span class="syn-str">sans-serif</span>;
+  <span class="syn-attr">font-size</span>: <span class="syn-num">1</span><span class="syn-str">rem</span>;
+  <span class="syn-attr">line-height</span>: <span class="syn-num">1.6</span>;
+  <span class="syn-attr">color</span>: <span class="syn-str">#1d1d1f</span>;
+  <span class="syn-attr">background-color</span>: <span class="syn-str">#fbfbfb</span>;
+  <span class="syn-attr">-webkit-font-smoothing</span>: <span class="syn-str">antialiased</span>;
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="key-concept">
+        <h4>Specificity Scoring</h4>
+        <p>When two rules conflict, compare their specificity scores:</p>
+        <ul>
+          <li><strong>Element</strong> (p, h1, div) → <strong>0-0-1</strong></li>
+          <li><strong>Class</strong> (.card, .active) → <strong>0-1-0</strong></li>
+          <li><strong>ID</strong> (#hero) → <strong>1-0-0</strong></li>
+          <li><strong>Inline style</strong> → <strong>trumps all</strong> (avoid)</li>
+          <li><strong>!important</strong> → <strong>nuclear option</strong> (never use)</li>
+        </ul>
+        <p>Equal specificity? Last rule in the file wins.</p>
+      </div>
+
+      <p><em>Sources: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference" target="_blank">MDN: CSS Reference</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity" target="_blank">MDN: Specificity</a> · <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model" target="_blank">MDN: Box Model</a></em></p>
+    </main>
+
+    <footer class="navigation-footer">
+      <a href="../lessons/0004-css-foundations.html">← Back to Lesson 4</a>
+      <a href="html-forms-and-tables.html">Forms &amp; Tables Reference →</a>
+    </footer>
+  </div>
+</body>
+</html>

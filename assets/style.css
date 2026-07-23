@@ -670,6 +670,77 @@ tr:nth-child(even) {
   text-decoration: underline;
 }
 
+/* CSS PLAYGROUND: Live editor + preview */
+.css-playground {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin: 1.5rem 0;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.css-playground-editor {
+  display: block;
+  width: 100%;
+  min-height: 140px;
+  padding: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text-code);
+  background-color: var(--bg-code);
+  border: none;
+  border-bottom: 1px solid var(--border);
+  resize: vertical;
+  outline: none;
+  tab-size: 2;
+}
+
+.css-playground-editor:focus {
+  box-shadow: inset 0 0 0 2px var(--accent-glow);
+}
+
+.css-playground-preview-wrapper {
+  padding: 0;
+}
+
+.css-playground-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  padding: 0.6rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background-color: rgba(0, 0, 0, 0.01);
+}
+
+.css-playground-preview {
+  padding: 1.5rem;
+  min-height: 80px;
+}
+
+.css-playground-reset {
+  display: block;
+  width: 100%;
+  padding: 0.6rem;
+  background-color: transparent;
+  border: none;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.css-playground-reset:hover {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
 /* PRINT */
 @media print {
   body {

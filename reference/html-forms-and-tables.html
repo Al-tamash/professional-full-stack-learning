@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reference: HTML Forms &amp; Tables</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .ref-section { margin-bottom: 2.5rem; }
+    .ref-section h3 { 
+      color: var(--accent); 
+      border-bottom: 1px solid var(--border); 
+      padding-bottom: 0.4rem;
+    }
+    table code { font-size: 0.85rem; }
+    .ref-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .ref-badge.required {
+      background: var(--error-soft);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+    .ref-badge.optional {
+      background: var(--success-soft);
+      color: #217a31;
+      border: 1px solid var(--success);
+    }
+    .ref-badge.validation {
+      background: var(--warning-soft);
+      color: #b8860b;
+      border: 1px solid var(--warning);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="lesson-meta">Reference Document</div>
+      <h1>HTML Forms &amp; Tables</h1>
+      <p>Quick-reference cheat sheet for form elements, input types, validation attributes, and table structure. Keep this open while you build.</p>
+    </header>
+
+    <main>
+      <div class="ref-section">
+        <h3>Form Structure</h3>
+        <table>
+          <thead>
+            <tr><th>Element</th><th>Purpose</th><th>Key Attributes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>&lt;form&gt;</code></td>
+              <td>Container for all inputs. Handles submission.</td>
+              <td><code>action</code> (URL), <code>method</code> (GET/POST)</td>
+            </tr>
+            <tr>
+              <td><code>&lt;fieldset&gt;</code></td>
+              <td>Groups related inputs with a visible border</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><code>&lt;legend&gt;</code></td>
+              <td>Title for a fieldset group</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><code>&lt;label&gt;</code></td>
+              <td>Labels an input. Clicking it focuses the input.</td>
+              <td><code>for</code> (must match input's <code>id</code>)</td>
+            </tr>
+            <tr>
+              <td><code>&lt;input&gt;</code></td>
+              <td>Single-line user input</td>
+              <td><code>type</code>, <code>id</code>, <code>name</code>, <code>value</code></td>
+            </tr>
+            <tr>
+              <td><code>&lt;textarea&gt;</code></td>
+              <td>Multi-line text input</td>
+              <td><code>rows</code>, <code>cols</code>, <code>name</code></td>
+            </tr>
+            <tr>
+              <td><code>&lt;select&gt;</code> + <code>&lt;option&gt;</code></td>
+              <td>Dropdown menu</td>
+              <td><code>name</code>, <code>value</code> (on options)</td>
+            </tr>
+            <tr>
+              <td><code>&lt;button&gt;</code></td>
+              <td>Clickable button</td>
+              <td><code>type</code> (submit / button / reset)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ref-section">
+        <h3>Input Types</h3>
+        <table>
+          <thead>
+            <tr><th>Type</th><th>Behavior</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>text</code></td>
+              <td>Single-line text</td>
+              <td><code>&lt;input type="text"&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>email</code></td>
+              <td>Email validation + @ keyboard</td>
+              <td><code>&lt;input type="email"&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>password</code></td>
+              <td>Hidden characters (dots)</td>
+              <td><code>&lt;input type="password"&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>number</code></td>
+              <td>Numeric input with spinners</td>
+              <td><code>&lt;input type="number" min="0"&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>tel</code></td>
+              <td>Phone keypad on mobile</td>
+              <td><code>&lt;input type="tel"&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>url</code></td>
+              <td>URL validation</td>
+              <td><code>&lt;input type="url"&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>date</code></td>
+              <td>Browser date picker</td>
+              <td><code>&lt;input type="date"&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>checkbox</code></td>
+              <td>Toggle on/off</td>
+              <td><code>&lt;input type="checkbox"&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>radio</code></td>
+              <td>Choose one (group by same <code>name</code>)</td>
+              <td><code>&lt;input type="radio" name="plan"&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>submit</code></td>
+              <td>Submit the form</td>
+              <td><code>&lt;input type="submit" value="Send"&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>hidden</code></td>
+              <td>Invisible field (sends data silently)</td>
+              <td><code>&lt;input type="hidden" name="ref" value="google"&gt;</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ref-section">
+        <h3>Validation Attributes</h3>
+        <table>
+          <thead>
+            <tr><th>Attribute</th><th>Effect</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>required</code> <span class="ref-badge validation">validation</span></td>
+              <td>Field must not be empty</td>
+              <td><code>&lt;input required&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>minlength</code> <span class="ref-badge validation">validation</span></td>
+              <td>Minimum characters</td>
+              <td><code>&lt;input minlength="3"&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>maxlength</code> <span class="ref-badge validation">validation</span></td>
+              <td>Maximum characters</td>
+              <td><code>&lt;input maxlength="50"&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>min</code> / <code>max</code> <span class="ref-badge validation">validation</span></td>
+              <td>Number/date range</td>
+              <td><code>&lt;input type="number" min="1" max="100"&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>pattern</code> <span class="ref-badge validation">validation</span></td>
+              <td>Custom regex</td>
+              <td><code>&lt;input pattern="[0-9]{10}"&gt;</code></td>
+            </tr>
+            <tr>
+              <td><code>placeholder</code></td>
+              <td>Hint text (NOT a label substitute)</td>
+              <td><code>&lt;input placeholder="e.g. John"&gt;</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ref-section">
+        <h3>Table Structure</h3>
+        <table>
+          <thead>
+            <tr><th>Element</th><th>Purpose</th><th>Key Attributes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>&lt;table&gt;</code></td>
+              <td>Table container</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><code>&lt;thead&gt;</code></td>
+              <td>Header section (column names)</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><code>&lt;tbody&gt;</code></td>
+              <td>Body section (data rows)</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><code>&lt;tfoot&gt;</code></td>
+              <td>Footer section (totals, notes)</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><code>&lt;tr&gt;</code></td>
+              <td>Table row</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><code>&lt;th&gt;</code></td>
+              <td>Header cell (bold, semantic)</td>
+              <td><code>colspan</code>, <code>rowspan</code>, <code>scope</code></td>
+            </tr>
+            <tr>
+              <td><code>&lt;td&gt;</code></td>
+              <td>Data cell</td>
+              <td><code>colspan</code>, <code>rowspan</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="key-concept">
+        <h4>The Label-Input Contract</h4>
+        <p><strong>Always</strong> pair every <code>&lt;input&gt;</code> with a <code>&lt;label&gt;</code>. The <code>for</code> attribute on the label must match the <code>id</code> on the input. The <code>name</code> attribute is what gets sent to the server. These are three different purposes — don't confuse them:</p>
+        <ul>
+          <li><code>id</code> = unique identifier on the page (connects to label)</li>
+          <li><code>name</code> = the key sent to the server</li>
+          <li><code>for</code> = on the label, points to the input's id</li>
+        </ul>
+      </div>
+
+      <p><em>Sources: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form" target="_blank">MDN: &lt;form&gt;</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input" target="_blank">MDN: &lt;input&gt;</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/table" target="_blank">MDN: &lt;table&gt;</a></em></p>
+    </main>
+
+    <footer class="navigation-footer">
+      <a href="../lessons/0003-html-forms-and-tables.html">← Back to Lesson 3</a>
+      <a href="html-essential-tags.html">HTML Essential Tags →</a>
+    </footer>
+  </div>
+</body>
+</html>

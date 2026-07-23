@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 5: CSS in Action — Display, Position, Hover, Transitions</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/quiz.js" defer></script>
+  <script src="../assets/fill-blank.js" defer></script>
+  <script src="../assets/css-playground.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="lesson-phase">Phase 2 — CSS</span>
+      <div class="lesson-meta">Lesson 0005 • Beginner</div>
+      <h1>CSS in Action</h1>
+      <p>Lesson 4 gave you the mental models — selectors, box model, specificity. This lesson fills the gaps with the practical CSS properties you'll use on <em>every single project</em>: display, positioning, hover effects, transitions, shadows, backgrounds, and CSS variables.</p>
+    </header>
+
+    <main>
+      <!-- ==================== SECTION 1: DISPLAY ==================== -->
+      <h2>1. The <code>display</code> Property — The Most Misunderstood CSS Concept</h2>
+      <p>Every HTML element has a default <strong>display</strong> value. This single property controls how an element behaves in the page flow. If you don't understand display, you'll be confused by CSS forever.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Value</th>
+            <th>Behavior</th>
+            <th>Default For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>block</code></td>
+            <td>Takes full width. Starts on a new line. You <em>can</em> set width/height.</td>
+            <td><code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;header&gt;</code>, <code>&lt;ul&gt;</code></td>
+          </tr>
+          <tr>
+            <td><code>inline</code></td>
+            <td>Takes only the width it needs. Does NOT start a new line. You <strong>cannot</strong> set width/height.</td>
+            <td><code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;code&gt;</code></td>
+          </tr>
+          <tr>
+            <td><code>inline-block</code></td>
+            <td>Sits inline (no new line), BUT you <em>can</em> set width/height/padding/margin.</td>
+            <td><code>&lt;img&gt;</code>, <code>&lt;button&gt;</code>, <code>&lt;input&gt;</code></td>
+          </tr>
+          <tr>
+            <td><code>none</code></td>
+            <td>Element is completely removed from the page. Not visible, takes no space.</td>
+            <td>Used with JavaScript to show/hide elements</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="key-concept">
+        <h4>Why This Matters</h4>
+        <p>Ever wondered why setting <code>width</code> on an <code>&lt;a&gt;</code> or <code>&lt;span&gt;</code> does nothing? Because they're <code>inline</code> by default — inline elements ignore width and height. The fix: <code>display: inline-block</code> or <code>display: block</code>. This single concept solves 50% of beginner CSS frustrations.</p>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">display.css</span>
+        </div>
+        <pre><code><span class="syn-cmt">/* Make links behave like blocks (clickable buttons) */</span>
+<span class="syn-tag">nav a</span> {
+  <span class="syn-attr">display</span>: <span class="syn-str">inline-block</span>;
+  <span class="syn-attr">padding</span>: <span class="syn-num">0.5</span><span class="syn-str">rem</span> <span class="syn-num">1</span><span class="syn-str">rem</span>;
+  <span class="syn-attr">background-color</span>: <span class="syn-str">#8b5cf6</span>;
+  <span class="syn-attr">color</span>: <span class="syn-str">white</span>;
+  <span class="syn-attr">border-radius</span>: <span class="syn-num">8</span><span class="syn-str">px</span>;
+}
+
+<span class="syn-cmt">/* Hide an element completely */</span>
+<span class="syn-tag">.hidden</span> {
+  <span class="syn-attr">display</span>: <span class="syn-str">none</span>;
+}</code></pre>
+      </div>
+
+      <p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/display" target="_blank">Source: MDN — The display property</a></p>
+
+      <!-- ==================== PLAYGROUND: DISPLAY ==================== -->
+      <h3>🛝 Try It: Display Playground</h3>
+      <p>The three boxes below are <code>&lt;span&gt;</code> elements (inline by default). Try changing their <code>display</code> to <code>inline-block</code> or <code>block</code>. See how width and padding start working.</p>
+
+      <div class="css-playground" data-html='<div style="font-family: sans-serif;"><span class="box">Box A</span> <span class="box">Box B</span> <span class="box">Box C</span></div>'>
+        <textarea class="css-playground-editor">.box {
+  display: inline;
+  width: 100px;
+  padding: 0.75rem 1rem;
+  background-color: #f0ebff;
+  border: 2px solid #8b5cf6;
+  border-radius: 8px;
+  margin: 0.25rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* TRY: Change display to inline-block
+   and watch width + padding work */</textarea>
+      </div>
+
+      <!-- ==================== SECTION 2: PSEUDO-CLASSES ==================== -->
+      <h2>2. Pseudo-Classes — Styling States &amp; Positions</h2>
+      <p>Pseudo-classes let you style elements based on their <strong>state</strong> (is the user hovering? is the input focused?) or <strong>position</strong> (first child? every other row?). They start with a colon <code>:</code>.</p>
+
+      <h3>State-based Pseudo-Classes</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Pseudo-class</th>
+            <th>Triggers When</th>
+            <th>Common Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>:hover</code></td>
+            <td>Mouse is over the element</td>
+            <td>Buttons, links, cards</td>
+          </tr>
+          <tr>
+            <td><code>:focus</code></td>
+            <td>Element has keyboard focus (tab or click into input)</td>
+            <td>Form inputs, buttons</td>
+          </tr>
+          <tr>
+            <td><code>:active</code></td>
+            <td>Element is being clicked (mouse down)</td>
+            <td>Button press effect</td>
+          </tr>
+          <tr>
+            <td><code>:visited</code></td>
+            <td>Link has been clicked before</td>
+            <td>Links</td>
+          </tr>
+          <tr>
+            <td><code>:disabled</code></td>
+            <td>Form element has <code>disabled</code> attribute</td>
+            <td>Grayed-out buttons/inputs</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">hover-focus.css</span>
+        </div>
+        <pre><code><span class="syn-tag">.btn</span> {
+  <span class="syn-attr">background-color</span>: <span class="syn-str">#8b5cf6</span>;
+  <span class="syn-attr">color</span>: <span class="syn-str">white</span>;
+  <span class="syn-attr">padding</span>: <span class="syn-num">0.75</span><span class="syn-str">rem</span> <span class="syn-num">1.5</span><span class="syn-str">rem</span>;
+  <span class="syn-attr">border</span>: <span class="syn-str">none</span>;
+  <span class="syn-attr">border-radius</span>: <span class="syn-num">8</span><span class="syn-str">px</span>;
+  <span class="syn-attr">cursor</span>: <span class="syn-str">pointer</span>;
+}
+
+<span class="syn-cmt">/* When the user hovers */</span>
+<span class="syn-tag">.btn</span><span class="syn-kw">:hover</span> {
+  <span class="syn-attr">background-color</span>: <span class="syn-str">#7c3aed</span>;
+}
+
+<span class="syn-cmt">/* When the user clicks (mouse down) */</span>
+<span class="syn-tag">.btn</span><span class="syn-kw">:active</span> {
+  <span class="syn-attr">transform</span>: <span class="syn-str">scale(0.98)</span>;
+}
+
+<span class="syn-cmt">/* When input has keyboard focus */</span>
+<span class="syn-tag">input</span><span class="syn-kw">:focus</span> {
+  <span class="syn-attr">outline</span>: <span class="syn-str">none</span>;
+  <span class="syn-attr">border-color</span>: <span class="syn-str">#8b5cf6</span>;
+  <span class="syn-attr">box-shadow</span>: <span class="syn-num">0</span> <span class="syn-num">0</span> <span class="syn-num">0</span> <span class="syn-num">3</span><span class="syn-str">px</span> <span class="syn-str">rgba(139, 92, 246, 0.15)</span>;
+}</code></pre>
+      </div>
+
+      <h3>Position-based Pseudo-Classes</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Pseudo-class</th>
+            <th>Selects</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>:first-child</code></td>
+            <td>The first child of its parent</td>
+            <td><code>li:first-child { font-weight: bold; }</code></td>
+          </tr>
+          <tr>
+            <td><code>:last-child</code></td>
+            <td>The last child of its parent</td>
+            <td><code>li:last-child { border-bottom: none; }</code></td>
+          </tr>
+          <tr>
+            <td><code>:nth-child(n)</code></td>
+            <td>The nth child (or pattern like <code>odd</code>, <code>even</code>, <code>3n</code>)</td>
+            <td><code>tr:nth-child(even) { background: #f5f5f7; }</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout tip">
+        <strong>💡 The cursor Property</strong>
+        Always set <code>cursor: pointer</code> on clickable elements that aren't links (buttons, cards, custom toggles). Users need visual feedback that something is clickable. Without it, your UI feels broken.
+      </div>
+
+      <p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes" target="_blank">Source: MDN — Pseudo-classes</a></p>
+
+      <!-- ==================== PLAYGROUND: HOVER ==================== -->
+      <h3>🛝 Try It: Hover Effects</h3>
+      <p>Hover over the button below. Try changing the hover color, adding <code>transform: scale(1.05)</code>, or changing the <code>border-radius</code> on hover.</p>
+
+      <div class="css-playground" data-html='<button class="btn" style="font-family: sans-serif; font-size: 1rem;">Hover Me</button>'>
+        <textarea class="css-playground-editor">.btn {
+  background-color: #8b5cf6;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background-color: #7c3aed;
+  transform: scale(1.05);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}</textarea>
+      </div>
+
+      <!-- ==================== SECTION 3: TRANSITIONS ==================== -->
+      <h2>3. CSS Transitions — Making Changes Smooth</h2>
+      <p>Without transitions, hover effects are instant — the color snaps from purple to dark purple in 0ms. That feels cheap. Transitions add smooth animation between states.</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">transition.css</span>
+        </div>
+        <pre><code><span class="syn-tag">.btn</span> {
+  <span class="syn-attr">background-color</span>: <span class="syn-str">#8b5cf6</span>;
+  <span class="syn-attr">color</span>: <span class="syn-str">white</span>;
+  <span class="syn-attr">padding</span>: <span class="syn-num">0.75</span><span class="syn-str">rem</span> <span class="syn-num">1.5</span><span class="syn-str">rem</span>;
+  <span class="syn-attr">border-radius</span>: <span class="syn-num">8</span><span class="syn-str">px</span>;
+  <span class="syn-attr">transition</span>: <span class="syn-str">all 0.2s ease</span>;  <span class="syn-cmt">/* ← THE MAGIC LINE */</span>
+}
+
+<span class="syn-tag">.btn</span><span class="syn-kw">:hover</span> {
+  <span class="syn-attr">background-color</span>: <span class="syn-str">#7c3aed</span>;
+  <span class="syn-attr">transform</span>: <span class="syn-str">translateY(-2px)</span>;
+  <span class="syn-attr">box-shadow</span>: <span class="syn-num">0</span> <span class="syn-num">4</span><span class="syn-str">px</span> <span class="syn-num">12</span><span class="syn-str">px</span> <span class="syn-str">rgba(139, 92, 246, 0.3)</span>;
+}</code></pre>
+      </div>
+
+      <div class="vocabulary-box">
+        <h4>Transition Syntax</h4>
+        <div class="vocabulary-grid">
+          <div class="vocabulary-item">
+            <span class="word">transition-property</span>
+            <div class="meaning">Which property to animate (<code>all</code>, <code>background-color</code>, <code>transform</code>, etc.)</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">transition-duration</span>
+            <div class="meaning">How long the animation takes (<code>0.2s</code>, <code>0.3s</code>, <code>150ms</code>)</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">transition-timing-function</span>
+            <div class="meaning"><code>ease</code> (default), <code>ease-in</code>, <code>ease-out</code>, <code>ease-in-out</code>, <code>linear</code></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout tip">
+        <strong>💡 The Shorthand</strong>
+        <code>transition: all 0.2s ease;</code> is the shorthand for all three. Use <code>0.2s</code>–<code>0.3s</code> for interactive elements. Longer durations feel sluggish. Put the <code>transition</code> on the <strong>base state</strong>, not on <code>:hover</code>.
+      </div>
+
+      <p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_transitions/Using_CSS_transitions" target="_blank">Source: MDN — Using CSS Transitions</a></p>
+
+      <!-- ==================== PLAYGROUND: TRANSITIONS ==================== -->
+      <h3>🛝 Try It: Smooth Transitions</h3>
+      <p>This card has a transition on hover. Try changing the duration (e.g., <code>0.5s</code>), adding <code>transform: translateY(-4px)</code> on hover, or changing the box-shadow size.</p>
+
+      <div class="css-playground" data-html='<div class="card" style="font-family: sans-serif;"><strong style="font-size: 1.1rem; display: block; margin-bottom: 0.5rem;">Project Card</strong><span style="color: #515154; font-size: 0.9rem;">A portfolio project with smooth hover effects.</span></div>'>
+        <textarea class="css-playground-editor">.card {
+  padding: 1.5rem;
+  border: 1px solid #e5e5e7;
+  border-radius: 12px;
+  background: white;
+  max-width: 300px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  border-color: #8b5cf6;
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.12);
+  transform: translateY(-2px);
+}</textarea>
+      </div>
+
+      <!-- ==================== SECTION 4: BOX-SHADOW ==================== -->
+      <h2>4. <code>box-shadow</code> &amp; <code>text-shadow</code></h2>
+      <p>Shadows add depth and make elements feel like they float above the page. Every modern card, button, and modal uses <code>box-shadow</code>.</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">shadows.css</span>
+        </div>
+        <pre><code><span class="syn-cmt">/*  x-offset  y-offset  blur  spread  color */</span>
+<span class="syn-tag">.card</span> {
+  <span class="syn-attr">box-shadow</span>: <span class="syn-num">0</span> <span class="syn-num">4</span><span class="syn-str">px</span> <span class="syn-num">12</span><span class="syn-str">px</span> <span class="syn-str">rgba(0, 0, 0, 0.08)</span>;
+}
+
+<span class="syn-cmt">/* Subtle shadow (resting state) */</span>
+<span class="syn-tag">.card-subtle</span> {
+  <span class="syn-attr">box-shadow</span>: <span class="syn-num">0</span> <span class="syn-num">1</span><span class="syn-str">px</span> <span class="syn-num">3</span><span class="syn-str">px</span> <span class="syn-str">rgba(0, 0, 0, 0.04)</span>;
+}
+
+<span class="syn-cmt">/* Elevated shadow (hover / modal) */</span>
+<span class="syn-tag">.card-elevated</span> {
+  <span class="syn-attr">box-shadow</span>: <span class="syn-num">0</span> <span class="syn-num">12</span><span class="syn-str">px</span> <span class="syn-num">32</span><span class="syn-str">px</span> <span class="syn-str">rgba(0, 0, 0, 0.12)</span>;
+}
+
+<span class="syn-cmt">/* Colored shadow (accent glow) */</span>
+<span class="syn-tag">.btn-glow</span> {
+  <span class="syn-attr">box-shadow</span>: <span class="syn-num">0</span> <span class="syn-num">4</span><span class="syn-str">px</span> <span class="syn-num">16</span><span class="syn-str">px</span> <span class="syn-str">rgba(139, 92, 246, 0.3)</span>;
+}
+
+<span class="syn-cmt">/* Text shadow */</span>
+<span class="syn-tag">.hero-title</span> {
+  <span class="syn-attr">text-shadow</span>: <span class="syn-num">0</span> <span class="syn-num">2</span><span class="syn-str">px</span> <span class="syn-num">8</span><span class="syn-str">px</span> <span class="syn-str">rgba(0, 0, 0, 0.2)</span>;
+}</code></pre>
+      </div>
+
+      <p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow" target="_blank">Source: MDN — box-shadow</a></p>
+
+      <!-- ==================== SECTION 5: BACKGROUNDS ==================== -->
+      <h2>5. Background Properties &amp; Gradients</h2>
+      <p>Backgrounds can be solid colors, images, or gradients. Professional sites use gradients heavily — hero sections, buttons, cards.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Example</th>
+            <th>Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>background-color</code></td>
+            <td><code>#f0ebff</code></td>
+            <td>Solid fill</td>
+          </tr>
+          <tr>
+            <td><code>background-image</code></td>
+            <td><code>url('hero.jpg')</code></td>
+            <td>Image backgrounds</td>
+          </tr>
+          <tr>
+            <td><code>background-size</code></td>
+            <td><code>cover</code> / <code>contain</code></td>
+            <td><code>cover</code> = fills the area, may crop. <code>contain</code> = fits inside, may leave gaps.</td>
+          </tr>
+          <tr>
+            <td><code>background-position</code></td>
+            <td><code>center</code> / <code>top right</code></td>
+            <td>Where the image anchors</td>
+          </tr>
+          <tr>
+            <td><code>background-repeat</code></td>
+            <td><code>no-repeat</code></td>
+            <td>Prevent image tiling</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Gradients</h3>
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">gradients.css</span>
+        </div>
+        <pre><code><span class="syn-cmt">/* Linear gradient (top to bottom) */</span>
+<span class="syn-tag">.hero</span> {
+  <span class="syn-attr">background</span>: <span class="syn-str">linear-gradient(135deg, #667eea, #764ba2)</span>;
+  <span class="syn-attr">color</span>: <span class="syn-str">white</span>;
+}
+
+<span class="syn-cmt">/* Subtle gradient (almost flat) */</span>
+<span class="syn-tag">.section</span> {
+  <span class="syn-attr">background</span>: <span class="syn-str">linear-gradient(180deg, #fbfbfb, #f0f0f0)</span>;
+}
+
+<span class="syn-cmt">/* Background image with overlay */</span>
+<span class="syn-tag">.hero-image</span> {
+  <span class="syn-attr">background-image</span>: <span class="syn-str">linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                     url('hero.jpg')</span>;
+  <span class="syn-attr">background-size</span>: <span class="syn-str">cover</span>;
+  <span class="syn-attr">background-position</span>: <span class="syn-str">center</span>;
+}</code></pre>
+      </div>
+
+      <p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/linear-gradient" target="_blank">Source: MDN — linear-gradient()</a></p>
+
+      <!-- ==================== PLAYGROUND: GRADIENTS ==================== -->
+      <h3>🛝 Try It: Gradient Playground</h3>
+      <p>Edit the gradient angle and colors. Try <code>45deg</code>, <code>90deg</code>, or <code>to right</code>. Experiment with three-color gradients.</p>
+
+      <div class="css-playground" data-html='<div class="hero" style="font-family: sans-serif;"><h2 style="margin: 0 0 0.5rem 0; font-size: 1.8rem;">Welcome</h2><p style="margin: 0; opacity: 0.9;">A beautiful gradient hero section</p></div>'>
+        <textarea class="css-playground-editor">.hero {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 3rem 2rem;
+  border-radius: 12px;
+  text-align: center;
+}
+
+/* TRY: Change 135deg to 90deg
+   or add a third color stop:
+   linear-gradient(135deg, #667eea, #764ba2, #f093fb) */</textarea>
+      </div>
+
+      <!-- ==================== SECTION 6: POSITIONING ==================== -->
+      <h2>6. CSS Positioning — Breaking Out of the Flow</h2>
+      <p>By default, elements flow top-to-bottom (block) or left-to-right (inline). <strong>Positioning</strong> lets you place elements outside this normal flow.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Position</th>
+            <th>Behavior</th>
+            <th>Common Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>static</code></td>
+            <td><strong>Default.</strong> Normal document flow. <code>top</code>/<code>left</code>/<code>right</code>/<code>bottom</code> have no effect.</td>
+            <td>Everything by default</td>
+          </tr>
+          <tr>
+            <td><code>relative</code></td>
+            <td>Still in the flow, but can be offset with <code>top</code>/<code>left</code>. Creates a positioning context for children.</td>
+            <td>Parent container for absolute children</td>
+          </tr>
+          <tr>
+            <td><code>absolute</code></td>
+            <td>Removed from flow. Positioned relative to the nearest <code>relative</code>/<code>absolute</code>/<code>fixed</code> ancestor.</td>
+            <td>Badges, tooltips, dropdown menus, overlays</td>
+          </tr>
+          <tr>
+            <td><code>fixed</code></td>
+            <td>Removed from flow. Stays in the same spot even when scrolling. Positioned relative to the viewport.</td>
+            <td>Sticky navigation bars, floating chat buttons</td>
+          </tr>
+          <tr>
+            <td><code>sticky</code></td>
+            <td>Acts like <code>relative</code> until you scroll past it, then acts like <code>fixed</code>.</td>
+            <td>Table headers, section headings that stick on scroll</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="key-concept">
+        <h4>The relative + absolute Combo</h4>
+        <p>This is the most important positioning pattern. Set the parent to <code>position: relative</code>. Set the child to <code>position: absolute</code>. Now the child is positioned relative to the parent — not the page. This is how you put badges on cards, icons inside input fields, and close buttons on modals.</p>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">positioning.css</span>
+        </div>
+        <pre><code><span class="syn-cmt">/* Badge on a card: relative parent + absolute child */</span>
+<span class="syn-tag">.card</span> {
+  <span class="syn-attr">position</span>: <span class="syn-str">relative</span>;  <span class="syn-cmt">/* creates positioning context */</span>
+  <span class="syn-attr">padding</span>: <span class="syn-num">1.5</span><span class="syn-str">rem</span>;
+}
+
+<span class="syn-tag">.badge</span> {
+  <span class="syn-attr">position</span>: <span class="syn-str">absolute</span>;
+  <span class="syn-attr">top</span>: <span class="syn-num">-8</span><span class="syn-str">px</span>;
+  <span class="syn-attr">right</span>: <span class="syn-num">-8</span><span class="syn-str">px</span>;
+  <span class="syn-attr">background</span>: <span class="syn-str">#ff453a</span>;
+  <span class="syn-attr">color</span>: <span class="syn-str">white</span>;
+  <span class="syn-attr">border-radius</span>: <span class="syn-num">50</span><span class="syn-str">%</span>;
+  <span class="syn-attr">width</span>: <span class="syn-num">24</span><span class="syn-str">px</span>;
+  <span class="syn-attr">height</span>: <span class="syn-num">24</span><span class="syn-str">px</span>;
+  <span class="syn-attr">display</span>: <span class="syn-str">flex</span>;
+  <span class="syn-attr">align-items</span>: <span class="syn-str">center</span>;
+  <span class="syn-attr">justify-content</span>: <span class="syn-str">center</span>;
+  <span class="syn-attr">font-size</span>: <span class="syn-num">0.75</span><span class="syn-str">rem</span>;
+}
+
+<span class="syn-cmt">/* Fixed navigation bar */</span>
+<span class="syn-tag">.navbar</span> {
+  <span class="syn-attr">position</span>: <span class="syn-str">fixed</span>;
+  <span class="syn-attr">top</span>: <span class="syn-num">0</span>;
+  <span class="syn-attr">left</span>: <span class="syn-num">0</span>;
+  <span class="syn-attr">width</span>: <span class="syn-num">100</span><span class="syn-str">%</span>;
+  <span class="syn-attr">z-index</span>: <span class="syn-num">100</span>;
+}</code></pre>
+      </div>
+
+      <div class="callout tip">
+        <strong>💡 z-index</strong>
+        When positioned elements overlap, <code>z-index</code> controls which one appears on top. Higher number = closer to the user. Only works on elements with <code>position</code> set to something other than <code>static</code>.
+      </div>
+
+      <p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/position" target="_blank">Source: MDN — CSS position</a></p>
+
+      <!-- ==================== SECTION 7: OVERFLOW ==================== -->
+      <h2>7. Overflow — What Happens When Content Doesn't Fit</h2>
+      <p>When content is bigger than its container, the <code>overflow</code> property controls what happens:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Value</th>
+            <th>Behavior</th>
+            <th>Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>visible</code></td>
+            <td><strong>Default.</strong> Content spills out of the box.</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><code>hidden</code></td>
+            <td>Content is clipped. No scrollbar.</td>
+            <td>Cards with images, rounded corners on containers</td>
+          </tr>
+          <tr>
+            <td><code>scroll</code></td>
+            <td>Always shows scrollbar (even if content fits).</td>
+            <td>Rarely used alone</td>
+          </tr>
+          <tr>
+            <td><code>auto</code></td>
+            <td>Scrollbar appears only when needed.</td>
+            <td>Chat panels, log windows, sidebars</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">overflow.css</span>
+        </div>
+        <pre><code><span class="syn-cmt">/* Hide overflowing image corners in a rounded card */</span>
+<span class="syn-tag">.card</span> {
+  <span class="syn-attr">border-radius</span>: <span class="syn-num">12</span><span class="syn-str">px</span>;
+  <span class="syn-attr">overflow</span>: <span class="syn-str">hidden</span>;  <span class="syn-cmt">/* clips the image to the border-radius */</span>
+}
+
+<span class="syn-cmt">/* Scrollable chat panel */</span>
+<span class="syn-tag">.chat-messages</span> {
+  <span class="syn-attr">height</span>: <span class="syn-num">400</span><span class="syn-str">px</span>;
+  <span class="syn-attr">overflow-y</span>: <span class="syn-str">auto</span>;  <span class="syn-cmt">/* vertical scroll only when needed */</span>
+}</code></pre>
+      </div>
+
+      <!-- ==================== SECTION 8: OPACITY ==================== -->
+      <h2>8. Opacity &amp; Visibility</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Effect</th>
+            <th>Key Difference</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>opacity: 0</code></td>
+            <td>Invisible, but still takes up space. Can be animated.</td>
+            <td>Good for fade-in/out transitions</td>
+          </tr>
+          <tr>
+            <td><code>visibility: hidden</code></td>
+            <td>Invisible, still takes up space. Cannot receive clicks.</td>
+            <td>Hide without layout shift</td>
+          </tr>
+          <tr>
+            <td><code>display: none</code></td>
+            <td>Completely removed from the page. No space, no interaction.</td>
+            <td>Cannot be transitioned (use opacity instead)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">opacity.css</span>
+        </div>
+        <pre><code><span class="syn-cmt">/* Dimmed disabled button */</span>
+<span class="syn-tag">.btn</span><span class="syn-kw">:disabled</span> {
+  <span class="syn-attr">opacity</span>: <span class="syn-num">0.5</span>;
+  <span class="syn-attr">cursor</span>: <span class="syn-str">not-allowed</span>;
+}
+
+<span class="syn-cmt">/* Muted helper text */</span>
+<span class="syn-tag">.helper-text</span> {
+  <span class="syn-attr">opacity</span>: <span class="syn-num">0.6</span>;
+}</code></pre>
+      </div>
+
+      <!-- ==================== SECTION 9: CSS VARIABLES ==================== -->
+      <h2>9. CSS Variables (Custom Properties)</h2>
+      <p>Hardcoding colors and sizes everywhere is a nightmare to maintain. CSS variables let you define values once and reuse them everywhere. When you change a variable, every usage updates automatically.</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">variables.css</span>
+        </div>
+        <pre><code><span class="syn-cmt">/* Define variables on :root (available everywhere) */</span>
+<span class="syn-tag">:root</span> {
+  <span class="syn-attr">--color-primary</span>: <span class="syn-str">#8b5cf6</span>;
+  <span class="syn-attr">--color-primary-dark</span>: <span class="syn-str">#7c3aed</span>;
+  <span class="syn-attr">--color-text</span>: <span class="syn-str">#1d1d1f</span>;
+  <span class="syn-attr">--color-text-muted</span>: <span class="syn-str">#515154</span>;
+  <span class="syn-attr">--color-bg</span>: <span class="syn-str">#fbfbfb</span>;
+  <span class="syn-attr">--color-border</span>: <span class="syn-str">#e5e5e7</span>;
+  <span class="syn-attr">--radius</span>: <span class="syn-num">12</span><span class="syn-str">px</span>;
+  <span class="syn-attr">--shadow</span>: <span class="syn-num">0</span> <span class="syn-num">4</span><span class="syn-str">px</span> <span class="syn-num">12</span><span class="syn-str">px</span> <span class="syn-str">rgba(0, 0, 0, 0.08)</span>;
+}
+
+<span class="syn-cmt">/* Use variables with var() */</span>
+<span class="syn-tag">.btn</span> {
+  <span class="syn-attr">background-color</span>: <span class="syn-str">var(--color-primary)</span>;
+  <span class="syn-attr">border-radius</span>: <span class="syn-str">var(--radius)</span>;
+}
+
+<span class="syn-tag">.btn</span><span class="syn-kw">:hover</span> {
+  <span class="syn-attr">background-color</span>: <span class="syn-str">var(--color-primary-dark)</span>;
+}
+
+<span class="syn-tag">.card</span> {
+  <span class="syn-attr">border</span>: <span class="syn-num">1</span><span class="syn-str">px</span> <span class="syn-kw">solid</span> <span class="syn-str">var(--color-border)</span>;
+  <span class="syn-attr">border-radius</span>: <span class="syn-str">var(--radius)</span>;
+  <span class="syn-attr">box-shadow</span>: <span class="syn-str">var(--shadow)</span>;
+}</code></pre>
+      </div>
+
+      <div class="key-concept">
+        <h4>Why CSS Variables Are Essential</h4>
+        <p>Imagine you have <code>#8b5cf6</code> in 47 places and the client asks for a different purple. Without variables, you find-and-replace 47 times and hope you didn't miss one. With variables, you change <strong>one line</strong>: <code>--color-primary: #6366f1;</code>. Every modern CSS framework and design system uses variables. Start using them from day one.</p>
+      </div>
+
+      <p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties" target="_blank">Source: MDN — Using CSS Custom Properties</a></p>
+
+      <!-- ==================== SECTION 10: WIDTH/HEIGHT ==================== -->
+      <h2>10. Width &amp; Height — Auto, Min, and Max</h2>
+      <p>Understanding how width and height behave prevents hours of frustration:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Behavior</th>
+            <th>Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>width: auto</code></td>
+            <td><strong>Default for block.</strong> Fills parent's width.</td>
+            <td>Default — usually leave it alone</td>
+          </tr>
+          <tr>
+            <td><code>width: 100%</code></td>
+            <td>Explicitly fills parent width (same as auto for block, but useful for replaced elements like <code>&lt;img&gt;</code>).</td>
+            <td>Making images responsive</td>
+          </tr>
+          <tr>
+            <td><code>max-width</code></td>
+            <td>Element can shrink smaller, but never exceeds this. <strong>This is how responsive containers work.</strong></td>
+            <td><code>max-width: 760px; margin: 0 auto;</code> — centered container</td>
+          </tr>
+          <tr>
+            <td><code>min-width</code></td>
+            <td>Element can grow bigger, but never shrinks below this.</td>
+            <td>Buttons that need a minimum clickable width</td>
+          </tr>
+          <tr>
+            <td><code>height: auto</code></td>
+            <td><strong>Default.</strong> Height grows to fit content.</td>
+            <td>Leave it alone 95% of the time</td>
+          </tr>
+          <tr>
+            <td><code>min-height: 100vh</code></td>
+            <td>At least full viewport height, but can grow.</td>
+            <td>Main content area (so footer stays at bottom)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout warning">
+        <strong>⚠️ Avoid Fixed Heights</strong>
+        Setting a fixed <code>height</code> on text containers is the #1 cause of broken layouts. Text length varies. Mobile screens are narrow, so text wraps more. Use <code>min-height</code> instead, and let the content determine the height.
+      </div>
+
+      <!-- ==================== PRACTICE ZONE ==================== -->
+      <div class="practice-zone">
+        <h3>Interactive Practice Zone</h3>
+        <p>Test your understanding of CSS display, positioning, transitions, and more.</p>
+
+        <!-- Progress Bar -->
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill"></div>
+        </div>
+
+        <!-- Question 1 -->
+        <div class="quiz-step">
+          <div class="quiz-question">Question 1: Why does setting <code>width</code> on a <code>&lt;span&gt;</code> have no effect by default?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="false">Because spans don't support the width property</button>
+            <button class="quiz-option" data-correct="true">Because spans are inline elements — inline ignores width and height</button>
+            <button class="quiz-option" data-correct="false">Because spans need a class selector to apply width</button>
+          </div>
+          <div class="quiz-feedback"
+               data-correct-text="Correct! Inline elements ignore width and height. To make a span respect width, change its display to inline-block or block."
+               data-incorrect-text="Not quite. The issue is that <span> is display: inline by default, and inline elements ignore width and height. Fix: display: inline-block.">
+          </div>
+          <button class="quiz-next-btn">Next Question →</button>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="quiz-step">
+          <div class="quiz-question">Question 2: Where should the <code>transition</code> property be placed?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="true">On the base state of the element (not on :hover)</button>
+            <button class="quiz-option" data-correct="false">On the :hover pseudo-class</button>
+            <button class="quiz-option" data-correct="false">In a separate animation file</button>
+          </div>
+          <div class="quiz-feedback"
+               data-correct-text="Correct! Transition goes on the base state so it applies both when hovering IN and hovering OUT. Putting it on :hover only animates the hover-in, and the hover-out snaps instantly."
+               data-incorrect-text="Not quite. Put transition on the base state, not on :hover. This ensures smooth animation in both directions (hover in AND hover out).">
+          </div>
+          <button class="quiz-next-btn">Next Question →</button>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="quiz-step">
+          <div class="quiz-question">Question 3: To position a badge in the top-right corner of a card, what combination do you use?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="false">Card: position: absolute; Badge: position: fixed</button>
+            <button class="quiz-option" data-correct="true">Card: position: relative; Badge: position: absolute</button>
+            <button class="quiz-option" data-correct="false">Card: position: static; Badge: position: relative</button>
+          </div>
+          <div class="quiz-feedback"
+               data-correct-text="Correct! Set the parent to position: relative (creates positioning context). Set the child to position: absolute with top: 0; right: 0. This is the most common positioning pattern in CSS."
+               data-incorrect-text="Not quite. The pattern is: parent = relative, child = absolute. The absolute child positions itself relative to the nearest non-static ancestor.">
+          </div>
+          <button class="quiz-next-btn">Next Question →</button>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="quiz-step">
+          <div class="quiz-question">Question 4: What is the difference between <code>display: none</code> and <code>opacity: 0</code>?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="false">They do the same thing</button>
+            <button class="quiz-option" data-correct="false">display: none fades out; opacity: 0 removes instantly</button>
+            <button class="quiz-option" data-correct="true">display: none removes the element from the layout; opacity: 0 makes it invisible but it still takes up space</button>
+          </div>
+          <div class="quiz-feedback"
+               data-correct-text="Correct! display: none completely removes the element (no space, no interaction). opacity: 0 makes it invisible but it still occupies its space in the layout. opacity can be transitioned; display cannot."
+               data-incorrect-text="Not quite. display: none removes the element entirely (takes no space). opacity: 0 hides it visually but it still takes up space and can be animated with transitions.">
+          </div>
+          <button class="quiz-next-btn">Next Question →</button>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="quiz-step">
+          <div class="quiz-question">Question 5: What does <code>var(--color-primary)</code> do in CSS?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="false">Creates a new variable called color-primary</button>
+            <button class="quiz-option" data-correct="true">References the value of a CSS custom property named --color-primary</button>
+            <button class="quiz-option" data-correct="false">Imports a color from a JavaScript variable</button>
+          </div>
+          <div class="quiz-feedback"
+               data-correct-text="Correct! var() reads the value of a CSS custom property. You define them with --name: value on :root, then use them anywhere with var(--name)."
+               data-incorrect-text="Not quite. var(--color-primary) reads the value of a custom property defined elsewhere (usually on :root). It does NOT create the variable — the --name: value declaration does that.">
+          </div>
+          <button class="quiz-next-btn">Next Question →</button>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="quiz-step">
+          <div class="quiz-question">Question 6: What pseudo-class fires when the user presses Tab to focus a form input?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="false">:hover</button>
+            <button class="quiz-option" data-correct="false">:active</button>
+            <button class="quiz-option" data-correct="true">:focus</button>
+          </div>
+          <div class="quiz-feedback"
+               data-correct-text="Correct! :focus activates when an element receives keyboard focus (via Tab) or is clicked into. It's critical for accessibility — keyboard users navigate entirely through focus."
+               data-incorrect-text="Not quite. :focus fires on keyboard focus (Tab key) or click-into. :hover is mouse-only. :active fires during a mouse click (mousedown).">
+          </div>
+          <button class="quiz-next-btn">Show Results →</button>
+        </div>
+
+        <!-- Results Card -->
+        <div class="quiz-step quiz-results-card">
+          <div class="quiz-score-circle">
+            <span class="quiz-score-display">0</span>/<span class="quiz-total-questions-display">6</span>
+          </div>
+          <h4 class="quiz-feedback-heading" style="margin-bottom: 0.5rem; font-size: 1.3rem;">Quiz Completed!</h4>
+          <p>Come back and retry this quiz tomorrow — spaced repetition builds permanent knowledge.</p>
+          <button class="quiz-retry-btn">Retry Quiz</button>
+        </div>
+      </div>
+
+      <!-- ==================== BUILD CHALLENGE ==================== -->
+      <h2>11. Build Challenge: Interactive Portfolio Upgrade</h2>
+      <p>Take your styled portfolio from Lesson 4 and level it up with everything you learned in this lesson:</p>
+
+      <ol>
+        <li>Open <code>practices/lesson4-style.css</code> (or create <code>practices/lesson5-style.css</code>)</li>
+        <li>Add <strong>CSS variables</strong> at the top:
+          <ul>
+            <li>Define <code>--color-primary</code>, <code>--color-text</code>, <code>--color-bg</code>, <code>--color-border</code>, <code>--radius</code></li>
+            <li>Replace all hardcoded colors with <code>var(--color-primary)</code> etc.</li>
+          </ul>
+        </li>
+        <li>Add <strong>hover effects</strong> on navigation links:
+          <ul>
+            <li>Color change on <code>:hover</code></li>
+            <li>A <code>transition: all 0.2s ease;</code> on the base state</li>
+          </ul>
+        </li>
+        <li>Add a <strong>project card</strong> with:
+          <ul>
+            <li>Border, padding, <code>border-radius</code></li>
+            <li><code>box-shadow</code> on hover (use <code>transition</code>!)</li>
+            <li><code>transform: translateY(-2px)</code> on hover</li>
+          </ul>
+        </li>
+        <li>Add a <strong>gradient</strong> to the header or hero section</li>
+        <li>Style the footer with <code>opacity</code> for muted text</li>
+        <li>Use <code>overflow: hidden</code> on the card if it has an image</li>
+      </ol>
+
+      <div class="callout warning">
+        <strong>⚠️ Write It Yourself</strong>
+        Don't copy from the code blocks above. Use the CSS Foundations reference sheet if you forget a property name, but pick your own colors, your own gradient angles, your own shadow values. Making design decisions is part of being a professional developer.
+      </div>
+
+      <p><strong>Primary Source:</strong> For every CSS property, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference" target="_blank">MDN CSS Reference</a> is the canonical documentation. Also check <a href="https://www.youtube.com/@KevinJPowell" target="_blank">Kevin Powell</a> for CSS positioning and transitions videos.</p>
+
+      <p><em>Finished the build? Show me your updated portfolio and I'll review it before we move on to Flexbox layout.</em></p>
+    </main>
+
+    <footer class="navigation-footer">
+      <a href="0004-css-foundations.html">← Lesson 4: CSS Foundations</a>
+      <a href="0006-css-layout-flexbox.html">Lesson 6: CSS Layout (Flexbox) →</a>
+    </footer>
+  </div>
+</body>
+</html>

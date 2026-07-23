@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 4: CSS Foundations — Making Pages Look Professional</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/quiz.js" defer></script>
+  <script src="../assets/fill-blank.js" defer></script>
+  <script src="../assets/css-playground.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="lesson-phase">Phase 2 — CSS</span>
+      <div class="lesson-meta">Lesson 0004 • Beginner</div>
+      <h1>CSS Foundations</h1>
+      <p>Your HTML pages have structure but no style. CSS is the language that turns a skeleton into a real website. This lesson covers the fundamentals: how to write CSS, how the browser decides which styles win, and the box model that controls every element's size.</p>
+    </header>
+
+    <main>
+      <!-- ==================== SECTION 1 ==================== -->
+      <h2>1. What CSS Actually Does</h2>
+      <p><strong>CSS</strong> (Cascading Style Sheets) controls the <em>visual presentation</em> of HTML. HTML defines <em>what</em> things are. CSS defines <em>how they look</em>: colors, fonts, spacing, layout, animations.</p>
+
+      <p>Without CSS, every website looks like a plain academic paper from 1995. With CSS, the same HTML can look like a SaaS landing page, a portfolio, or an e-commerce storefront.</p>
+
+      <div class="key-concept">
+        <h4>The Separation Principle</h4>
+        <p>Professional developers keep HTML and CSS in <strong>separate files</strong>. HTML = structure. CSS = presentation. Never use inline styles (<code>style="color: red"</code>) in production — it's impossible to maintain and overrides everything. You'll understand why when we cover specificity.</p>
+      </div>
+
+      <p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/What_is_CSS" target="_blank">Source: MDN — What is CSS?</a></p>
+
+      <!-- ==================== SECTION 2 ==================== -->
+      <h2>2. Three Ways to Add CSS</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>How</th>
+            <th>When to Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>External stylesheet</strong> ✅</td>
+            <td><code>&lt;link rel="stylesheet" href="style.css"&gt;</code> in <code>&lt;head&gt;</code></td>
+            <td><strong>Always.</strong> This is the professional standard.</td>
+          </tr>
+          <tr>
+            <td><strong>Internal stylesheet</strong></td>
+            <td><code>&lt;style&gt;</code> block inside <code>&lt;head&gt;</code></td>
+            <td>Quick prototyping, single-page demos only.</td>
+          </tr>
+          <tr>
+            <td><strong>Inline styles</strong> ❌</td>
+            <td><code>&lt;p style="color: red"&gt;</code></td>
+            <td>Almost never. Breaks separation, unmaintainable.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">index.html (linking CSS)</span>
+        </div>
+        <pre><code><span class="syn-tag">&lt;head&gt;</span>
+  <span class="syn-tag">&lt;meta</span> <span class="syn-attr">charset</span>=<span class="syn-str">"UTF-8"</span><span class="syn-tag">&gt;</span>
+  <span class="syn-tag">&lt;meta</span> <span class="syn-attr">name</span>=<span class="syn-str">"viewport"</span> <span class="syn-attr">content</span>=<span class="syn-str">"width=device-width, initial-scale=1.0"</span><span class="syn-tag">&gt;</span>
+  <span class="syn-tag">&lt;title&gt;</span>My Portfolio<span class="syn-tag">&lt;/title&gt;</span>
+  <span class="syn-tag">&lt;link</span> <span class="syn-attr">rel</span>=<span class="syn-str">"stylesheet"</span> <span class="syn-attr">href</span>=<span class="syn-str">"style.css"</span><span class="syn-tag">&gt;</span>
+<span class="syn-tag">&lt;/head&gt;</span></code></pre>
+      </div>
+
+      <!-- ==================== SECTION 3 ==================== -->
+      <h2>3. CSS Anatomy: Selectors, Properties, Values</h2>
+      <p>Every CSS rule follows this pattern:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">anatomy.css</span>
+        </div>
+        <pre><code><span class="syn-tag">selector</span> {
+  <span class="syn-attr">property</span>: <span class="syn-str">value</span>;
+  <span class="syn-attr">property</span>: <span class="syn-str">value</span>;
+}</code></pre>
+      </div>
+
+      <ul>
+        <li><strong>Selector</strong> — <em>what</em> to style (which HTML element)</li>
+        <li><strong>Property</strong> — <em>which aspect</em> to change (color, font-size, margin)</li>
+        <li><strong>Value</strong> — <em>how</em> to change it (red, 16px, 2rem)</li>
+      </ul>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">style.css</span>
+        </div>
+        <pre><code><span class="syn-cmt">/* Select ALL &lt;h1&gt; elements */</span>
+<span class="syn-tag">h1</span> {
+  <span class="syn-attr">color</span>: <span class="syn-str">#1d1d1f</span>;
+  <span class="syn-attr">font-size</span>: <span class="syn-str">2.5rem</span>;
+  <span class="syn-attr">font-family</span>: <span class="syn-str">'Inter', sans-serif</span>;
+}</code></pre>
+      </div>
+
+      <!-- ==================== SECTION 4 ==================== -->
+      <h2>4. Selectors — Targeting the Right Elements</h2>
+      <p>Selectors are the aiming system of CSS. You must learn these four cold:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Selector</th>
+            <th>Syntax</th>
+            <th>Selects</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Element</strong></td>
+            <td><code>p { }</code></td>
+            <td>All <code>&lt;p&gt;</code> tags on the page</td>
+          </tr>
+          <tr>
+            <td><strong>Class</strong></td>
+            <td><code>.card { }</code></td>
+            <td>All elements with <code>class="card"</code></td>
+          </tr>
+          <tr>
+            <td><strong>ID</strong></td>
+            <td><code>#hero { }</code></td>
+            <td>The one element with <code>id="hero"</code></td>
+          </tr>
+          <tr>
+            <td><strong>Universal</strong></td>
+            <td><code>* { }</code></td>
+            <td>Every element on the page</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="key-concept">
+        <h4>Class vs. ID: The Professional Rule</h4>
+        <p><strong>Use classes for styling.</strong> IDs are unique — only one per page — and have very high specificity, making them hard to override. Professional codebases use classes for 99% of CSS. IDs are reserved for JavaScript hooks and anchor links. If you see yourself writing <code>#header { }</code>, stop and use <code>.header { }</code> instead.</p>
+      </div>
+
+      <h3>Combining Selectors</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Pattern</th>
+            <th>Syntax</th>
+            <th>Meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Descendant</strong></td>
+            <td><code>nav a { }</code></td>
+            <td>All <code>&lt;a&gt;</code> tags <em>inside</em> a <code>&lt;nav&gt;</code></td>
+          </tr>
+          <tr>
+            <td><strong>Multiple</strong></td>
+            <td><code>h1, h2, h3 { }</code></td>
+            <td>All h1, h2, <em>and</em> h3 tags</td>
+          </tr>
+          <tr>
+            <td><strong>Chained</strong></td>
+            <td><code>.card.featured { }</code></td>
+            <td>Elements with <em>both</em> classes</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Basic_selectors" target="_blank">Source: MDN — CSS Selectors</a></p>
+
+      <!-- ==================== PLAYGROUND 1 ==================== -->
+      <h3>🛝 Try It: Selectors Playground</h3>
+      <p>Edit the CSS below and watch the preview update instantly. Try changing the color of just the <code>.highlight</code> class.</p>
+
+      <div class="css-playground" data-html='<h2 style="margin:0 0 0.5rem 0; font-family: sans-serif;">About Me</h2><p style="font-family: sans-serif; margin: 0 0 0.5rem 0;">I am a <span class="highlight">full stack developer</span> building modern web apps.</p><p style="font-family: sans-serif; margin: 0;">I specialize in <span class="highlight">React</span> and <span class="highlight">Next.js</span>.</p>'>
+        <textarea class="css-playground-editor">h2 {
+  color: #1d1d1f;
+  font-size: 1.5rem;
+}
+
+p {
+  color: #515154;
+  line-height: 1.6;
+}
+
+.highlight {
+  color: #8b5cf6;
+  font-weight: 700;
+}</textarea>
+      </div>
+
+      <!-- ==================== SECTION 5 ==================== -->
+      <h2>5. Colors in CSS</h2>
+      <p>There are multiple ways to specify colors. You should know all three:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Format</th>
+            <th>Example</th>
+            <th>When to Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Named</strong></td>
+            <td><code>color: red;</code></td>
+            <td>Quick prototyping only. Limited palette.</td>
+          </tr>
+          <tr>
+            <td><strong>Hex</strong></td>
+            <td><code>color: #8b5cf6;</code></td>
+            <td>Most common in production. 6 hex digits = R G B.</td>
+          </tr>
+          <tr>
+            <td><strong>RGB / RGBA</strong></td>
+            <td><code>color: rgba(139, 92, 246, 0.8);</code></td>
+            <td>When you need transparency (the alpha channel).</td>
+          </tr>
+          <tr>
+            <td><strong>HSL</strong></td>
+            <td><code>color: hsl(262, 90%, 66%);</code></td>
+            <td>Most intuitive: Hue (color), Saturation, Lightness. Great for building palettes.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout tip">
+        <strong>💡 Pro Tip: HSL is Your Friend</strong>
+        HSL is the most intuitive color format. Want a darker shade? Lower the lightness. Want it more muted? Lower the saturation. This is how professional designers build color palettes — one hue, multiple lightness values.
+      </div>
+
+      <!-- ==================== SECTION 6 ==================== -->
+      <h2>6. Units: px, rem, em, %</h2>
+      <p>CSS uses different units for different purposes. Choosing the right unit is a hallmark of a professional developer:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Unit</th>
+            <th>Meaning</th>
+            <th>Use For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>px</code></td>
+            <td>Pixel — absolute, fixed size</td>
+            <td>Borders, shadows, tiny details</td>
+          </tr>
+          <tr>
+            <td><code>rem</code></td>
+            <td>Relative to the <strong>root</strong> font size (usually 16px)</td>
+            <td><strong>Font sizes, spacing, padding.</strong> The go-to unit.</td>
+          </tr>
+          <tr>
+            <td><code>em</code></td>
+            <td>Relative to the <strong>parent's</strong> font size</td>
+            <td>Internal component spacing that should scale with text</td>
+          </tr>
+          <tr>
+            <td><code>%</code></td>
+            <td>Percentage of the parent element</td>
+            <td>Widths, responsive layouts</td>
+          </tr>
+          <tr>
+            <td><code>vh</code> / <code>vw</code></td>
+            <td>Viewport height / width (1vh = 1% of browser height)</td>
+            <td>Full-screen hero sections, modals</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="key-concept">
+        <h4>The <code>rem</code> Rule</h4>
+        <p>Use <code>rem</code> for almost everything — font sizes, margins, paddings. The default root font size is 16px, so <code>1rem</code> = 16px, <code>1.5rem</code> = 24px, <code>2rem</code> = 32px. If the user increases their browser's default font size (for accessibility), <code>rem</code> values scale automatically. <code>px</code> does not. This is why <code>rem</code> is the professional choice.</p>
+      </div>
+
+      <!-- ==================== SECTION 7 ==================== -->
+      <h2>7. The Box Model — The Most Important Concept in CSS</h2>
+      <p>Every HTML element is a <strong>rectangular box</strong>. The box model describes the layers that make up that box, from inside out:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">box-model-layers.txt</span>
+        </div>
+        <pre><code>┌──────────────────────────────────────┐
+│            <span class="syn-attr">MARGIN</span>                     │  ← Space OUTSIDE the border
+│  ┌────────────────────────────────┐  │     (pushes other elements away)
+│  │         <span class="syn-kw">BORDER</span>                 │  │  ← Visible line around the element
+│  │  ┌──────────────────────────┐  │  │
+│  │  │       <span class="syn-str">PADDING</span>             │  │  │  ← Space INSIDE the border
+│  │  │  ┌────────────────────┐  │  │  │     (between border and content)
+│  │  │  │     <span class="syn-tag">CONTENT</span>        │  │  │  │  ← Your text, images, etc.
+│  │  │  │  (width × height)  │  │  │  │
+│  │  │  └────────────────────┘  │  │  │
+│  │  └──────────────────────────┘  │  │
+│  └────────────────────────────────┘  │
+└──────────────────────────────────────┘</code></pre>
+      </div>
+
+      <div class="vocabulary-box">
+        <h4>Box Model Properties</h4>
+        <div class="vocabulary-grid">
+          <div class="vocabulary-item">
+            <span class="word">content</span>
+            <div class="meaning">The actual stuff — text, image, etc. Controlled by <code>width</code> and <code>height</code>.</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">padding</span>
+            <div class="meaning">Space <em>inside</em> the border, between border and content. Background color fills this area.</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">border</span>
+            <div class="meaning">The visible line around the element. Set with: <code>border: 1px solid #ccc;</code></div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">margin</span>
+            <div class="meaning">Space <em>outside</em> the border. Pushes other elements away. Transparent — never colored.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">box-model.css</span>
+        </div>
+        <pre><code><span class="syn-tag">.card</span> {
+  <span class="syn-attr">width</span>: <span class="syn-num">300</span><span class="syn-str">px</span>;
+  <span class="syn-attr">padding</span>: <span class="syn-num">1.5</span><span class="syn-str">rem</span>;         <span class="syn-cmt">/* all 4 sides */</span>
+  <span class="syn-attr">border</span>: <span class="syn-num">1</span><span class="syn-str">px</span> <span class="syn-kw">solid</span> <span class="syn-str">#e5e5e7</span>;
+  <span class="syn-attr">margin</span>: <span class="syn-num">2</span><span class="syn-str">rem</span> <span class="syn-num">0</span>;          <span class="syn-cmt">/* top/bottom: 2rem, left/right: 0 */</span>
+  <span class="syn-attr">border-radius</span>: <span class="syn-num">12</span><span class="syn-str">px</span>;     <span class="syn-cmt">/* rounded corners */</span>
+}</code></pre>
+      </div>
+
+      <h3>The <code>box-sizing</code> Fix</h3>
+      <p>By default, <code>width: 300px</code> sets only the <em>content</em> width. Padding and border are added <em>on top</em>, making the element wider than 300px. This is insane behavior. Every professional project adds this fix at the top of their CSS:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">reset.css (always include this)</span>
+        </div>
+        <pre><code><span class="syn-tag">*</span> {
+  <span class="syn-attr">box-sizing</span>: <span class="syn-str">border-box</span>;  <span class="syn-cmt">/* padding and border included in width */</span>
+  <span class="syn-attr">margin</span>: <span class="syn-num">0</span>;
+  <span class="syn-attr">padding</span>: <span class="syn-num">0</span>;
+}</code></pre>
+      </div>
+
+      <div class="callout warning">
+        <strong>⚠️ Always Use <code>box-sizing: border-box</code></strong>
+        Without this, every width calculation is a headache. With it, <code>width: 300px</code> means the <em>total</em> width is 300px, including padding and border. Every CSS framework, every professional project, every component library includes this reset. Do it once, forget about it forever.
+      </div>
+
+      <p><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model" target="_blank">Source: MDN — The CSS Box Model</a></p>
+
+      <!-- ==================== PLAYGROUND 2 ==================== -->
+      <h3>🛝 Try It: Box Model Playground</h3>
+      <p>Edit the padding, margin, and border values. Watch how they change the box. Try making the padding <code>3rem</code> and see what happens.</p>
+
+      <div class="css-playground" data-html='<div class="box" style="font-family: sans-serif;">I am a box. Change my padding, margin, and border to see the box model in action.</div>'>
+        <textarea class="css-playground-editor">.box {
+  width: 280px;
+  padding: 1.5rem;
+  border: 3px solid #8b5cf6;
+  margin: 1rem;
+  border-radius: 12px;
+  background-color: #f0ebff;
+  color: #1d1d1f;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  box-sizing: border-box;
+}</textarea>
+      </div>
+
+      <!-- ==================== SECTION 8 ==================== -->
+      <h2>8. Typography — Making Text Look Professional</h2>
+      <p>Bad typography is the fastest way to make a website look amateur. Here are the properties that matter:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">typography.css</span>
+        </div>
+        <pre><code><span class="syn-tag">body</span> {
+  <span class="syn-attr">font-family</span>: <span class="syn-str">'Inter'</span>, <span class="syn-str">system-ui</span>, <span class="syn-str">sans-serif</span>;
+  <span class="syn-attr">font-size</span>: <span class="syn-num">1</span><span class="syn-str">rem</span>;        <span class="syn-cmt">/* 16px base */</span>
+  <span class="syn-attr">line-height</span>: <span class="syn-num">1.6</span>;       <span class="syn-cmt">/* breathing room between lines */</span>
+  <span class="syn-attr">color</span>: <span class="syn-str">#1d1d1f</span>;         <span class="syn-cmt">/* near-black, not pure #000 */</span>
+}
+
+<span class="syn-tag">h1</span> {
+  <span class="syn-attr">font-size</span>: <span class="syn-num">2.5</span><span class="syn-str">rem</span>;      <span class="syn-cmt">/* 40px */</span>
+  <span class="syn-attr">font-weight</span>: <span class="syn-num">700</span>;       <span class="syn-cmt">/* bold */</span>
+  <span class="syn-attr">letter-spacing</span>: <span class="syn-num">-0.02</span><span class="syn-str">em</span>; <span class="syn-cmt">/* tighten large text */</span>
+  <span class="syn-attr">line-height</span>: <span class="syn-num">1.1</span>;       <span class="syn-cmt">/* tighter for headings */</span>
+}
+
+<span class="syn-tag">p</span> {
+  <span class="syn-attr">margin-bottom</span>: <span class="syn-num">1.25</span><span class="syn-str">rem</span>; <span class="syn-cmt">/* space between paragraphs */</span>
+  <span class="syn-attr">max-width</span>: <span class="syn-num">65</span><span class="syn-str">ch</span>;        <span class="syn-cmt">/* ideal reading width (~65 characters) */</span>
+}</code></pre>
+      </div>
+
+      <div class="callout tip">
+        <strong>💡 Professional Typography Tips</strong>
+        <ul style="margin-top: 0.5rem; margin-bottom: 0;">
+          <li>Never use pure black (<code>#000</code>). Use near-black (<code>#1d1d1f</code>). It's easier on the eyes.</li>
+          <li>Body <code>line-height: 1.5</code> to <code>1.7</code>. Headings: <code>1.1</code> to <code>1.3</code>.</li>
+          <li>Use <a href="https://fonts.google.com/" target="_blank">Google Fonts</a> for professional typefaces. Popular choices: Inter, DM Sans, Plus Jakarta Sans.</li>
+          <li>Limit your page to 2 fonts maximum. More looks chaotic.</li>
+        </ul>
+      </div>
+
+      <h3>Loading a Google Font</h3>
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">index.html (in &lt;head&gt;)</span>
+        </div>
+        <pre><code><span class="syn-tag">&lt;link</span> <span class="syn-attr">rel</span>=<span class="syn-str">"preconnect"</span> <span class="syn-attr">href</span>=<span class="syn-str">"https://fonts.googleapis.com"</span><span class="syn-tag">&gt;</span>
+<span class="syn-tag">&lt;link</span> <span class="syn-attr">rel</span>=<span class="syn-str">"preconnect"</span> <span class="syn-attr">href</span>=<span class="syn-str">"https://fonts.gstatic.com"</span> <span class="syn-attr">crossorigin</span><span class="syn-tag">&gt;</span>
+<span class="syn-tag">&lt;link</span> <span class="syn-attr">href</span>=<span class="syn-str">"https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap"</span>
+      <span class="syn-attr">rel</span>=<span class="syn-str">"stylesheet"</span><span class="syn-tag">&gt;</span></code></pre>
+      </div>
+
+      <!-- ==================== SECTION 9 ==================== -->
+      <h2>9. The Cascade &amp; Specificity — Which Style Wins?</h2>
+      <p>When two CSS rules target the same element, which one wins? CSS has a scoring system called <strong>specificity</strong>. Think of it as a 3-digit number:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Selector Type</th>
+            <th>Score</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Element (<code>p</code>, <code>h1</code>, <code>div</code>)</td>
+            <td><strong>0-0-1</strong></td>
+            <td><code>p { color: gray; }</code></td>
+          </tr>
+          <tr>
+            <td>Class (<code>.card</code>, <code>.active</code>)</td>
+            <td><strong>0-1-0</strong></td>
+            <td><code>.card { color: blue; }</code></td>
+          </tr>
+          <tr>
+            <td>ID (<code>#hero</code>)</td>
+            <td><strong>1-0-0</strong></td>
+            <td><code>#hero { color: red; }</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Higher score wins. If scores tie, the <strong>last rule written</strong> wins. And <code>!important</code> overrides everything (but never use it — it's a code smell that means your selectors are broken).</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">specificity-example.css</span>
+        </div>
+        <pre><code><span class="syn-cmt">/* Score: 0-0-1 — element selector */</span>
+<span class="syn-tag">p</span> { <span class="syn-attr">color</span>: <span class="syn-str">gray</span>; }
+
+<span class="syn-cmt">/* Score: 0-1-0 — class selector (WINS over element) */</span>
+<span class="syn-tag">.intro</span> { <span class="syn-attr">color</span>: <span class="syn-str">blue</span>; }
+
+<span class="syn-cmt">/* Score: 1-0-0 — ID selector (WINS over everything) */</span>
+<span class="syn-tag">#welcome</span> { <span class="syn-attr">color</span>: <span class="syn-str">red</span>; }
+
+<span class="syn-cmt">/* A &lt;p class="intro" id="welcome"&gt; would be RED */</span></code></pre>
+      </div>
+
+      <p><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity" target="_blank">Source: MDN — Specificity</a></p>
+
+      <!-- ==================== PLAYGROUND 3 ==================== -->
+      <h3>🛝 Try It: Specificity Battle</h3>
+      <p>The text below has <code>class="intro"</code> and <code>id="welcome"</code>. Edit the CSS to see which rule wins. Try removing the ID rule and watch the class take over.</p>
+
+      <div class="css-playground" data-html='<p id="welcome" class="intro" style="font-family: sans-serif; margin: 0;">Which color will I be? Edit the CSS to find out!</p>'>
+        <textarea class="css-playground-editor">/* Element: score 0-0-1 */
+p {
+  color: gray;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Class: score 0-1-0 */
+.intro {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* ID: score 1-0-0 */
+#welcome {
+  color: #dc2626;
+}</textarea>
+      </div>
+
+      <!-- ==================== SECTION 10 ==================== -->
+      <h2>10. Essential Beginner Properties</h2>
+      <p>Here are the properties you'll use every single day. This is not a complete list — it's the ones that matter right now:</p>
+
+      <div class="vocabulary-box">
+        <h4>Must-Know Properties</h4>
+        <div class="vocabulary-grid">
+          <div class="vocabulary-item">
+            <span class="word">color</span>
+            <div class="meaning">Text color</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">background-color</span>
+            <div class="meaning">Element background</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">font-size</span>
+            <div class="meaning">Text size (use <code>rem</code>)</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">font-weight</span>
+            <div class="meaning">400 = normal, 600 = semi-bold, 700 = bold</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">font-family</span>
+            <div class="meaning">Typeface (always include a fallback)</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">line-height</span>
+            <div class="meaning">Space between lines (1.6 for body text)</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">padding</span>
+            <div class="meaning">Inner spacing</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">margin</span>
+            <div class="meaning">Outer spacing</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">border</span>
+            <div class="meaning"><code>width style color</code> (e.g., <code>1px solid #ccc</code>)</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">border-radius</span>
+            <div class="meaning">Rounded corners (<code>12px</code> = modern, <code>50%</code> = circle)</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">width / max-width</span>
+            <div class="meaning">Element width. <code>max-width</code> for responsive containers.</div>
+          </div>
+          <div class="vocabulary-item">
+            <span class="word">text-align</span>
+            <div class="meaning"><code>left</code>, <code>center</code>, <code>right</code></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PRACTICE ZONE ==================== -->
+      <div class="practice-zone">
+        <h3>Interactive Practice Zone</h3>
+        <p>Test your understanding of CSS fundamentals.</p>
+
+        <!-- Progress Bar -->
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill"></div>
+        </div>
+
+        <!-- Question 1 -->
+        <div class="quiz-step">
+          <div class="quiz-question">Question 1: What is the professional way to add CSS to an HTML page?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="false">Using inline style attributes on every element</button>
+            <button class="quiz-option" data-correct="true">Linking an external .css file in the head</button>
+            <button class="quiz-option" data-correct="false">Writing all CSS in a style tag in the body</button>
+          </div>
+          <div class="quiz-feedback"
+               data-correct-text="Correct! External stylesheets are the standard. They keep HTML and CSS separate, can be cached by the browser, and can be shared across multiple pages."
+               data-incorrect-text="Not quite. The professional approach is linking an external .css file in the <head>. Inline styles and <style> tags should be avoided in production.">
+          </div>
+          <button class="quiz-next-btn">Next Question →</button>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="quiz-step">
+          <div class="quiz-question">Question 2: In CSS, what does <code>.card { }</code> select?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="false">An element with id="card"</button>
+            <button class="quiz-option" data-correct="false">All &lt;card&gt; HTML elements</button>
+            <button class="quiz-option" data-correct="true">All elements with class="card"</button>
+          </div>
+          <div class="quiz-feedback"
+               data-correct-text="Correct! A dot (.) prefix targets class names. A hash (#) targets IDs. No prefix targets element/tag names."
+               data-incorrect-text="Not quite. The dot (.) is the class selector. .card targets all elements with class='card'. # is for IDs, no prefix is for elements.">
+          </div>
+          <button class="quiz-next-btn">Next Question →</button>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="quiz-step">
+          <div class="quiz-question">Question 3: In the box model, what is the space <em>inside</em> the border called?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="false">Margin</button>
+            <button class="quiz-option" data-correct="true">Padding</button>
+            <button class="quiz-option" data-correct="false">Content</button>
+          </div>
+          <div class="quiz-feedback"
+               data-correct-text="Correct! Padding is the space between the border and the content. Margin is outside the border. Think: padding is INside, margin is OUTside."
+               data-incorrect-text="Not quite. Padding = inside the border. Margin = outside the border. Content = the actual text/images.">
+          </div>
+          <button class="quiz-next-btn">Next Question →</button>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="quiz-step">
+          <div class="quiz-question">Question 4: Why should you use <code>rem</code> instead of <code>px</code> for font sizes?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="false">rem values make text render faster in the browser</button>
+            <button class="quiz-option" data-correct="false">rem values look better on high-resolution screens</button>
+            <button class="quiz-option" data-correct="true">rem scales with user's accessibility font size settings</button>
+          </div>
+          <div class="quiz-feedback"
+               data-correct-text="Correct! rem is relative to the root font size. If a user increases their browser's default font size (for accessibility), rem values scale proportionally. px does not."
+               data-incorrect-text="Not quite. The key advantage of rem is accessibility. It scales when users change their browser's default font size. px is fixed and ignores user preferences.">
+          </div>
+          <button class="quiz-next-btn">Next Question →</button>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="quiz-step">
+          <div class="quiz-question">Question 5: If a <code>&lt;p&gt;</code> has both <code>class="intro"</code> and an element selector <code>p { }</code>, which style wins?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="true">The class selector (.intro) — higher specificity</button>
+            <button class="quiz-option" data-correct="false">The element selector (p) — it came first</button>
+            <button class="quiz-option" data-correct="false">Neither — they cancel each other out</button>
+          </div>
+          <div class="quiz-feedback"
+               data-correct-text="Correct! Class selectors (0-1-0) always beat element selectors (0-0-1). Specificity score determines the winner, not order."
+               data-incorrect-text="Not quite. The class selector wins because it has higher specificity (0-1-0 vs 0-0-1). Order only matters when specificity is equal.">
+          </div>
+          <button class="quiz-next-btn">Next Question →</button>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="quiz-step">
+          <div class="quiz-question">Question 6: What does <code>box-sizing: border-box</code> do?</div>
+          <div class="quiz-options">
+            <button class="quiz-option" data-correct="false">Makes the element a square</button>
+            <button class="quiz-option" data-correct="true">Includes padding and border inside the declared width</button>
+            <button class="quiz-option" data-correct="false">Adds a default border to every element</button>
+          </div>
+          <div class="quiz-feedback"
+               data-correct-text="Correct! With border-box, width: 300px means the TOTAL width is 300px (content + padding + border). Without it, padding and border are added on top of the width."
+               data-incorrect-text="Not quite. border-box makes width and height include padding and border. So width: 300px is the final, total width. Every professional project uses this.">
+          </div>
+          <button class="quiz-next-btn">Show Results →</button>
+        </div>
+
+        <!-- Results Card -->
+        <div class="quiz-step quiz-results-card">
+          <div class="quiz-score-circle">
+            <span class="quiz-score-display">0</span>/<span class="quiz-total-questions-display">6</span>
+          </div>
+          <h4 class="quiz-feedback-heading" style="margin-bottom: 0.5rem; font-size: 1.3rem;">Quiz Completed!</h4>
+          <p>Come back and retry this quiz tomorrow — spaced repetition builds permanent knowledge.</p>
+          <button class="quiz-retry-btn">Retry Quiz</button>
+        </div>
+      </div>
+
+      <!-- ==================== FILL IN THE BLANK ==================== -->
+      <h2>11. Fill in the Blank: Write a CSS Rule</h2>
+      <p>Complete this stylesheet from memory. Each blank is one CSS keyword, property, or value.</p>
+
+      <div class="fill-blank-exercise" data-answers='["border-box", "font-family", "rem", "color", "padding", "solid", "border-radius"]'>
+        <div class="fill-blank-line">
+          <span>* { box-sizing:</span>
+          <input class="fill-blank-input" data-index="0" placeholder="???">
+          <span>; }</span>
+        </div>
+
+        <div class="fill-blank-line">
+          <span>body {</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;</span>
+          <input class="fill-blank-input" data-index="1" placeholder="???">
+          <span>: 'Inter', sans-serif;</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;font-size: 1</span>
+          <input class="fill-blank-input" data-index="2" placeholder="???">
+          <span>;</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;</span>
+          <input class="fill-blank-input" data-index="3" placeholder="???">
+          <span>: #1d1d1f;</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>}</span>
+        </div>
+
+        <div class="fill-blank-line">
+          <span>.card {</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;</span>
+          <input class="fill-blank-input" data-index="4" placeholder="???">
+          <span>: 1.5rem;</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;border: 1px</span>
+          <input class="fill-blank-input" data-index="5" placeholder="???">
+          <span>#e5e5e7;</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;</span>
+          <input class="fill-blank-input" data-index="6" placeholder="???">
+          <span>: 12px;</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>}</span>
+        </div>
+
+        <button class="fill-blank-check-btn">Check Answers</button>
+        <div class="fill-blank-feedback"></div>
+      </div>
+
+      <!-- ==================== BUILD CHALLENGE ==================== -->
+      <h2>12. Build Challenge: Style Your Portfolio</h2>
+      <p>This is the most important part. You're going to take the semantic portfolio page from Lesson 2 and make it <strong>actually look good</strong>.</p>
+
+      <ol>
+        <li>Create a file called <code>practices/lesson4-style.css</code></li>
+        <li>Open your <code>practices/lesson2-portfolio.html</code> and add a <code>&lt;link&gt;</code> to your new CSS file in the <code>&lt;head&gt;</code></li>
+        <li>Also add a <a href="https://fonts.google.com/specimen/Inter" target="_blank">Google Font</a> link (use Inter)</li>
+        <li>In your CSS file, write styles for:
+          <ul>
+            <li><strong>Global reset</strong>: <code>* { box-sizing: border-box; margin: 0; padding: 0; }</code></li>
+            <li><strong>Body</strong>: Set <code>font-family</code>, <code>font-size</code>, <code>line-height</code>, <code>color</code>, <code>background-color</code></li>
+            <li><strong>Container</strong>: Use a class <code>.container</code> with <code>max-width</code> and <code>margin: 0 auto</code> to center content</li>
+            <li><strong>Header</strong>: Style the <code>header</code> with padding, a bottom border</li>
+            <li><strong>Navigation links</strong>: Style <code>nav a</code> (use a descendant selector!) — change the color, remove the underline</li>
+            <li><strong>Sections</strong>: Give each <code>section</code> some padding and margin</li>
+            <li><strong>Footer</strong>: Style the <code>footer</code> with a top border, lighter text color</li>
+          </ul>
+        </li>
+        <li>Open in browser and verify it looks clean and professional</li>
+      </ol>
+
+      <div class="callout warning">
+        <strong>⚠️ No Copy-Paste</strong>
+        Type every line yourself. Refer to the reference document if you forget a property name, but write the values from your own judgment. Try picking your own colors. Make it yours.
+      </div>
+
+      <p><strong>Primary Source:</strong> For a deeper exploration of every CSS concept covered here, work through <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics" target="_blank">MDN: CSS Styling Basics</a>. Also watch <a href="https://www.youtube.com/@KevinJPowell" target="_blank">Kevin Powell's CSS channel</a> — he's the best CSS teacher on the internet.</p>
+
+      <p><em>Finished the build? Stuck on something? Come back and show me your code — I'll review it and we'll move on to CSS layout (Flexbox).</em></p>
+    </main>
+
+    <footer class="navigation-footer">
+      <a href="0003-html-forms-and-tables.html">← Lesson 3: Forms &amp; Tables</a>
+      <a href="0005-css-layout-flexbox.html">Lesson 5: CSS Layout (Flexbox) →</a>
+    </footer>
+  </div>
+</body>
+</html>

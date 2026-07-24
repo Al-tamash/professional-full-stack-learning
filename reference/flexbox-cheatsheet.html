@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flexbox Cheatsheet — Quick Reference</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .ref-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 600px) {
+      .ref-grid { grid-template-columns: 1fr; }
+    }
+    .ref-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .ref-card h4 {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 0.95rem;
+      margin: 0 0 0.75rem 0;
+    }
+    .ref-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .ref-card li {
+      font-size: 0.9rem;
+      padding: 0.3rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .ref-card li:last-child { border-bottom: none; }
+    .ref-card li code {
+      font-weight: 600;
+      color: var(--text-serif);
+    }
+    .quick-copy {
+      background: var(--bg-code);
+      color: var(--text-code);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius);
+      margin: 0.75rem 0;
+      line-height: 1.7;
+      white-space: pre;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="lesson-phase">Reference</span>
+      <div class="lesson-meta">CSS Layout</div>
+      <h1>Flexbox Cheatsheet</h1>
+      <p>The compressed essentials. Print this out. Tape it to your wall. Come back here instead of Googling.</p>
+    </header>
+
+    <main>
+      <h2>Activation</h2>
+      <div class="quick-copy">display: flex;     /* turns direct children into flex items */
+display: inline-flex; /* same, but container is inline-level */</div>
+
+      <h2>The Axis Rule</h2>
+      <div class="key-concept">
+        <h4>Always remember</h4>
+        <p><code>justify-content</code> → <strong>main axis</strong> (direction items flow)</p>
+        <p style="margin-bottom: 0;"><code>align-items</code> → <strong>cross axis</strong> (perpendicular to flow)</p>
+      </div>
+      <p>When <code>flex-direction</code> changes, the axes swap. The rule stays the same.</p>
+
+      <h2>Container Properties</h2>
+      <div class="ref-grid">
+
+        <div class="ref-card">
+          <h4>flex-direction</h4>
+          <ul>
+            <li><code>row</code> — left → right (default)</li>
+            <li><code>row-reverse</code> — right → left</li>
+            <li><code>column</code> — top → bottom</li>
+            <li><code>column-reverse</code> — bottom → top</li>
+          </ul>
+        </div>
+
+        <div class="ref-card">
+          <h4>justify-content</h4>
+          <ul>
+            <li><code>flex-start</code> — pack at start (default)</li>
+            <li><code>flex-end</code> — pack at end</li>
+            <li><code>center</code> — center as group</li>
+            <li><code>space-between</code> — first/last at edges</li>
+            <li><code>space-around</code> — equal around each</li>
+            <li><code>space-evenly</code> — equal everywhere</li>
+          </ul>
+        </div>
+
+        <div class="ref-card">
+          <h4>align-items</h4>
+          <ul>
+            <li><code>stretch</code> — fill cross axis (default)</li>
+            <li><code>flex-start</code> — align to start</li>
+            <li><code>flex-end</code> — align to end</li>
+            <li><code>center</code> — center on cross axis</li>
+            <li><code>baseline</code> — align text baselines</li>
+          </ul>
+        </div>
+
+        <div class="ref-card">
+          <h4>flex-wrap</h4>
+          <ul>
+            <li><code>nowrap</code> — single line (default)</li>
+            <li><code>wrap</code> — wrap to new lines</li>
+            <li><code>wrap-reverse</code> — wrap upward</li>
+          </ul>
+        </div>
+
+        <div class="ref-card">
+          <h4>gap</h4>
+          <ul>
+            <li><code>gap: 16px</code> — equal row + column gap</li>
+            <li><code>row-gap: 16px</code> — between rows only</li>
+            <li><code>column-gap: 16px</code> — between columns only</li>
+            <li><code>gap: 16px 24px</code> — row gap, column gap</li>
+          </ul>
+        </div>
+
+        <div class="ref-card">
+          <h4>align-content</h4>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0 0 0.5rem;">Only works with <code>flex-wrap: wrap</code></p>
+          <ul>
+            <li><code>flex-start</code> — pack lines to start</li>
+            <li><code>flex-end</code> — pack lines to end</li>
+            <li><code>center</code> — center lines</li>
+            <li><code>space-between</code> — distribute lines</li>
+            <li><code>stretch</code> — lines fill space (default)</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Item Properties</h2>
+      <div class="ref-grid">
+        <div class="ref-card">
+          <h4>flex (shorthand)</h4>
+          <ul>
+            <li><code>flex: 1</code> — grow equally, basis 0%</li>
+            <li><code>flex: 0 0 auto</code> — fixed size</li>
+            <li><code>flex: 1 1 200px</code> — grow/shrink from 200px</li>
+            <li><code>flex: none</code> — completely inflexible</li>
+          </ul>
+        </div>
+
+        <div class="ref-card">
+          <h4>Individual Properties</h4>
+          <ul>
+            <li><code>flex-grow: 0</code> — share of extra space (default: 0)</li>
+            <li><code>flex-shrink: 1</code> — shrink factor (default: 1)</li>
+            <li><code>flex-basis: auto</code> — ideal starting size</li>
+            <li><code>align-self: center</code> — override container's align-items</li>
+            <li><code>order: -1</code> — visual order (default: 0)</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Copy-Paste Patterns</h2>
+
+      <h3>Perfect centering</h3>
+      <div class="quick-copy">display: flex;
+justify-content: center;
+align-items: center;</div>
+
+      <h3>Navigation bar (logo left, links right)</h3>
+      <div class="quick-copy">display: flex;
+justify-content: space-between;
+align-items: center;</div>
+
+      <h3>Equal-width columns</h3>
+      <div class="quick-copy">.container { display: flex; gap: 16px; }
+.column    { flex: 1; }</div>
+
+      <h3>Responsive card grid (no media queries)</h3>
+      <div class="quick-copy">.grid { display: flex; flex-wrap: wrap; gap: 16px; }
+.card { flex: 1 1 280px; }</div>
+
+      <h3>Sticky footer (content fills page)</h3>
+      <div class="quick-copy">body  { display: flex; flex-direction: column; min-height: 100vh; }
+main  { flex: 1; }
+/* header and footer stay content-sized */</div>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank">CSS-Tricks: A Complete Guide to Flexbox</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox" target="_blank">MDN: Basic concepts of flexbox</a></li>
+        <li><a href="https://web.dev/learn/css/flexbox" target="_blank">web.dev: Flexbox</a></li>
+      </ul>
+    </main>
+
+    <footer class="navigation-footer">
+      <a href="css-foundations.html">← CSS Foundations Reference</a>
+      <a href="../lessons/0006-css-layout-flexbox.html">Back to Lesson 6</a>
+    </footer>
+  </div>
+</body>
+</html>

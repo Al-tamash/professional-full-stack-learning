@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 6: CSS Layout with Flexbox — The Layout Tool You'll Use Every Day</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/quiz.js" defer></script>
+  <script src="../assets/fill-blank.js" defer></script>
+  <script src="../assets/css-playground.js" defer></script>
+  <script src="../assets/flex-playground.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="lesson-phase">Phase 2 — CSS</span>
+      <div class="lesson-meta">Lesson 0006 • Beginner → Intermediate</div>
+      <h1>CSS Layout with Flexbox</h1>
+      <p>You can style elements individually now. But the moment you try to put two boxes <em>next to each other</em>, old CSS becomes a nightmare. Flexbox solves this. It's the single most important layout tool in CSS, and you'll use it on <strong>every single project</strong> for the rest of your career.</p>
+    </header>
+
+    <main>
+      <!-- ==================== SECTION 1: THE PROBLEM ==================== -->
+      <h2>1. The Problem Flexbox Solves</h2>
+      <p>Before Flexbox, developers used <code>float</code>, <code>display: inline-block</code> with width hacks, and even HTML tables for layout. All of these were brittle workarounds — they weren't designed for page layout.</p>
+      <p>Consider this: you want a navigation bar with a logo on the left and links on the right. Or three equal-width cards in a row. Or a footer that sticks to the bottom. Without Flexbox, each of these requires a different hack. <strong>With Flexbox, each is one or two lines of CSS.</strong></p>
+
+      <div class="key-concept">
+        <h4>The Core Idea</h4>
+        Flexbox works in two layers: the <strong>flex container</strong> (parent) controls the overall layout, and the <strong>flex items</strong> (children) can individually override their behavior. You set <code>display: flex</code> on the parent, and everything inside it becomes a flex item.
+      </div>
+
+      <!-- ==================== SECTION 2: TURNING ON FLEXBOX ==================== -->
+      <h2>2. Turning On Flexbox</h2>
+      <p>One line. That's all it takes:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">style.css</span>
+        </div>
+        <pre><code><span class="syn-kw">.nav</span> {
+  <span class="syn-attr">display</span>: <span class="syn-val">flex</span>;
+}</code></pre>
+      </div>
+
+      <p>The moment you add <code>display: flex</code>, three things happen automatically:</p>
+      <ol>
+        <li>All <strong>direct children</strong> become flex items (they line up in a row)</li>
+        <li>Items shrink to fit their content width (instead of taking full width like block elements)</li>
+        <li>Items stretch vertically to match the tallest sibling's height</li>
+      </ol>
+
+      <div class="callout tip">
+        <strong>💡 Only direct children</strong>
+        Flexbox only affects <em>direct children</em> of the flex container. Grandchildren, great-grandchildren — unaffected. This is what makes Flexbox predictable and composable. (<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox" target="_blank">MDN: Basic concepts of flexbox</a>)
+      </div>
+
+      <!-- Live playground -->
+      <p>Try it yourself — toggle <code>display: flex</code> on and off:</p>
+      <div class="css-playground" data-html='<div class="container"><div class="box a">Box A</div><div class="box b">Box B</div><div class="box c">Box C</div></div>'>
+        <textarea class="css-playground-editor">.container {
+  display: flex;
+}
+
+.box {
+  padding: 20px 32px;
+  color: #fff;
+  font-family: monospace;
+  font-weight: bold;
+  font-size: 14px;
+  border-radius: 6px;
+}
+.a { background: #8b5cf6; }
+.b { background: #f97316; }
+.c { background: #06b6d4; }</textarea>
+      </div>
+
+      <!-- ==================== SECTION 3: MAIN AXIS & CROSS AXIS ==================== -->
+      <h2>3. The Two Axes — The Mental Model That Makes Everything Click</h2>
+      <p>Flexbox is a <strong>one-dimensional</strong> layout system. It works along one axis at a time. Understanding which axis you're controlling is the key to mastering Flexbox:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Concept</th>
+            <th>When <code>flex-direction: row</code> (default)</th>
+            <th>When <code>flex-direction: column</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Main axis</strong></td>
+            <td>Horizontal (left → right)</td>
+            <td>Vertical (top → bottom)</td>
+          </tr>
+          <tr>
+            <td><strong>Cross axis</strong></td>
+            <td>Vertical</td>
+            <td>Horizontal</td>
+          </tr>
+          <tr>
+            <td><code>justify-content</code> controls…</td>
+            <td>Horizontal alignment</td>
+            <td>Vertical alignment</td>
+          </tr>
+          <tr>
+            <td><code>align-items</code> controls…</td>
+            <td>Vertical alignment</td>
+            <td>Horizontal alignment</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="key-concept">
+        <h4>The Rule</h4>
+        <code>justify-content</code> = <strong>main axis</strong>. <code>align-items</code> = <strong>cross axis</strong>. Always. When you change <code>flex-direction</code>, the axes swap — but the rule stays the same. (<a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank">CSS-Tricks: Complete Guide to Flexbox</a>)
+      </div>
+
+      <!-- ==================== SECTION 4: flex-direction ==================== -->
+      <h2>4. <code>flex-direction</code> — Which Way Do Items Flow?</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Value</th>
+            <th>Behavior</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>row</code></td>
+            <td>Left to right (default). Items sit side by side.</td>
+          </tr>
+          <tr>
+            <td><code>row-reverse</code></td>
+            <td>Right to left. Visual order flips, but DOM order stays the same.</td>
+          </tr>
+          <tr>
+            <td><code>column</code></td>
+            <td>Top to bottom. Items stack vertically (like normal block elements, but with flex superpowers).</td>
+          </tr>
+          <tr>
+            <td><code>column-reverse</code></td>
+            <td>Bottom to top. Visual order flips vertically.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout warning">
+        <strong>⚠️ Don't use <code>row-reverse</code> / <code>column-reverse</code> for reordering content</strong>
+        Screen readers still read items in DOM order. Using <code>reverse</code> creates a disconnect between what sighted users see and what screen reader users hear. If you need visual reordering, restructure the HTML or use the <code>order</code> property sparingly. (<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Ordering_flex_items" target="_blank">MDN: Ordering flex items</a>)
+      </div>
+
+      <!-- ==================== SECTION 5: justify-content ==================== -->
+      <h2>5. <code>justify-content</code> — Distributing Items Along the Main Axis</h2>
+      <p>This is the property you'll reach for first when you want to space items out horizontally (in a row) or vertically (in a column).</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Value</th>
+            <th>What it Does</th>
+            <th>Use Case</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>flex-start</code></td>
+            <td>Pack items at the start (default)</td>
+            <td>Default — rarely set explicitly</td>
+          </tr>
+          <tr>
+            <td><code>flex-end</code></td>
+            <td>Pack items at the end</td>
+            <td>Right-aligning buttons in a dialog footer</td>
+          </tr>
+          <tr>
+            <td><code>center</code></td>
+            <td>Center items as a group</td>
+            <td>Centering a nav menu</td>
+          </tr>
+          <tr>
+            <td><code>space-between</code></td>
+            <td>First item at start, last at end, equal space in between</td>
+            <td>Logo left, links right (navigation bar)</td>
+          </tr>
+          <tr>
+            <td><code>space-around</code></td>
+            <td>Equal space around each item (half-space at edges)</td>
+            <td>Less common — edge spacing feels uneven</td>
+          </tr>
+          <tr>
+            <td><code>space-evenly</code></td>
+            <td>Perfectly equal space everywhere (including edges)</td>
+            <td>Icon bars, evenly spaced pill buttons</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- ==================== SECTION 6: align-items ==================== -->
+      <h2>6. <code>align-items</code> — Aligning Items Along the Cross Axis</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Value</th>
+            <th>What it Does</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>stretch</code></td>
+            <td>Items stretch to fill the container's cross axis (default). This is why flex items are the same height.</td>
+          </tr>
+          <tr>
+            <td><code>flex-start</code></td>
+            <td>Items align to the start of the cross axis (top, in a row layout)</td>
+          </tr>
+          <tr>
+            <td><code>flex-end</code></td>
+            <td>Items align to the end of the cross axis (bottom, in a row layout)</td>
+          </tr>
+          <tr>
+            <td><code>center</code></td>
+            <td>Items center on the cross axis — the "vertical centering" you always wanted</td>
+          </tr>
+          <tr>
+            <td><code>baseline</code></td>
+            <td>Items align so their text baselines line up (useful for different-sized text)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="key-concept">
+        <h4>The Holy Grail: Perfect Centering</h4>
+        <p>Centering something both horizontally and vertically used to require hacks. With Flexbox, it's three lines:</p>
+        <code style="display: block; margin-top: 0.5rem;">display: flex; justify-content: center; align-items: center;</code>
+        <p style="margin-top: 0.5rem; margin-bottom: 0;">That's it. This works for any content, any size. Memorize it. (<a href="https://web.dev/learn/css/flexbox" target="_blank">web.dev: Flexbox</a>)</p>
+      </div>
+
+      <!-- ==================== SECTION 7: INTERACTIVE PLAYGROUND ==================== -->
+      <h2>7. Interactive Playground — See It, Feel It, Learn It</h2>
+      <p>Theory only gets you so far. Use the controls below to change each container property and watch the items rearrange in real-time. The CSS output panel shows you the exact code you'd write.</p>
+
+      <div class="flex-playground" data-items="4" data-item-labels='["A","B","C","D"]'></div>
+
+      <p><strong>Try these experiments:</strong></p>
+      <ol>
+        <li>Set <code>justify-content</code> to <code>space-between</code> — notice how A hugs the left, D hugs the right.</li>
+        <li>Change <code>flex-direction</code> to <code>column</code> — watch everything stack vertically. Now <code>justify-content</code> controls <em>vertical</em> spacing.</li>
+        <li>Set <code>align-items</code> to <code>center</code> — items cluster to the middle of the cross axis.</li>
+        <li>Add <code>gap: 16px</code> — clean spacing without margins.</li>
+      </ol>
+
+      <!-- ==================== SECTION 8: GAP ==================== -->
+      <h2>8. <code>gap</code> — Clean Spacing Without Margin Hacks</h2>
+      <p>Before <code>gap</code>, developers added margins to flex items and then had to remove the margin from the first/last child. It was messy.</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">style.css</span>
+        </div>
+        <pre><code><span class="syn-cmt">/* The old way — fragile */</span>
+<span class="syn-kw">.card</span> {
+  <span class="syn-attr">margin-right</span>: <span class="syn-num">16px</span>;
+}
+<span class="syn-kw">.card:last-child</span> {
+  <span class="syn-attr">margin-right</span>: <span class="syn-num">0</span>;
+}
+
+<span class="syn-cmt">/* The Flexbox way — clean */</span>
+<span class="syn-kw">.card-container</span> {
+  <span class="syn-attr">display</span>: <span class="syn-val">flex</span>;
+  <span class="syn-attr">gap</span>: <span class="syn-num">16px</span>;
+}</code></pre>
+      </div>
+
+      <p><code>gap</code> only creates space <strong>between</strong> items — never at the edges. It works with both <code>flex-wrap</code> and direction changes. Use it instead of margins whenever possible. (<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/gap" target="_blank">MDN: gap</a>)</p>
+
+      <!-- ==================== SECTION 9: flex-wrap ==================== -->
+      <h2>9. <code>flex-wrap</code> — What Happens When Items Don't Fit?</h2>
+      <p>By default, flex items try to squeeze into one line, even if it means shrinking. Sometimes you want items to wrap to the next line instead — like a responsive grid of cards.</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">style.css</span>
+        </div>
+        <pre><code><span class="syn-kw">.card-grid</span> {
+  <span class="syn-attr">display</span>: <span class="syn-val">flex</span>;
+  <span class="syn-attr">flex-wrap</span>: <span class="syn-val">wrap</span>;
+  <span class="syn-attr">gap</span>: <span class="syn-num">16px</span>;
+}
+
+<span class="syn-kw">.card</span> {
+  <span class="syn-attr">flex</span>: <span class="syn-num">1 1 280px</span>;
+  <span class="syn-cmt">/* grow: 1, shrink: 1, basis: 280px */</span>
+  <span class="syn-cmt">/* Each card wants to be at least 280px wide */</span>
+  <span class="syn-cmt">/* If there's extra space, cards grow equally */</span>
+  <span class="syn-cmt">/* If not enough space, they wrap to next line */</span>
+}</code></pre>
+      </div>
+
+      <div class="callout tip">
+        <strong>💡 The responsive card grid pattern</strong>
+        <code>flex: 1 1 280px</code> + <code>flex-wrap: wrap</code> creates a responsive grid that requires zero media queries. Cards automatically wrap and grow to fill the row. You'll use this pattern on almost every project.
+      </div>
+
+      <!-- ==================== SECTION 10: ITEM PROPERTIES ==================== -->
+      <h2>10. Flex Item Properties — Controlling Individual Items</h2>
+      <p>Container properties control the group. Item properties let individual children override their behavior.</p>
+
+      <h3><code>flex-grow</code></h3>
+      <p>How much of the <strong>remaining space</strong> an item should absorb. Default is <code>0</code> (don't grow).</p>
+      <div class="css-playground" data-html='<div class="row"><div class="box a">A</div><div class="box b">B (flex-grow)</div><div class="box c">C</div></div>'>
+        <textarea class="css-playground-editor">.row {
+  display: flex;
+  gap: 8px;
+}
+.box {
+  padding: 16px;
+  color: #fff;
+  font-family: monospace;
+  font-weight: bold;
+  border-radius: 6px;
+}
+.a { background: #8b5cf6; }
+.b { background: #f97316; flex-grow: 1; }
+.c { background: #06b6d4; }</textarea>
+      </div>
+      <p>In the playground above, Box B has <code>flex-grow: 1</code> — it absorbs all remaining horizontal space. Boxes A and C stay content-sized. Try giving A and C <code>flex-grow: 1</code> too — they'll split the space equally.</p>
+
+      <h3><code>flex-shrink</code></h3>
+      <p>How much an item should shrink when there isn't enough space. Default is <code>1</code> (shrink proportionally). Set to <code>0</code> to prevent shrinking.</p>
+
+      <h3><code>flex-basis</code></h3>
+      <p>The <strong>ideal starting size</strong> of an item before growing/shrinking kicks in. Think of it like a suggestion: "I'd like to be this wide, but I'm flexible." Default is <code>auto</code> (use the item's width or content size).</p>
+
+      <h3>The <code>flex</code> shorthand</h3>
+      <p>In practice, you almost always use the shorthand. Here are the patterns that matter:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Shorthand</th>
+            <th>Means</th>
+            <th>When to Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>flex: 1</code></td>
+            <td><code>flex-grow: 1; flex-shrink: 1; flex-basis: 0%</code></td>
+            <td>Equal-width items that fill the row</td>
+          </tr>
+          <tr>
+            <td><code>flex: 0 0 auto</code></td>
+            <td>Don't grow, don't shrink, use natural size</td>
+            <td>Fixed-size items (icons, avatars)</td>
+          </tr>
+          <tr>
+            <td><code>flex: 1 1 200px</code></td>
+            <td>Grow and shrink, but start at 200px</td>
+            <td>Responsive cards with a minimum width</td>
+          </tr>
+          <tr>
+            <td><code>flex: none</code></td>
+            <td><code>flex: 0 0 auto</code> — completely inflexible</td>
+            <td>Elements that must keep their exact size</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- ==================== SECTION 11: REAL-WORLD PATTERNS ==================== -->
+      <h2>11. Real-World Patterns You'll Build Every Week</h2>
+
+      <h3>Pattern 1: Navigation Bar</h3>
+      <div class="css-playground" data-html='<nav class="navbar"><div class="logo">MyBrand</div><ul class="nav-links"><li><a href="#">Home</a></li><li><a href="#">About</a></li><li><a href="#">Contact</a></li></ul></nav>'>
+        <textarea class="css-playground-editor">.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: #1e1e2e;
+  border-radius: 8px;
+}
+.logo {
+  color: #8b5cf6;
+  font-weight: bold;
+  font-size: 18px;
+}
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+}
+.nav-links a {
+  color: #cdd6f4;
+  text-decoration: none;
+  font-size: 14px;
+}
+.nav-links a:hover {
+  color: #8b5cf6;
+}</textarea>
+      </div>
+      <p>Key technique: <code>justify-content: space-between</code> pushes the logo left and links right. The <code>&lt;ul&gt;</code> is also a flex container (flex containers can nest!).</p>
+
+      <h3>Pattern 2: Centered Hero Section</h3>
+      <div class="css-playground" data-html='<section class="hero"><h2>Build Something Real</h2><p>Learn full-stack development the right way.</p><button>Get Started</button></section>'>
+        <textarea class="css-playground-editor">.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 200px;
+  padding: 32px;
+  background: linear-gradient(135deg, #1e1e2e, #2d1b69);
+  border-radius: 8px;
+}
+.hero h2 {
+  color: #fff;
+  margin: 0 0 8px 0;
+  font-size: 24px;
+}
+.hero p {
+  color: #a1a1aa;
+  margin: 0 0 16px 0;
+  font-size: 14px;
+}
+.hero button {
+  background: #8b5cf6;
+  color: #fff;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}</textarea>
+      </div>
+      <p>Key technique: <code>flex-direction: column</code> stacks children vertically. <code>justify-content: center</code> + <code>align-items: center</code> centers everything in both directions.</p>
+
+      <h3>Pattern 3: Card Row with Equal Heights</h3>
+      <div class="css-playground" data-html='<div class="card-row"><div class="card"><h3>Free</h3><p>Basic features for getting started</p></div><div class="card"><h3>Pro</h3><p>Everything in Free, plus advanced analytics, team collaboration tools, and priority support</p></div><div class="card"><h3>Enterprise</h3><p>Custom solutions</p></div></div>'>
+        <textarea class="css-playground-editor">.card-row {
+  display: flex;
+  gap: 16px;
+}
+.card {
+  flex: 1;
+  padding: 20px;
+  background: #f8f8fc;
+  border: 1px solid #e5e5e7;
+  border-radius: 8px;
+}
+.card h3 {
+  margin: 0 0 8px;
+  color: #1d1d1f;
+  font-size: 16px;
+}
+.card p {
+  margin: 0;
+  color: #515154;
+  font-size: 13px;
+  line-height: 1.5;
+}</textarea>
+      </div>
+      <p>Key technique: <code>flex: 1</code> on each card makes them equal width. Flexbox's default <code>align-items: stretch</code> makes them equal height — no JavaScript needed.</p>
+
+      <!-- ==================== SECTION 12: QUIZ ==================== -->
+      <h2>12. Knowledge Check</h2>
+
+      <div class="practice-zone">
+        <h3>🧠 Test Your Understanding</h3>
+
+        <div class="quiz-container">
+          <div class="quiz-progress-bar"><div class="quiz-progress-fill"></div></div>
+
+          <!-- Q1 -->
+          <div class="quiz-step active">
+            <p class="quiz-question">What does <code>display: flex</code> affect?</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="true">Only the direct children of the element</button>
+              <button class="quiz-option">All descendants nested inside the element</button>
+              <button class="quiz-option">The element itself and all its ancestors</button>
+              <button class="quiz-option">Every sibling element at the same DOM level</button>
+            </div>
+            <div class="quiz-feedback"
+              data-correct-text="✅ Correct! Flexbox only turns direct children into flex items. Grandchildren are unaffected."
+              data-incorrect-text="❌ Not quite. display: flex only affects direct children — they become flex items. Grandchildren remain normal elements.">
+            </div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Q2 -->
+          <div class="quiz-step">
+            <p class="quiz-question">In a flex container with the default <code>flex-direction: row</code>, what does <code>justify-content</code> control?</p>
+            <div class="quiz-options">
+              <button class="quiz-option">Vertical alignment of all flex items</button>
+              <button class="quiz-option" data-correct="true">Horizontal distribution of all flex items</button>
+              <button class="quiz-option">The wrapping behavior of overflowing items</button>
+              <button class="quiz-option">The font size and spacing of flex items</button>
+            </div>
+            <div class="quiz-feedback"
+              data-correct-text="✅ Right! justify-content controls the main axis. In row direction, the main axis is horizontal."
+              data-incorrect-text="❌ justify-content controls the main axis. In flex-direction: row, main axis = horizontal. align-items handles the cross (vertical) axis.">
+            </div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Q3 -->
+          <div class="quiz-step">
+            <p class="quiz-question">You want to center a single element both horizontally and vertically inside its parent. Which combination works?</p>
+            <div class="quiz-options">
+              <button class="quiz-option">display: flex; text-align: center; vertical-align: middle;</button>
+              <button class="quiz-option">display: flex; align-items: center; justify-items: center;</button>
+              <button class="quiz-option" data-correct="true">display: flex; justify-content: center; align-items: center;</button>
+              <button class="quiz-option">display: flex; margin: auto; padding: auto; alignment: center;</button>
+            </div>
+            <div class="quiz-feedback"
+              data-correct-text="✅ Perfect! justify-content: center (main axis) + align-items: center (cross axis) = perfect centering."
+              data-incorrect-text="❌ The correct combo is: display: flex; justify-content: center; align-items: center. justify-content = main axis, align-items = cross axis.">
+            </div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Q4 -->
+          <div class="quiz-step">
+            <p class="quiz-question">What does <code>flex: 1</code> on a flex item do?</p>
+            <div class="quiz-options">
+              <button class="quiz-option">Sets the item's width to exactly 1 pixel wide</button>
+              <button class="quiz-option">Makes the item the first element in flex order</button>
+              <button class="quiz-option" data-correct="true">Makes the item grow to fill available space equally</button>
+              <button class="quiz-option">Sets the item's flex-shrink to one unit only</button>
+            </div>
+            <div class="quiz-feedback"
+              data-correct-text="✅ Correct! flex: 1 is shorthand for flex-grow: 1, flex-shrink: 1, flex-basis: 0%. The item grows to fill remaining space."
+              data-incorrect-text="❌ flex: 1 means flex-grow: 1; flex-shrink: 1; flex-basis: 0% — the item absorbs its share of remaining space equally.">
+            </div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Q5 -->
+          <div class="quiz-step">
+            <p class="quiz-question">What is the advantage of <code>gap</code> over adding <code>margin</code> to flex items?</p>
+            <div class="quiz-options">
+              <button class="quiz-option">gap creates space both inside and outside elements</button>
+              <button class="quiz-option" data-correct="true">gap only adds space between items, not at edges</button>
+              <button class="quiz-option">gap automatically adjusts to the user's screen size</button>
+              <button class="quiz-option">gap works only in column layouts, margin works in rows</button>
+            </div>
+            <div class="quiz-feedback"
+              data-correct-text="✅ Exactly! gap only creates space between items — no extra margin at the first/last child. No :last-child hack needed."
+              data-incorrect-text="❌ The key advantage of gap is that it only creates space between items. With margin, you'd need to remove margin from the first or last child.">
+            </div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Q6 -->
+          <div class="quiz-step">
+            <p class="quiz-question">You have a navigation bar. You want the logo on the far left and the links on the far right. Which property achieves this?</p>
+            <div class="quiz-options">
+              <button class="quiz-option">align-items: space-between</button>
+              <button class="quiz-option">flex-direction: row-reverse</button>
+              <button class="quiz-option" data-correct="true">justify-content: space-between</button>
+              <button class="quiz-option">justify-content: space-evenly</button>
+            </div>
+            <div class="quiz-feedback"
+              data-correct-text="✅ Correct! space-between pushes the first item to the start and the last to the end, with equal space between any middle items."
+              data-incorrect-text="❌ justify-content: space-between is the answer. It pushes the first child to the far start and the last child to the far end.">
+            </div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Results -->
+          <div class="quiz-step quiz-results-card">
+            <div class="quiz-score-circle"><span class="quiz-score-display">0</span>/<span class="quiz-total-questions-display">6</span></div>
+            <h3 class="quiz-feedback-heading"></h3>
+            <p>Review the sections above for any questions you got wrong. The playground is your best friend — experiment until it clicks.</p>
+            <button class="quiz-retry-btn">Try Again</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SECTION 13: FILL IN THE BLANK ==================== -->
+      <h2>13. Write It From Memory</h2>
+      <p>Without scrolling up, fill in the CSS to create a navigation bar with the logo on the left and links on the right, vertically centered:</p>
+
+      <div class="fill-blank-exercise" data-answers='["flex", "space-between", "center", "flex", "16px"]'>
+        <div class="fill-blank-line">
+          <span>.navbar {</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;display:</span>
+          <input class="fill-blank-input" data-index="0" placeholder="???">
+          <span>;</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;justify-content:</span>
+          <input class="fill-blank-input" data-index="1" placeholder="???">
+          <span>;</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;align-items:</span>
+          <input class="fill-blank-input" data-index="2" placeholder="???">
+          <span>;</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>}</span>
+        </div>
+        <br>
+        <div class="fill-blank-line">
+          <span>.nav-links {</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;display:</span>
+          <input class="fill-blank-input" data-index="3" placeholder="???">
+          <span>;</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;gap:</span>
+          <input class="fill-blank-input" data-index="4" placeholder="???">
+          <span>;</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>}</span>
+        </div>
+
+        <button class="fill-blank-check-btn">Check Answers</button>
+        <div class="fill-blank-feedback"></div>
+      </div>
+
+      <!-- ==================== SECTION 14: BUILD CHALLENGE ==================== -->
+      <h2>14. Build Challenge: Portfolio Layout with Flexbox</h2>
+      <p>Take your portfolio page from previous lessons and rebuild the layout using Flexbox. No float, no inline-block — <strong>Flexbox only</strong>.</p>
+
+      <ol>
+        <li>Create <code>practices/lesson6-portfolio.html</code> and <code>practices/lesson6-style.css</code></li>
+        <li>Build a <strong>navigation bar</strong>:
+          <ul>
+            <li>Logo/name on the left, 3+ links on the right</li>
+            <li>Use <code>display: flex</code> + <code>justify-content: space-between</code></li>
+            <li>Vertically center with <code>align-items: center</code></li>
+          </ul>
+        </li>
+        <li>Build a <strong>hero section</strong>:
+          <ul>
+            <li>Centered heading, subtitle, and a button</li>
+            <li>Use <code>flex-direction: column</code> + centering</li>
+            <li>Give it a minimum height: <code>min-height: 60vh</code></li>
+          </ul>
+        </li>
+        <li>Build a <strong>3-card project grid</strong>:
+          <ul>
+            <li>Each card has a title and description</li>
+            <li>Equal width using <code>flex: 1</code></li>
+            <li>Use <code>gap</code> for spacing</li>
+          </ul>
+        </li>
+        <li>Build a <strong>footer</strong> with two groups:
+          <ul>
+            <li>Copyright text on the left, social links on the right</li>
+            <li>Same <code>space-between</code> pattern as the nav</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="callout warning">
+        <strong>⚠️ Write It Yourself</strong>
+        Do not copy from the code blocks above. Open the <a href="../reference/flexbox-cheatsheet.html">Flexbox reference sheet</a> if you need property names, but make every design decision yourself. This is where storage strength is built.
+      </div>
+
+      <p><strong>Primary Source:</strong> <a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/" target="_blank">CSS-Tricks: A Complete Guide to Flexbox</a> is the canonical Flexbox reference. Bookmark it — you'll come back to it for years. Also: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox" target="_blank">MDN: Basic concepts of flexbox</a> and <a href="https://www.youtube.com/@KevinJPowell" target="_blank">Kevin Powell</a> for visual demonstrations.</p>
+
+      <p><em>Finished the build? Type <code>/teach</code> and show me your portfolio. I'll review the layout before we move on to CSS Grid.</em></p>
+
+      <div class="callout tip">
+        <strong>💬 Questions? Ask your teacher.</strong>
+        If any concept here feels unclear — the axis model, grow vs. shrink, a specific pattern — ask me. I'm here to explain it differently until it clicks. Don't move on with uncertainty.
+      </div>
+    </main>
+
+    <footer class="navigation-footer">
+      <a href="0005-css-in-action.html">← Lesson 5: CSS in Action</a>
+      <a href="0007-css-grid.html">Lesson 7: CSS Grid →</a>
+    </footer>
+  </div>
+</body>
+</html>

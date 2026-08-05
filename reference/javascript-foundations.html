@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Foundations — Quick Reference</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .reference-header {
+      background: linear-gradient(135deg, var(--accent-soft), transparent);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin: 0 0 2rem 0;
+    }
+
+    .reference-header h2 {
+      border: none;
+      margin-top: 0;
+      padding-bottom: 0;
+    }
+
+    .ref-table td:first-child {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .print-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    @media print {
+      body {
+        font-size: 11px;
+      }
+      .ref-table {
+        font-size: 10px;
+      }
+      .no-print {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="lesson-meta">Reference Guide • Phase 3</div>
+      <h1>JavaScript Foundations Cheatsheet</h1>
+      <p>The compressed essence of <a href="../lessons/0009-javascript-foundations.html">Lesson 9 (Deep Dive Edition)</a> — variables, data types, type conversion, operators, strict equality, logical operations, conditionals, string methods, and DOM injection. Print this or keep it open while you build.</p>
+    </header>
+
+    <main>
+      <div class="reference-header">
+        <h2>📌 Golden Rules of JavaScript</h2>
+        <ul>
+          <li>Use <code>const</code> by default; switch to <code>let</code> only when a value must change. Never use <code>var</code>.</li>
+          <li>Always load external scripts at the <strong>end of the body</strong> (right before <code>&lt;/body&gt;</code>).</li>
+          <li>Anything wrapped in quotes is a <strong>string</strong>. Numbers have <strong>no quotes</strong>. <code>"25" ≠ 25</code>.</li>
+          <li>Always use strict equality <code>===</code> and <code>!==</code>. Never use <code>==</code>.</li>
+          <li>Never let JS guess types for math — explicitly convert using <code>Number()</code> or <code>String()</code>.</li>
+          <li><code>console.log()</code> is your primary debugger — press <code>F12</code> to view the Console.</li>
+        </ul>
+      </div>
+
+      <!-- ===== SCRIPT INCLUSION ===== -->
+      <h2>1. The Script Tag</h2>
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th>Pattern</th>
+            <th>Code</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>External (preferred)</td>
+            <td><code>&lt;script src="script.js"&gt;&lt;/script&gt;</code></td>
+            <td>Clean separation of concerns. Put just before <code>&lt;/body&gt;</code>.</td>
+          </tr>
+          <tr>
+            <td>Inline</td>
+            <td><code>&lt;script&gt; console.log("hi"); &lt;/script&gt;</code></td>
+            <td>For quick experiments only.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout warning no-print">
+        <strong>⚠️ Placement Rule</strong>
+        Putting <code>&lt;script&gt;</code> at the end of <code>&lt;body&gt;</code> ensures all HTML elements are parsed and accessible before JavaScript tries to manipulate them.
+      </div>
+
+      <!-- ===== VARIABLES & TYPES ===== -->
+      <h2>2. Variables (Storing Data)</h2>
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th>Keyword</th>
+            <th>Reassignable?</th>
+            <th>Scope</th>
+            <th>When to Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>const</code> ✅</td>
+            <td>❌ No</td>
+            <td>Block <code>{}</code></td>
+            <td><strong>Default choice.</strong> Prevents accidental reassignment.</td>
+          </tr>
+          <tr>
+            <td><code>let</code></td>
+            <td>✅ Yes</td>
+            <td>Block <code>{}</code></td>
+            <td>Counters, scores, accumulators, re-assigned variables.</td>
+          </tr>
+          <tr>
+            <td><code>var</code> ❌</td>
+            <td>✅ Yes</td>
+            <td>Function / Global</td>
+            <td><strong>Never.</strong> Outdated 1995 behavior causes scope bugs.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>3. Primitive Data Types</h2>
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Example</th>
+            <th>Description &amp; Key Behavior</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>String</td>
+            <td><code>"hello"</code>, <code>'hello'</code>, <code>`hello`</code></td>
+            <td>Text wrapped in quotes. Immutable. Joined with <code>+</code>.</td>
+          </tr>
+          <tr>
+            <td>Number</td>
+            <td><code>42</code>, <code>3.14</code>, <code>-7</code></td>
+            <td>Integers and floats. No quotes. Math operators apply.</td>
+          </tr>
+          <tr>
+            <td>Boolean</td>
+            <td><code>true</code>, <code>false</code></td>
+            <td>Yes/no switch. Powers conditional logic.</td>
+          </tr>
+          <tr>
+            <td>Null</td>
+            <td><code>null</code></td>
+            <td>Intentional empty value ("nothing on purpose").</td>
+          </tr>
+          <tr>
+            <td>Undefined</td>
+            <td><code>undefined</code></td>
+            <td>Unassigned variable ("default unset state").</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="key-concept">
+        <h4>String vs Number &amp; typeof Null Gotchas</h4>
+        • <code>"25" + "25"</code> → <code>"2525"</code> (strings join)<br>
+        • <code>25 + 25</code> → <code>50</code> (numbers add)<br>
+        • <code>"5" - 3</code> → <code>2</code> (subtraction coerces string to number)<br>
+        • <code>typeof null</code> → <code>"object"</code> (famous 1995 JS bug — memorize it!)
+      </div>
+
+      <!-- ===== EXPLICIT TYPE CONVERSION ===== -->
+      <h2>4. Explicit Type Conversion</h2>
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th>Function</th>
+            <th>Input Example</th>
+            <th>Output</th>
+            <th>Type</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Number(val)</code></td>
+            <td><code>Number("42")</code></td>
+            <td><code>42</code></td>
+            <td><code>"number"</code></td>
+          </tr>
+          <tr>
+            <td><code>Number(val)</code></td>
+            <td><code>Number("hello")</code></td>
+            <td><code>NaN</code> (Not a Number)</td>
+            <td><code>"number"</code></td>
+          </tr>
+          <tr>
+            <td><code>String(val)</code></td>
+            <td><code>String(95)</code></td>
+            <td><code>"95"</code></td>
+            <td><code>"string"</code></td>
+          </tr>
+          <tr>
+            <td><code>Boolean(val)</code></td>
+            <td><code>Boolean(0)</code>, <code>Boolean("")</code></td>
+            <td><code>false</code> (Falsy)</td>
+            <td><code>"boolean"</code></td>
+          </tr>
+          <tr>
+            <td><code>Boolean(val)</code></td>
+            <td><code>Boolean("hi")</code>, <code>Boolean(42)</code></td>
+            <td><code>true</code> (Truthy)</td>
+            <td><code>"boolean"</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- ===== OPERATORS & COMPARISONS ===== -->
+      <h2>5. Arithmetic &amp; Comparison Operators</h2>
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Category</th>
+            <th>Example</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code></td>
+            <td>Arithmetic</td>
+            <td><code>10 % 3</code></td>
+            <td><code>1</code> (Remainder/Modulo)</td>
+          </tr>
+          <tr>
+            <td><code>===</code></td>
+            <td>Strict Equal</td>
+            <td><code>5 === 5</code> vs <code>"5" === 5</code></td>
+            <td><code>true</code> vs <code>false</code></td>
+          </tr>
+          <tr>
+            <td><code>!==</code></td>
+            <td>Strict Not Equal</td>
+            <td><code>5 !== 3</code></td>
+            <td><code>true</code></td>
+          </tr>
+          <tr>
+            <td><code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code></td>
+            <td>Relational</td>
+            <td><code>20 &gt;= 18</code></td>
+            <td><code>true</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>6. Logical Operators</h2>
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Name</th>
+            <th>Rule</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>&amp;&amp;</code></td>
+            <td>AND</td>
+            <td>All conditions must be <code>true</code></td>
+            <td><code>age &gt;= 18 &amp;&amp; hasID</code></td>
+          </tr>
+          <tr>
+            <td><code>||</code></td>
+            <td>OR</td>
+            <td>At least one condition must be <code>true</code></td>
+            <td><code>isMember || paidEntry</code></td>
+          </tr>
+          <tr>
+            <td><code>!</code></td>
+            <td>NOT</td>
+            <td>Flips <code>true</code> ↔ <code>false</code></td>
+            <td><code>!isBanned</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- ===== CONDITIONALS ===== -->
+      <h2>7. Conditionals (if / else if / else)</h2>
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">if-else pattern</span>
+        </div>
+        <pre><code><span class="syn-kw">const</span> <span class="syn-attr">score</span> = <span class="syn-num">85</span>;
+
+<span class="syn-kw">if</span> (score >= <span class="syn-num">90</span>) {
+  <span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-str">"Grade A"</span>);
+} <span class="syn-kw">else if</span> (score >= <span class="syn-num">80</span>) {
+  <span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-str">"Grade B"</span>);  <span class="syn-cmt">// ← First true condition wins, rest skipped</span>
+} <span class="syn-kw">else</span> {
+  <span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-str">"Keep practicing"</span>);
+}</code></pre>
+      </div>
+
+      <!-- ===== STRING METHODS ===== -->
+      <h2>8. Essential String Methods</h2>
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th>Property / Method</th>
+            <th>Purpose</th>
+            <th>Example</th>
+            <th>Output</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>.length</code></td>
+            <td>Character count (property)</td>
+            <td><code>"Altamash".length</code></td>
+            <td><code>8</code></td>
+          </tr>
+          <tr>
+            <td><code>.toUpperCase()</code></td>
+            <td>Convert to ALL CAPS</td>
+            <td><code>"hi".toUpperCase()</code></td>
+            <td><code>"HI"</code></td>
+          </tr>
+          <tr>
+            <td><code>.toLowerCase()</code></td>
+            <td>Convert to lowercase</td>
+            <td><code>"HI".toLowerCase()</code></td>
+            <td><code>"hi"</code></td>
+          </tr>
+          <tr>
+            <td><code>.includes(sub)</code></td>
+            <td>Check if contains text</td>
+            <td><code>"Altamash".includes("tam")</code></td>
+            <td><code>true</code></td>
+          </tr>
+          <tr>
+            <td><code>.slice(start, end)</code></td>
+            <td>Extract portion of text</td>
+            <td><code>"Altamash".slice(0, 4)</code></td>
+            <td><code>"Alta"</code></td>
+          </tr>
+          <tr>
+            <td><code>.trim()</code></td>
+            <td>Strip outer whitespace</td>
+            <td><code>"  hi  ".trim()</code></td>
+            <td><code>"hi"</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- ===== DOM RENDER PATTERN ===== -->
+      <h2>9. Modern DOM Injection Pattern</h2>
+      <p>Build HTML strings dynamically with template literals and inject into the DOM:</p>
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">data → template → inject</span>
+        </div>
+        <pre><code><span class="syn-cmt">// 1. Data</span>
+<span class="syn-kw">const</span> <span class="syn-attr">name</span> = <span class="syn-str">"Altamash"</span>;
+<span class="syn-kw">const</span> <span class="syn-attr">projects</span> = <span class="syn-num">8</span>;
+
+<span class="syn-cmt">// 2. Template Literal</span>
+<span class="syn-kw">const</span> <span class="syn-attr">card</span> = <span class="syn-str">`
+  <div class="card">
+    <h2>${</span><span class="syn-kw">name</span><span class="syn-str">}</h2>
+    <p>Completed ${</span><span class="syn-kw">projects</span><span class="syn-str">} lessons</p>
+  </div>
+`</span>;
+
+<span class="syn-cmt">// 3. Inject</span>
+<span class="syn-kw">document</span>.<span class="syn-attr">getElementById</span>(<span class="syn-str">"profile"</span>).<span class="syn-attr">innerHTML</span> = <span class="syn-kw">card</span>;</code></pre>
+      </div>
+
+      <!-- ===== GLOSSARY ===== -->
+      <h2>Glossary — Terms to Memorize</h2>
+      <div class="vocabulary-box">
+        <div class="vocabulary-grid">
+          <div class="vocabulary-item">
+            <div class="word">Variable</div>
+            <div class="meaning">A named container for storing data (<code>const</code> or <code>let</code>).</div>
+          </div>
+          <div class="vocabulary-item">
+            <div class="word">Template Literal</div>
+            <div class="meaning">Backtick string <code>` `</code> with <code>${var}</code> interpolation.</div>
+          </div>
+          <div class="vocabulary-item">
+            <div class="word">Coercion</div>
+            <div class="meaning">JS automatically converting one type to another during operations.</div>
+          </div>
+          <div class="vocabulary-item">
+            <div class="word">Strict Equality</div>
+            <div class="meaning"><code>===</code> checks both value AND type without coercion.</div>
+          </div>
+          <div class="vocabulary-item">
+            <div class="word">Immutable</div>
+            <div class="meaning">Strings cannot be modified directly; methods return a new string.</div>
+          </div>
+          <div class="vocabulary-item">
+            <div class="word">Code Block</div>
+            <div class="meaning">Code grouped inside curly braces <code>{ }</code>.</div>
+          </div>
+          <div class="vocabulary-item">
+            <div class="word">Console</div>
+            <div class="meaning">DevTools panel (F12) where <code>console.log()</code> outputs.</div>
+          </div>
+          <div class="vocabulary-item">
+            <div class="word">camelCase</div>
+            <div class="meaning">Standard JS variable naming convention: <code>userAge</code>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout tip no-print">
+        <strong>💡 Practice</strong>
+        Reopen <a href="../lessons/0009-javascript-foundations.html">Lesson 9</a> and use the live JS playground. Write code from memory to build durable storage strength.
+      </div>
+
+      <p class="print-note">Printed from the Professional Full Stack Learning workspace.</p>
+    </main>
+  </div>
+</body>
+</html>

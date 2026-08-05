@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 7: CSS Grid — Two-Dimensional Layout Mastery</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/quiz.js" defer></script>
+  <script src="../assets/fill-blank.js" defer></script>
+  <script src="../assets/css-playground.js" defer></script>
+  <script src="../assets/grid-playground.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="lesson-phase">Phase 2 — CSS</span>
+      <div class="lesson-meta">Lesson 0007 • Intermediate</div>
+      <h1>CSS Grid</h1>
+      <p>Flexbox gives you a row <em>or</em> a column. Grid gives you <strong>both at the same time</strong>. It's how you build full page layouts, dashboards, image galleries, and any design that needs to control rows and columns independently. If Flexbox is a clothesline, Grid is a spreadsheet.</p>
+    </header>
+
+    <main>
+      <!-- ==================== SECTION 1: FLEXBOX vs GRID ==================== -->
+      <h2>1. When Flexbox Isn't Enough</h2>
+      <p>You just learned Flexbox. It's brilliant for <strong>one-dimensional</strong> layouts — a navbar, a row of cards, a vertically-centered hero. But consider this: you want a photo gallery where items sit in neat rows <em>and</em> columns, and the layout snaps to a grid. Or a page layout where a sidebar is exactly 300px wide and the main content fills the rest, across multiple rows.</p>
+      <p>Flexbox <em>can</em> approximate these, but it's fighting its nature. Flexbox distributes items along <strong>one axis</strong>. CSS Grid was designed from scratch for <strong>two-axis control</strong> — columns and rows, simultaneously. (<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Relationship_of_grid_layout_with_other_layout_methods" target="_blank">MDN: Grid vs. Flexbox</a>)</p>
+
+      <div class="key-concept">
+        <h4>The Decision Rule</h4>
+        <strong>Flexbox</strong>: Lay items out in a line (row or column). Let the <em>content</em> drive the size.<br>
+        <strong>Grid</strong>: Define a grid structure first, then place items into it. Let the <em>layout</em> drive the size.<br><br>
+        In practice, you'll use <em>both</em> together. Grid for the overall page layout. Flexbox inside individual components. They're partners, not competitors.
+      </div>
+
+      <!-- ==================== SECTION 2: TURNING ON GRID ==================== -->
+      <h2>2. Turning On Grid</h2>
+      <p>Just like Flexbox, one line switches the layout engine:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">style.css</span>
+        </div>
+        <pre><code><span class="syn-kw">.layout</span> {
+  <span class="syn-attr">display</span>: <span class="syn-val">grid</span>;
+}</code></pre>
+      </div>
+
+      <p>By itself, <code>display: grid</code> doesn't change much visually — children still stack vertically. The magic comes when you <strong>define the grid structure</strong> with columns and rows.</p>
+
+      <!-- ==================== SECTION 3: COLUMNS ==================== -->
+      <h2>3. Defining Columns</h2>
+      <p>The most important Grid property. You declare how many columns you want and how wide each should be:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">style.css</span>
+        </div>
+        <pre><code><span class="syn-kw">.layout</span> {
+  <span class="syn-attr">display</span>: <span class="syn-val">grid</span>;
+  <span class="syn-attr">grid-template-columns</span>: <span class="syn-val">200px 1fr 1fr</span>;
+}</code></pre>
+      </div>
+
+      <p>This creates <strong>three columns</strong>: the first is fixed at 200px, the other two share the remaining space equally. Items flow into these columns automatically, left to right, then wrap to the next row. (<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-columns" target="_blank">MDN: grid-template-columns</a>)</p>
+
+      <div class="vocabulary-box">
+        <h4>Vocabulary</h4>
+        <div class="vocabulary-grid">
+          <div class="vocabulary-item">
+            <div class="word">Grid Container</div>
+            <div class="meaning">The element with <code>display: grid</code></div>
+          </div>
+          <div class="vocabulary-item">
+            <div class="word">Grid Item</div>
+            <div class="meaning">A direct child of the grid container</div>
+          </div>
+          <div class="vocabulary-item">
+            <div class="word">Grid Track</div>
+            <div class="meaning">A single row or column — the space between two grid lines</div>
+          </div>
+          <div class="vocabulary-item">
+            <div class="word">Grid Cell</div>
+            <div class="meaning">A single unit of the grid — the intersection of one row and one column</div>
+          </div>
+          <div class="vocabulary-item">
+            <div class="word">Grid Line</div>
+            <div class="meaning">The dividing lines that form the grid structure (numbered from 1)</div>
+          </div>
+          <div class="vocabulary-item">
+            <div class="word">Grid Area</div>
+            <div class="meaning">A rectangular region spanning one or more cells</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SECTION 4: THE fr UNIT ==================== -->
+      <h2>4. The <code>fr</code> Unit</h2>
+      <p>You already know <code>px</code>, <code>rem</code>, <code>%</code>. Grid introduces a new one: <code>fr</code> — a <strong>fraction of the remaining space</strong>. It's like <code>flex: 1</code> but for Grid tracks.</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">style.css</span>
+        </div>
+        <pre><code><span class="syn-cmt">/* Three equal columns */</span>
+<span class="syn-attr">grid-template-columns</span>: <span class="syn-val">1fr 1fr 1fr</span>;
+
+<span class="syn-cmt">/* Middle column is twice as wide */</span>
+<span class="syn-attr">grid-template-columns</span>: <span class="syn-val">1fr 2fr 1fr</span>;
+
+<span class="syn-cmt">/* Fixed sidebar + flexible main */</span>
+<span class="syn-attr">grid-template-columns</span>: <span class="syn-val">300px 1fr</span>;</code></pre>
+      </div>
+
+      <p><code>fr</code> calculates <em>after</em> fixed sizes and gaps are subtracted. So <code>300px 1fr</code> means: "give 300px to the first column, then give <em>all remaining space</em> to the second." This is the key mental model. (<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Basic_concepts_of_grid_layout#the_fr_unit" target="_blank">MDN: the fr unit</a>)</p>
+
+      <div class="callout tip">
+        <strong>💡 Why not percentages?</strong>
+        <code>fr</code> is gap-aware. If you write <code>grid-template-columns: 50% 50%</code> and add a <code>gap</code>, the total exceeds 100% and causes overflow. <code>1fr 1fr</code> never overflows — it divides the space <em>after</em> gaps are removed.
+      </div>
+
+      <!-- ==================== SECTION 5: LIVE PLAYGROUND ==================== -->
+      <h2>5. Grid Playground — Try It Live</h2>
+      <p>Change the properties below and watch the grid update instantly. Pay attention to how <code>grid-template-columns</code> reshapes the entire layout:</p>
+
+      <div class="grid-playground"
+           data-items="6"
+           data-item-labels='["A","B","C","D","E","F"]'>
+      </div>
+
+      <!-- ==================== SECTION 6: ROWS ==================== -->
+      <h2>6. Defining Rows</h2>
+      <p>Rows work just like columns:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">style.css</span>
+        </div>
+        <pre><code><span class="syn-kw">.layout</span> {
+  <span class="syn-attr">display</span>: <span class="syn-val">grid</span>;
+  <span class="syn-attr">grid-template-columns</span>: <span class="syn-val">1fr 1fr 1fr</span>;
+  <span class="syn-attr">grid-template-rows</span>: <span class="syn-val">100px 200px</span>;
+}</code></pre>
+      </div>
+
+      <p>This creates two explicitly-defined rows: the first 100px tall, the second 200px tall. If you have more items than cells (3 columns × 2 rows = 6 cells), extra items create <strong>implicit rows</strong> — rows the browser generates automatically. (<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-rows" target="_blank">MDN: grid-template-rows</a>)</p>
+
+      <div class="callout tip">
+        <strong>💡 In practice, skip explicit rows</strong>
+        Most of the time, you define columns and let rows be auto-generated. You only set <code>grid-template-rows</code> when you need precise row heights (like a dashboard header + body + footer).
+      </div>
+
+      <!-- ==================== SECTION 7: GAP ==================== -->
+      <h2>7. The <code>gap</code> Property</h2>
+      <p>You know <code>gap</code> from Flexbox — it's exactly the same here:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">style.css</span>
+        </div>
+        <pre><code><span class="syn-cmt">/* Equal gap on rows and columns */</span>
+<span class="syn-attr">gap</span>: <span class="syn-val">16px</span>;
+
+<span class="syn-cmt">/* Different row and column gaps */</span>
+<span class="syn-attr">gap</span>: <span class="syn-val">24px 16px</span>;  <span class="syn-cmt">/* row-gap column-gap */</span>
+
+<span class="syn-cmt">/* Or use the longhand properties */</span>
+<span class="syn-attr">row-gap</span>: <span class="syn-val">24px</span>;
+<span class="syn-attr">column-gap</span>: <span class="syn-val">16px</span>;</code></pre>
+      </div>
+
+      <p>Unlike margins, <code>gap</code> only creates space <em>between</em> tracks — never at the edges. This is why it's better than padding hacks. (<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/gap" target="_blank">MDN: gap</a>)</p>
+
+      <!-- ==================== SECTION 8: repeat() ==================== -->
+      <h2>8. The <code>repeat()</code> Function</h2>
+      <p>Writing <code>1fr 1fr 1fr 1fr</code> gets tedious. <code>repeat()</code> is the shorthand:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">style.css</span>
+        </div>
+        <pre><code><span class="syn-cmt">/* These are identical */</span>
+<span class="syn-attr">grid-template-columns</span>: <span class="syn-val">1fr 1fr 1fr 1fr</span>;
+<span class="syn-attr">grid-template-columns</span>: <span class="syn-val">repeat(4, 1fr)</span>;
+
+<span class="syn-cmt">/* Mix with fixed sizes */</span>
+<span class="syn-attr">grid-template-columns</span>: <span class="syn-val">200px repeat(3, 1fr)</span>;</code></pre>
+      </div>
+
+      <p>The first argument is the number of repetitions, the second is the track size to repeat. You can mix <code>repeat()</code> with other values freely. (<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/repeat" target="_blank">MDN: repeat()</a>)</p>
+
+      <!-- ==================== SECTION 9: minmax() & auto-fill ==================== -->
+      <h2>9. Responsive Grids: <code>minmax()</code> + <code>auto-fill</code></h2>
+      <p>This is the most powerful line of CSS you'll learn today. It creates a <strong>fully responsive grid without media queries</strong>:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">style.css</span>
+        </div>
+        <pre><code><span class="syn-kw">.gallery</span> {
+  <span class="syn-attr">display</span>: <span class="syn-val">grid</span>;
+  <span class="syn-attr">grid-template-columns</span>: <span class="syn-val">repeat(auto-fill, minmax(250px, 1fr))</span>;
+  <span class="syn-attr">gap</span>: <span class="syn-val">16px</span>;
+}</code></pre>
+      </div>
+
+      <p>Let's break this down:</p>
+      <ul>
+        <li><code>minmax(250px, 1fr)</code> — each column is <strong>at least 250px</strong> wide, but can grow to fill available space</li>
+        <li><code>auto-fill</code> — create <strong>as many columns as will fit</strong> in the container width</li>
+        <li>On a wide screen? 4 columns. Narrow tablet? 2 columns. Phone? 1 column. <strong>No media queries needed.</strong></li>
+      </ul>
+
+      <p>Try resizing your browser window with this playground to see it in action:</p>
+
+      <div class="grid-playground"
+           data-items="8"
+           data-item-labels='["Photo 1","Photo 2","Photo 3","Photo 4","Photo 5","Photo 6","Photo 7","Photo 8"]'
+           data-cols="repeat(auto-fill, minmax(150px, 1fr))">
+      </div>
+
+      <div class="callout warning">
+        <strong>⚠️ auto-fill vs auto-fit</strong>
+        <code>auto-fill</code> creates empty columns if there's leftover space. <code>auto-fit</code> collapses empty columns, stretching items to fill the container. For most use cases (card grids, galleries), <code>auto-fill</code> is what you want. (<a href="https://css-tricks.com/auto-sizing-columns-css-grid-auto-fill-vs-auto-fit/" target="_blank">CSS-Tricks: auto-fill vs auto-fit</a>)
+      </div>
+
+      <!-- ==================== SECTION 10: PLACING ITEMS ==================== -->
+      <h2>10. Placing Items on the Grid</h2>
+      <p>So far, items flow into cells automatically, left to right, top to bottom. But Grid's real power is <strong>explicit placement</strong> — telling an item exactly where to sit and how many cells to span.</p>
+
+      <h3>Grid Lines</h3>
+      <p>Every grid has numbered lines. A 3-column grid has <strong>4 column lines</strong> (1 through 4) and rows work the same way:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">Visual: 3-column grid line numbers</span>
+        </div>
+        <pre><code>    <span class="syn-cmt">col 1    col 2    col 3    col 4</span>
+      |        |        |        |
+  ----+--------+--------+--------+----  <span class="syn-cmt">row 1</span>
+      | Cell 1 | Cell 2 | Cell 3 |
+  ----+--------+--------+--------+----  <span class="syn-cmt">row 2</span>
+      | Cell 4 | Cell 5 | Cell 6 |
+  ----+--------+--------+--------+----  <span class="syn-cmt">row 3</span></code></pre>
+      </div>
+
+      <p>Lines are numbered starting from <strong>1</strong>, not 0. A 3-column grid has column lines 1, 2, 3, 4.</p>
+
+      <h3>Spanning Multiple Cells</h3>
+      <p>Use <code>grid-column</code> and <code>grid-row</code> on a <em>grid item</em> (not the container) to control its placement:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">style.css</span>
+        </div>
+        <pre><code><span class="syn-cmt">/* Span columns 1 through 3 (takes up full width of 3-col grid) */</span>
+<span class="syn-kw">.header</span> {
+  <span class="syn-attr">grid-column</span>: <span class="syn-val">1 / 4</span>;
+}
+
+<span class="syn-cmt">/* Span 2 columns from wherever the item naturally lands */</span>
+<span class="syn-kw">.wide-card</span> {
+  <span class="syn-attr">grid-column</span>: <span class="syn-val">span 2</span>;
+}
+
+<span class="syn-cmt">/* Span 2 rows */</span>
+<span class="syn-kw">.sidebar</span> {
+  <span class="syn-attr">grid-row</span>: <span class="syn-val">1 / 3</span>;
+}</code></pre>
+      </div>
+
+      <p>The syntax is <code>start-line / end-line</code>. So <code>1 / 4</code> means "start at line 1, end at line 4" (spanning 3 tracks). The <code>span</code> keyword is a shortcut: <code>span 2</code> means "take up 2 tracks from wherever I am." (<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/grid-column" target="_blank">MDN: grid-column</a>)</p>
+
+      <div class="callout tip">
+        <strong>💡 A shortcut for "span everything"</strong>
+        <code>grid-column: 1 / -1</code> means "start at the first line, end at the <em>last</em> line." This spans the entire row regardless of how many columns exist. Negative numbers count from the end.
+      </div>
+
+      <!-- ==================== SECTION 11: ALIGNMENT ==================== -->
+      <h2>11. Alignment in Grid</h2>
+      <p>Grid gives you four alignment properties. They work in pairs:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Applies To</th>
+            <th>Axis</th>
+            <th>What It Does</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>justify-items</code></td>
+            <td>All items (on container)</td>
+            <td>Inline (horizontal)</td>
+            <td>Aligns items <em>within</em> their cells, horizontally</td>
+          </tr>
+          <tr>
+            <td><code>align-items</code></td>
+            <td>All items (on container)</td>
+            <td>Block (vertical)</td>
+            <td>Aligns items <em>within</em> their cells, vertically</td>
+          </tr>
+          <tr>
+            <td><code>justify-content</code></td>
+            <td>The grid itself (on container)</td>
+            <td>Inline (horizontal)</td>
+            <td>Aligns the <em>entire grid</em> within the container</td>
+          </tr>
+          <tr>
+            <td><code>align-content</code></td>
+            <td>The grid itself (on container)</td>
+            <td>Block (vertical)</td>
+            <td>Aligns the <em>entire grid</em> within the container</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>You'll use <code>justify-items</code> and <code>align-items</code> most often. Both default to <code>stretch</code>, which is why grid items fill their cells by default. Change them to <code>start</code>, <code>end</code>, or <code>center</code> for different effects. (<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Box_alignment_in_grid_layout" target="_blank">MDN: Box alignment in Grid</a>)</p>
+
+      <!-- ==================== SECTION 12: REAL-WORLD PATTERNS ==================== -->
+      <h2>12. Three Patterns You'll Use Constantly</h2>
+
+      <h3>Pattern 1: The Holy Grail Layout</h3>
+      <p>Header, sidebar, main content, footer — the classic page layout, done in 6 lines:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">style.css</span>
+        </div>
+        <pre><code><span class="syn-kw">.page</span> {
+  <span class="syn-attr">display</span>: <span class="syn-val">grid</span>;
+  <span class="syn-attr">grid-template-columns</span>: <span class="syn-val">250px 1fr</span>;
+  <span class="syn-attr">grid-template-rows</span>: <span class="syn-val">auto 1fr auto</span>;
+  <span class="syn-attr">min-height</span>: <span class="syn-val">100vh</span>;
+}
+
+<span class="syn-kw">.page-header</span> { <span class="syn-attr">grid-column</span>: <span class="syn-val">1 / -1</span>; }
+<span class="syn-kw">.page-footer</span> { <span class="syn-attr">grid-column</span>: <span class="syn-val">1 / -1</span>; }</code></pre>
+      </div>
+
+      <p>The header and footer span all columns with <code>1 / -1</code>. The sidebar and main content sit in the middle row, each in its own column — automatically.</p>
+
+      <h3>Pattern 2: Responsive Card Grid</h3>
+      <p>No media queries needed — the single most useful Grid pattern:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">style.css</span>
+        </div>
+        <pre><code><span class="syn-kw">.cards</span> {
+  <span class="syn-attr">display</span>: <span class="syn-val">grid</span>;
+  <span class="syn-attr">grid-template-columns</span>: <span class="syn-val">repeat(auto-fill, minmax(280px, 1fr))</span>;
+  <span class="syn-attr">gap</span>: <span class="syn-val">24px</span>;
+}</code></pre>
+      </div>
+
+      <h3>Pattern 3: Dashboard Grid with Spanning</h3>
+      <p>A dashboard where some widgets are wider or taller than others:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">style.css</span>
+        </div>
+        <pre><code><span class="syn-kw">.dashboard</span> {
+  <span class="syn-attr">display</span>: <span class="syn-val">grid</span>;
+  <span class="syn-attr">grid-template-columns</span>: <span class="syn-val">repeat(4, 1fr)</span>;
+  <span class="syn-attr">gap</span>: <span class="syn-val">16px</span>;
+}
+
+<span class="syn-kw">.widget-wide</span>  { <span class="syn-attr">grid-column</span>: <span class="syn-val">span 2</span>; }
+<span class="syn-kw">.widget-tall</span>  { <span class="syn-attr">grid-row</span>: <span class="syn-val">span 2</span>; }
+<span class="syn-kw">.widget-big</span>   { <span class="syn-attr">grid-column</span>: <span class="syn-val">span 2</span>; <span class="syn-attr">grid-row</span>: <span class="syn-val">span 2</span>; }</code></pre>
+      </div>
+
+      <!-- ==================== SECTION 13: GRID vs FLEXBOX DECISION ==================== -->
+      <h2>13. The Grid + Flexbox Decision Cheatsheet</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Scenario</th>
+            <th>Use</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Navigation bar</td>
+            <td>Flexbox</td>
+            <td>One row of items with flexible spacing</td>
+          </tr>
+          <tr>
+            <td>Card grid / gallery</td>
+            <td>Grid</td>
+            <td>Two-dimensional layout, neat rows + columns</td>
+          </tr>
+          <tr>
+            <td>Sidebar + content page layout</td>
+            <td>Grid</td>
+            <td>Column structure across multiple rows</td>
+          </tr>
+          <tr>
+            <td>Centering a single element</td>
+            <td>Either</td>
+            <td>Grid: <code>place-items: center</code>. Flexbox: <code>justify-content + align-items</code></td>
+          </tr>
+          <tr>
+            <td>A button group</td>
+            <td>Flexbox</td>
+            <td>Items in a line, content-sized</td>
+          </tr>
+          <tr>
+            <td>Dashboard with spanning widgets</td>
+            <td>Grid</td>
+            <td>Explicit placement and spanning across rows/columns</td>
+          </tr>
+          <tr>
+            <td>Overall page structure</td>
+            <td>Grid</td>
+            <td>Header/sidebar/main/footer is a 2D layout problem</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- ==================== SECTION 14: QUIZ ==================== -->
+      <h2>14. Test Your Knowledge</h2>
+
+      <div class="practice-zone">
+        <h3>Quiz: CSS Grid Fundamentals</h3>
+
+        <div class="quiz-container" data-quiz="multi-step">
+          <div class="quiz-progress-bar"><div class="quiz-progress-fill"></div></div>
+
+          <!-- Question 1 -->
+          <div class="quiz-step active" data-step="1">
+            <div class="quiz-question">What does the <code>fr</code> unit represent in CSS Grid?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false">A fixed fraction of the viewport width</button>
+              <button class="quiz-option" data-correct="true">A fraction of the available remaining space</button>
+              <button class="quiz-option" data-correct="false">A fraction of the parent container width</button>
+              <button class="quiz-option" data-correct="false">A fraction equal to one root em unit value</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. <code>fr</code> divides the <em>remaining</em> space after fixed sizes and gaps are subtracted.</div>
+            <div class="quiz-feedback incorrect">Not quite. <code>fr</code> represents a fraction of the space left <em>after</em> fixed-size tracks and gaps are accounted for.</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="quiz-step" data-step="2">
+            <div class="quiz-question">What does <code>grid-column: 1 / -1</code> do to a grid item?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false">Hides the item from the first column onward</button>
+              <button class="quiz-option" data-correct="false">Places the item in the first column exclusively</button>
+              <button class="quiz-option" data-correct="true">Spans the item across the full grid row width</button>
+              <button class="quiz-option" data-correct="false">Reverses the item order inside the grid row</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. <code>1 / -1</code> means "start at line 1, end at the last line" — spanning everything.</div>
+            <div class="quiz-feedback incorrect">Not quite. <code>-1</code> refers to the last grid line, so <code>1 / -1</code> spans from the first to the last line — the entire row.</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="quiz-step" data-step="3">
+            <div class="quiz-question">What does <code>repeat(auto-fill, minmax(250px, 1fr))</code> achieve?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false">Creates exactly 250 columns that share equal space</button>
+              <button class="quiz-option" data-correct="true">Responsive columns that are 250px minimum, one per slot</button>
+              <button class="quiz-option" data-correct="false">A single column that is minimum 250px maximum 1fr wide</button>
+              <button class="quiz-option" data-correct="false">Fills the grid with items that are all exactly 250px</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. The browser creates as many 250px+ columns as fit, and each can grow to fill remaining space.</div>
+            <div class="quiz-feedback incorrect">Not quite. <code>auto-fill</code> tells the browser "fit as many columns as possible," and <code>minmax(250px, 1fr)</code> sets each column's size range.</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 4 -->
+          <div class="quiz-step" data-step="4">
+            <div class="quiz-question">You need a navigation bar with a logo on the left and links on the right. Which layout tool should you use?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="true">Flexbox with justify-content of space-between</button>
+              <button class="quiz-option" data-correct="false">CSS Grid with grid-template-columns of 1fr 1fr</button>
+              <button class="quiz-option" data-correct="false">CSS Grid with repeat and auto-fill and minmax applied</button>
+              <button class="quiz-option" data-correct="false">Flexbox with flex-direction set to column alignment</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. A navbar is a one-dimensional layout — a single row. Flexbox with <code>space-between</code> is the right tool.</div>
+            <div class="quiz-feedback incorrect">Think about dimensions: a navbar is one row of items. That's a one-dimensional problem — Flexbox territory.</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 5 -->
+          <div class="quiz-step" data-step="5">
+            <div class="quiz-question">Why is <code>fr</code> preferred over <code>%</code> for Grid column sizing?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false">Percentages do not work inside of grid containers</button>
+              <button class="quiz-option" data-correct="false">The fr unit renders faster than percentage values do</button>
+              <button class="quiz-option" data-correct="true">The fr unit accounts for gaps, percentages do not</button>
+              <button class="quiz-option" data-correct="false">Percentages cause items to collapse on all browsers</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. <code>fr</code> divides space <em>after</em> gaps are subtracted, preventing overflow. <code>50% + 50% + gap</code> exceeds 100%.</div>
+            <div class="quiz-feedback incorrect">The key issue: <code>50% + 50%</code> already fills the container, but then <code>gap</code> adds extra space, causing overflow. <code>fr</code> is gap-aware.</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 6 -->
+          <div class="quiz-step" data-step="6">
+            <div class="quiz-question">A 3-column grid has how many column <em>lines</em>?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false">Three column lines, numbered zero through two</button>
+              <button class="quiz-option" data-correct="true">Four column lines, numbered from one through four</button>
+              <button class="quiz-option" data-correct="false">Three column lines, numbered from one through three</button>
+              <button class="quiz-option" data-correct="false">Six column lines, two for each of the three columns</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. Column lines = columns + 1. A 3-column grid has lines 1, 2, 3, and 4.</div>
+            <div class="quiz-feedback incorrect">Think of it like fence posts: 3 sections of fence need 4 posts. 3 columns need 4 lines. They're numbered starting from 1.</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Results -->
+          <div class="quiz-step" data-step="results">
+            <div class="quiz-results-card">
+              <div class="quiz-score-circle">–</div>
+              <p><strong>Quiz Complete!</strong></p>
+              <p>Review any concepts you got wrong using the <a href="../reference/css-grid-cheatsheet.html">CSS Grid cheatsheet</a>.</p>
+              <button class="quiz-retry-btn">Retry Quiz</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SECTION 15: FILL-IN-THE-BLANK ==================== -->
+      <h2>15. Retrieval Practice: Fill In The Blanks</h2>
+      <p>Close your eyes, think, then type. Effortful recall is what moves knowledge from short-term to long-term memory.</p>
+
+      <div class="fill-blank-exercise">
+        <div class="fill-blank-line">
+          <span>.container {</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;display:</span>
+          <input class="fill-blank-input" data-answer="grid" placeholder="___">
+          <span>;</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;grid-template-columns: repeat(</span>
+          <input class="fill-blank-input" data-answer="auto-fill" placeholder="___">
+          <span>, minmax(250px, 1fr));</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;</span>
+          <input class="fill-blank-input" data-answer="gap" placeholder="___">
+          <span>: 24px;</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>}</span>
+        </div>
+        <div class="fill-blank-line" style="margin-top: 1.5rem;">
+          <span>.full-width-header {</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;grid-column: 1 /</span>
+          <input class="fill-blank-input" data-answer="-1" placeholder="___">
+          <span>;</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>}</span>
+        </div>
+
+        <button class="fill-blank-check-btn">Check Answers</button>
+        <div class="fill-blank-feedback"></div>
+      </div>
+
+      <!-- ==================== SECTION 16: BUILD CHALLENGE ==================== -->
+      <h2>16. Build Challenge: Dashboard Layout with Grid</h2>
+      <p>Build a mini analytics dashboard from scratch. This is a <strong>real-world layout</strong> — the kind you'd see in any SaaS product. Use Grid for the overall page structure, and Flexbox for components inside each widget.</p>
+
+      <ol>
+        <li>Create <code>practices/lesson7-dashboard.html</code> and <code>practices/lesson7-style.css</code></li>
+        <li>Build the <strong>page layout</strong> using Grid:
+          <ul>
+            <li>Full-width header spanning all columns: <code>grid-column: 1 / -1</code></li>
+            <li>A 4-column grid for the main content area</li>
+            <li>Full-width footer spanning all columns</li>
+          </ul>
+        </li>
+        <li>Build a <strong>stats row</strong> — 4 cards in a row:
+          <ul>
+            <li>Each card shows a metric name and number (e.g., "Total Users: 12,847")</li>
+            <li>Use <code>repeat(4, 1fr)</code> or <code>repeat(auto-fill, minmax(200px, 1fr))</code></li>
+          </ul>
+        </li>
+        <li>Build a <strong>widget area</strong> below the stats:
+          <ul>
+            <li>One "wide" widget spanning 2 columns (a chart placeholder)</li>
+            <li>Two regular widgets in the remaining columns</li>
+            <li>Use <code>grid-column: span 2</code> for the wide one</li>
+          </ul>
+        </li>
+        <li><strong>Make it responsive</strong>:
+          <ul>
+            <li>Use <code>repeat(auto-fill, minmax(280px, 1fr))</code> so cards reflow automatically</li>
+            <li>Or add one <code>@media</code> query to switch to 1 column on mobile</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="callout warning">
+        <strong>⚠️ Write It Yourself</strong>
+        Use the <a href="../reference/css-grid-cheatsheet.html">CSS Grid reference sheet</a> for property names. Use the <a href="../reference/flexbox-cheatsheet.html">Flexbox cheatsheet</a> for components <em>inside</em> widgets. But every layout decision should come from your own head.
+      </div>
+
+      <p><strong>Primary Sources:</strong> <a href="https://css-tricks.com/snippets/css/complete-guide-grid/" target="_blank">CSS-Tricks: A Complete Guide to CSS Grid</a> is the canonical Grid reference — bookmark it alongside the Flexbox guide. Also: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" target="_blank">MDN: CSS Grid Layout</a> for the official spec, and <a href="https://www.youtube.com/@KevinJPowell" target="_blank">Kevin Powell</a> for visual demonstrations of Grid in action.</p>
+
+      <p><em>Finished the build? Type <code>/teach</code> and show me your dashboard. I'll review the layout, check your Grid + Flexbox decisions, and then we'll move on to Responsive Design.</em></p>
+
+      <div class="callout tip">
+        <strong>💬 Questions? Ask your teacher.</strong>
+        Grid can feel complex at first — that's normal. If the line-number system, <code>minmax()</code>, or placement syntax is unclear, ask me. I'll explain it differently until it clicks. Don't move on with uncertainty.
+      </div>
+    </main>
+
+    <footer class="navigation-footer">
+      <a href="0006-css-layout-flexbox.html">← Lesson 6: CSS Layout with Flexbox</a>
+      <a href="0008-responsive-design.html">Lesson 8: Responsive Design →</a>
+    </footer>
+  </div>
+</body>
+</html>

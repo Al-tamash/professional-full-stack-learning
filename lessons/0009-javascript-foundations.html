@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 9: JavaScript Foundations — Making Pages Come Alive</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/quiz.js" defer></script>
+  <script src="../assets/fill-blank.js" defer></script>
+  <script src="../assets/js-playground.js" defer></script>
+  <style>
+    /* ===== Diagram components ===== */
+    .diagram {
+      margin: 1.75rem 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      overflow-x: auto;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .diagram svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .diagram-caption {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+      font-style: italic;
+    }
+
+    .dg-label { font-family: var(--font-mono); font-size: 12px; fill: var(--text-main); }
+    .dg-sub { font-family: var(--font-sans); font-size: 10px; fill: var(--text-muted); }
+    .dg-title { font-family: var(--font-sans); font-size: 11px; font-weight: 700; fill: var(--text-serif); }
+    .dg-box { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+    .dg-box-muted { fill: var(--bg-page); stroke: var(--border-focus); stroke-width: 1.5; }
+    .dg-box-success { fill: var(--success-soft); stroke: var(--success); stroke-width: 1.5; }
+    .dg-box-warning { fill: var(--warning-soft); stroke: var(--warning); stroke-width: 1.5; }
+    .dg-arrow { stroke: var(--text-muted); stroke-width: 1.8; fill: none; }
+    .dg-arrow-head { fill: var(--text-muted); }
+    .dg-diamond { fill: var(--warning-soft); stroke: var(--warning); stroke-width: 1.5; }
+
+    /* Data type cards */
+    .type-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    @media (min-width: 480px) {
+      .type-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 700px) {
+      .type-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+    .type-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    }
+    .type-card.string { border-top-color: #30d158; }
+    .type-card.number { border-top-color: #fab387; }
+    .type-card.boolean { border-top-color: #89b4fa; }
+    .type-card.null { border-top-color: #f9e2af; }
+    .type-card.undefined { border-top-color: #cba6f7; }
+    .type-card h4 { font-family: var(--font-mono); font-size: 1.05rem; margin-bottom: 0.35rem; color: var(--text-serif); }
+    .type-card .type-example { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); background: var(--bg-page); border: 1px solid var(--border); border-radius: 6px; padding: 0.4rem; margin: 0.5rem 0; word-break: break-all; }
+    .type-card .type-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.4; }
+
+    /* Step-by-step walkthrough blocks */
+    .step-walkthrough {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .step-walkthrough h4 {
+      margin-top: 0;
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+    .step-walkthrough ol {
+      padding-left: 1.25rem;
+    }
+    .step-walkthrough ol li {
+      margin-bottom: 0.5rem;
+      line-height: 1.6;
+    }
+
+    /* "What happens inside the computer" blocks */
+    .under-the-hood {
+      background: linear-gradient(135deg, var(--accent-soft), transparent);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .under-the-hood h4 {
+      margin-top: 0;
+      font-size: 0.95rem;
+    }
+    .under-the-hood h4::before {
+      content: "🔍 ";
+    }
+
+    /* Common mistake blocks */
+    .common-mistake {
+      background: var(--bg-card);
+      border: 1px solid var(--warning);
+      border-left: 4px solid var(--warning);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .common-mistake h4 {
+      margin-top: 0;
+      color: var(--warning);
+      font-size: 0.95rem;
+    }
+    .common-mistake h4::before {
+      content: "❌ ";
+    }
+
+    /* Real world connection blocks */
+    .real-world {
+      background: var(--success-soft);
+      border: 1px solid var(--success);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .real-world h4 {
+      margin-top: 0;
+      color: var(--success);
+      font-size: 0.95rem;
+    }
+    .real-world h4::before {
+      content: "🌍 ";
+    }
+
+    /* Line-by-line breakdown */
+    .line-breakdown {
+      margin: 1rem 0;
+      padding: 0;
+    }
+    .line-breakdown .line-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+    .line-breakdown .line-item:last-child {
+      border-bottom: none;
+    }
+    .line-breakdown .line-code {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      background: var(--bg-page);
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+    }
+    .line-breakdown .line-explain {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    /* Memory box visualization */
+    .memory-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0.5rem 1rem 0.5rem 0;
+    }
+    .memory-box .box-label {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+    .memory-box .box-value {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      background: var(--bg-card);
+      border: 2px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.4rem 0.8rem;
+      min-width: 60px;
+      text-align: center;
+    }
+    .memory-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      margin: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="lesson-phase">Phase 3 — JavaScript</span>
+      <div class="lesson-meta">Lesson 0009 • Beginner • Deep Dive Edition</div>
+      <h1>JavaScript Foundations</h1>
+      <p>For 8 lessons, you've built pages that look beautiful but sit <em>still</em>. JavaScript is what makes a page <strong>live</strong> — it reacts to clicks, validates forms, fetches data, and updates the screen without a full reload. This lesson is the doorway into the language that powers React, Next.js, and the entire modern web you're aiming to build.</p>
+      <p>This is the <strong>deep dive edition</strong>. Every concept is broken down step-by-step with real-world analogies, line-by-line explanations, and "what's happening inside the computer" sections. Take your time. (<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">MDN: JavaScript</a>)</p>
+    </header>
+
+    <main>
+      <!-- ==================== SECTION 1: WHAT JS IS ==================== -->
+      <h2>1. What JavaScript Actually Does — The Big Picture</h2>
+
+      <p>Imagine building a house. You need three different teams:</p>
+      <ul>
+        <li><strong>Architects (HTML)</strong> draw the blueprint — where the walls go, where the doors are, how many rooms exist. HTML defines the <em>structure</em> of your page: headings, paragraphs, images, buttons.</li>
+        <li><strong>Interior Designers (CSS)</strong> pick the paint colors, furniture, and lighting. CSS defines how your page <em>looks</em>: colors, fonts, spacing, layout.</li>
+        <li><strong>Electricians &amp; Plumbers (JavaScript)</strong> wire everything so the lights turn on when you flip a switch, the doorbell rings when pressed, water flows when you turn the tap. JavaScript defines what <em>happens</em> when users interact with your page.</li>
+      </ul>
+
+      <div class="diagram">
+        <svg viewBox="0 0 700 210" width="700" role="img" aria-label="Flowchart showing how the browser uses HTML, CSS, and JavaScript to render and animate a page">
+          <defs>
+            <marker id="arrow9" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" class="dg-arrow-head"/>
+            </marker>
+          </defs>
+          <rect x="20"  y="20" width="180" height="60" rx="8" class="dg-box"/>
+          <text x="110" y="48" text-anchor="middle" class="dg-title">HTML</text>
+          <text x="110" y="64" text-anchor="middle" class="dg-sub">Structure (skeleton)</text>
+
+          <rect x="260" y="20" width="180" height="60" rx="8" class="dg-box"/>
+          <text x="350" y="48" text-anchor="middle" class="dg-title">CSS</text>
+          <text x="350" y="64" text-anchor="middle" class="dg-sub">Presentation (skin)</text>
+
+          <rect x="500" y="20" width="180" height="60" rx="8" class="dg-box-success"/>
+          <text x="590" y="48" text-anchor="middle" class="dg-title">JavaScript</text>
+          <text x="590" y="64" text-anchor="middle" class="dg-sub">Behavior (brain)</text>
+
+          <line x1="110" y1="80" x2="110" y2="125" class="dg-arrow" marker-end="url(#arrow9)"/>
+          <text x="122" y="100" class="dg-sub">what's on the page</text>
+
+          <line x1="350" y1="80" x2="350" y2="125" class="dg-arrow" marker-end="url(#arrow9)"/>
+          <text x="362" y="100" class="dg-sub">how it looks</text>
+
+          <line x1="590" y1="80" x2="590" y2="125" class="dg-arrow" marker-end="url(#arrow9)"/>
+          <text x="602" y="100" class="dg-sub">what it does</text>
+
+          <rect x="180" y="135" width="340" height="55" rx="10" class="dg-box-warning"/>
+          <text x="350" y="159" text-anchor="middle" class="dg-title">Your Page in the Browser</text>
+          <text x="350" y="177" text-anchor="middle" class="dg-sub">layout + style + interactivity</text>
+        </svg>
+        <p class="diagram-caption">Figure 1 — Three languages, three jobs. The browser combines all three into the final page.</p>
+      </div>
+
+      <div class="key-concept">
+        <h4>Why JavaScript is the "Brain"</h4>
+        <p>Without JavaScript, your page is like a poster on a wall — you can look at it, but you can't interact with it. JavaScript makes it a <em>living application</em>:</p>
+        <ul>
+          <li>It can <strong>read</strong> the HTML (find a button, read an input field)</li>
+          <li>It can <strong>create</strong> new HTML elements on the fly</li>
+          <li>It can <strong>change</strong> CSS styles (make something bigger, change colors)</li>
+          <li>It can <strong>react</strong> to what the user does (clicks, typing, scrolling)</li>
+          <li>It can <strong>fetch data</strong> from servers without reloading the page</li>
+        </ul>
+        <p>It runs inside the browser, line by line, top to bottom — which is why we call it a <strong>scripting language</strong>. No compilation step needed: you write it, the browser runs it.</p>
+      </div>
+
+      <div class="real-world">
+        <h4>Where You'll Use This</h4>
+        <p>Every single modern website uses JavaScript. When you search on Google — JS. When you scroll Instagram — JS. When you add items to a cart on Amazon — JS. React, Next.js, Vue, Angular — they're all JavaScript underneath. This lesson is the foundation of everything you'll build for the rest of your career.</p>
+      </div>
+
+      <!-- ==================== SECTION 2: YOUR FIRST SCRIPT ==================== -->
+      <h2>2. Your First JavaScript — Step by Step</h2>
+
+      <p>To run JavaScript, you attach it to an HTML page with the <code>&lt;script&gt;</code> tag. Let's do this together, one step at a time.</p>
+
+      <div class="step-walkthrough">
+        <h4>🪜 Step-by-Step: Running Your First JS Code</h4>
+        <ol>
+          <li><strong>Create two files</strong> in the same folder: <code>index.html</code> and <code>script.js</code></li>
+          <li><strong>Write the HTML</strong> — notice the <code>&lt;script&gt;</code> tag at the very end of the <code>&lt;body&gt;</code>:</li>
+        </ol>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">index.html</span>
+        </div>
+        <pre><code><span class="syn-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="syn-tag">&lt;html</span> <span class="syn-attr">lang</span>=<span class="syn-str">"en"</span><span class="syn-tag">&gt;</span>
+<span class="syn-tag">&lt;head&gt;</span>
+  <span class="syn-tag">&lt;meta</span> <span class="syn-attr">charset</span>=<span class="syn-str">"UTF-8"</span><span class="syn-tag">&gt;</span>
+  <span class="syn-tag">&lt;title&gt;</span>My First JS<span class="syn-tag">&lt;/title&gt;</span>
+<span class="syn-tag">&lt;/head&gt;</span>
+<span class="syn-tag">&lt;body&gt;</span>
+  <span class="syn-tag">&lt;h1&gt;</span>Hello World<span class="syn-tag">&lt;/h1&gt;</span>
+
+  <span class="syn-cmt">&lt;!-- THE SCRIPT TAG GOES HERE, at the END of body --&gt;</span>
+  <span class="syn-tag">&lt;script</span> <span class="syn-attr">src</span>=<span class="syn-str">"script.js"</span><span class="syn-tag">&gt;&lt;/script&gt;</span>
+<span class="syn-tag">&lt;/body&gt;</span>
+<span class="syn-tag">&lt;/html&gt;</span></code></pre>
+      </div>
+
+      <div class="line-breakdown">
+        <div class="line-item">
+          <span class="line-code">&lt;script src="script.js"&gt;&lt;/script&gt;</span>
+          <span class="line-explain">This tells the browser: "Go find a file called <code>script.js</code> in the same folder, load it, and run the JavaScript code inside it." The <code>src</code> attribute is the file path — just like <code>href</code> in a <code>&lt;link&gt;</code> tag for CSS.</span>
+        </div>
+      </div>
+
+      <p>Now write the JavaScript:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js</span>
+        </div>
+        <pre><code><span class="syn-cmt">// This is a comment — the computer completely ignores it.</span>
+<span class="syn-cmt">// Comments are notes for YOU, the human reader.</span>
+
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-str">"Hello, world!"</span>);</code></pre>
+      </div>
+
+      <div class="line-breakdown">
+        <div class="line-item">
+          <span class="line-code">// This is a comment</span>
+          <span class="line-explain">Any line starting with <code>//</code> is a <strong>comment</strong>. The browser ignores it completely. Use comments to explain <em>why</em> your code does something — your future self will thank you.</span>
+        </div>
+        <div class="line-item">
+          <span class="line-code">console.log("Hello, world!");</span>
+          <span class="line-explain">This is an <strong>instruction</strong> (also called a "statement"). Let's break it down piece by piece:
+            <br>• <code>console</code> — refers to the browser's built-in console panel (a developer tool)
+            <br>• <code>.log()</code> — a command that means "print this message"
+            <br>• <code>"Hello, world!"</code> — the text you want to print (in quotes because it's a string)
+            <br>• <code>;</code> — the semicolon marks the end of this instruction, like a period at the end of a sentence
+          </span>
+        </div>
+      </div>
+
+      <div class="under-the-hood">
+        <h4>What Happens When You Open This Page</h4>
+        <ol>
+          <li>The browser reads your HTML file from top to bottom</li>
+          <li>It sees <code>&lt;h1&gt;Hello World&lt;/h1&gt;</code> and draws that text on screen</li>
+          <li>It reaches <code>&lt;script src="script.js"&gt;</code> — it pauses, fetches <code>script.js</code>, and runs it</li>
+          <li><code>console.log("Hello, world!")</code> runs — the message appears in the <strong>DevTools Console</strong></li>
+          <li>The browser finishes. You see "Hello World" on the page, and "Hello, world!" in the Console</li>
+        </ol>
+        <p><strong>To see the Console:</strong> Press <code>F12</code> on your keyboard (or right-click → Inspect), then click the <strong>Console</strong> tab. This is where JavaScript talks back to you.</p>
+      </div>
+
+      <div class="diagram">
+        <svg viewBox="0 0 700 150" width="700" role="img" aria-label="The write, save, refresh, see output cycle">
+          <defs>
+            <marker id="arrow9b" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" class="dg-arrow-head"/>
+            </marker>
+          </defs>
+          <rect x="20"  y="45" width="120" height="60" rx="8" class="dg-box"/>
+          <text x="80"  y="73" text-anchor="middle" class="dg-title">1. Write</text>
+          <text x="80"  y="89" text-anchor="middle" class="dg-sub">script.js</text>
+          <line x1="140" y1="75" x2="185" y2="75" class="dg-arrow" marker-end="url(#arrow9b)"/>
+
+          <rect x="190" y="45" width="120" height="60" rx="8" class="dg-box"/>
+          <text x="250" y="73" text-anchor="middle" class="dg-title">2. Save</text>
+          <text x="250" y="89" text-anchor="middle" class="dg-sub">Ctrl + S</text>
+          <line x1="310" y1="75" x2="355" y2="75" class="dg-arrow" marker-end="url(#arrow9b)"/>
+
+          <rect x="360" y="45" width="120" height="60" rx="8" class="dg-box"/>
+          <text x="420" y="73" text-anchor="middle" class="dg-title">3. Refresh</text>
+          <text x="420" y="89" text-anchor="middle" class="dg-sub">F5 in browser</text>
+          <line x1="480" y1="75" x2="525" y2="75" class="dg-arrow" marker-end="url(#arrow9b)"/>
+
+          <rect x="530" y="45" width="150" height="60" rx="8" class="dg-box-warning"/>
+          <text x="605" y="73" text-anchor="middle" class="dg-title">4. See Output</text>
+          <text x="605" y="89" text-anchor="middle" class="dg-sub">F12 → Console</text>
+        </svg>
+        <p class="diagram-caption">Figure 2 — The write → save → refresh → check loop. You'll repeat this cycle hundreds of times a day.</p>
+      </div>
+
+      <div class="callout warning">
+        <strong>⚠️ WHY the script goes at the end of the body — this is critical</strong>
+        <p>The browser reads your HTML from top to bottom, like reading a book. When it hits a <code>&lt;script&gt;</code> tag, it <strong>stops everything</strong>, downloads and runs the JavaScript, then continues with the HTML.</p>
+        <p>If you put the script in the <code>&lt;head&gt;</code>:</p>
+        <ol>
+          <li>Browser reads <code>&lt;head&gt;</code></li>
+          <li>Browser finds <code>&lt;script&gt;</code> — stops, runs JavaScript</li>
+          <li>JavaScript tries to find <code>&lt;h1&gt;</code> — but the <code>&lt;body&gt;</code> hasn't been read yet!</li>
+          <li>💥 JavaScript can't find anything — your code breaks silently</li>
+        </ol>
+        <p>If you put the script at the <strong>end of the body</strong>:</p>
+        <ol>
+          <li>Browser reads ALL the HTML first — headings, paragraphs, buttons all exist</li>
+          <li>Browser reaches <code>&lt;script&gt;</code> — runs JavaScript</li>
+          <li>JavaScript can find and manipulate every element ✅</li>
+        </ol>
+        <p><strong>Rule: Always put <code>&lt;script&gt;</code> right before <code>&lt;/body&gt;</code>.</strong></p>
+      </div>
+
+      <!-- ==================== SECTION 3: VARIABLES IN DEPTH ==================== -->
+      <h2>3. Variables — Storing Information (The Box Analogy)</h2>
+
+      <p>Think about moving to a new house. You have a bunch of boxes, and you <strong>label</strong> each one so you know what's inside: "Kitchen Stuff", "Books", "Clothes". A <strong>variable</strong> in JavaScript is exactly the same thing — it's a <em>labeled box</em> that holds a piece of information.</p>
+
+      <div class="memory-row">
+        <div class="memory-box">
+          <span class="box-label">name</span>
+          <span class="box-value">"Altamash"</span>
+        </div>
+        <div class="memory-box">
+          <span class="box-label">age</span>
+          <span class="box-value">20</span>
+        </div>
+        <div class="memory-box">
+          <span class="box-label">isStudent</span>
+          <span class="box-value">true</span>
+        </div>
+      </div>
+
+      <p>Each box has two parts: the <strong>label</strong> (the variable name) and the <strong>contents</strong> (the value). You create a variable using one of two keywords: <code>let</code> or <code>const</code>.</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js</span>
+        </div>
+        <pre><code><span class="syn-kw">let</span> <span class="syn-attr">name</span> = <span class="syn-str">"Altamash"</span>;     <span class="syn-cmt">// I can change this later</span>
+<span class="syn-kw">const</span> <span class="syn-attr">birthYear</span> = <span class="syn-num">2005</span>;   <span class="syn-cmt">// I can NEVER change this</span></code></pre>
+      </div>
+
+      <div class="line-breakdown">
+        <div class="line-item">
+          <span class="line-code">let</span>
+          <span class="line-explain"><strong>The keyword.</strong> This tells JavaScript: "I'm about to create a new variable." <code>let</code> specifically means "this variable's value might change later." Think of it as a box with a <em>removable</em> lid — you can swap out what's inside.</span>
+        </div>
+        <div class="line-item">
+          <span class="line-code">name</span>
+          <span class="line-explain"><strong>The variable name.</strong> This is the label on the box. YOU choose this name. It should describe what's inside. <code>name</code> is clear. <code>x</code> would be confusing. <code>myAge</code> is good. <code>q</code> is bad.</span>
+        </div>
+        <div class="line-item">
+          <span class="line-code">=</span>
+          <span class="line-explain"><strong>The assignment operator.</strong> This does NOT mean "equals" in the math sense. It means "put this value INTO that box." Read it as: "name <em>gets</em> the value Altamash."</span>
+        </div>
+        <div class="line-item">
+          <span class="line-code">"Altamash"</span>
+          <span class="line-explain"><strong>The value.</strong> This is what goes inside the box. The quotes around it tell JavaScript this is text (a "string"). Without quotes, JavaScript would think <code>Altamash</code> is another variable name.</span>
+        </div>
+        <div class="line-item">
+          <span class="line-code">;</span>
+          <span class="line-explain"><strong>The semicolon.</strong> Marks the end of this instruction. Like a period at the end of a sentence. JavaScript can sometimes work without it, but always include it — it prevents subtle bugs.</span>
+        </div>
+      </div>
+
+      <div class="diagram">
+        <svg viewBox="0 0 700 170" width="700" role="img" aria-label="Anatomy of a variable declaration">
+          <defs>
+            <marker id="arrow9c" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" class="dg-arrow-head"/>
+            </marker>
+          </defs>
+          <rect x="20" y="18" width="660" height="52" rx="8" class="dg-box-muted"/>
+          <text x="350" y="38" text-anchor="middle" class="dg-title">let   age   =   25;</text>
+          <text x="350" y="58" text-anchor="middle" class="dg-sub">keyword    name    assign    value</text>
+
+          <line x1="110" y1="70" x2="110" y2="110" class="dg-arrow" marker-end="url(#arrow9c)"/>
+          <rect x="45"  y="115" width="130" height="42" rx="8" class="dg-box"/>
+          <text x="110" y="132" text-anchor="middle" class="dg-title">Keyword</text>
+          <text x="110" y="148" text-anchor="middle" class="dg-sub">let = changeable</text>
+
+          <line x1="350" y1="70" x2="350" y2="110" class="dg-arrow" marker-end="url(#arrow9c)"/>
+          <rect x="285" y="115" width="130" height="42" rx="8" class="dg-box"/>
+          <text x="350" y="132" text-anchor="middle" class="dg-title">Name</text>
+          <text x="350" y="148" text-anchor="middle" class="dg-sub">you pick this</text>
+
+          <line x1="590" y1="70" x2="590" y2="110" class="dg-arrow" marker-end="url(#arrow9c)"/>
+          <rect x="525" y="115" width="130" height="42" rx="8" class="dg-box-success"/>
+          <text x="590" y="132" text-anchor="middle" class="dg-title">Value</text>
+          <text x="590" y="148" text-anchor="middle" class="dg-sub">the data stored</text>
+        </svg>
+        <p class="diagram-caption">Figure 3 — Anatomy of a variable declaration: keyword + name + = + value + semicolon.</p>
+      </div>
+
+      <h3>3.1 <code>let</code> vs <code>const</code> — When to Use Which</h3>
+
+      <p>This is one of the most important decisions you'll make hundreds of times a day:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Keyword</th>
+            <th>Meaning</th>
+            <th>Analogy</th>
+            <th>When to Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>const</code> ✅</td>
+            <td>Value <strong>cannot</strong> be changed after creation</td>
+            <td>A box sealed with tape — you can look inside but can't swap the contents</td>
+            <td><strong>Default choice</strong>. Use this for most things: names, URLs, config values, math results.</td>
+          </tr>
+          <tr>
+            <td><code>let</code></td>
+            <td>Value <strong>can</strong> be changed later</td>
+            <td>A box with a lid — you can take things out and put new things in</td>
+            <td>Counters, scores, anything that needs to update: <code>let score = 0; score = 10;</code></td>
+          </tr>
+          <tr>
+            <td><code>var</code> ❌</td>
+            <td>The old way (pre-2015)</td>
+            <td>A box with no label that floats around the house — chaotic</td>
+            <td><strong>Never use this.</strong> It has weird behavior (hoisting, function scope) that causes bugs. (<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var" target="_blank">MDN explains why</a>)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js — let vs const in action</span>
+        </div>
+        <pre><code><span class="syn-cmt">// ===== const: the value is LOCKED =====</span>
+<span class="syn-kw">const</span> <span class="syn-attr">birthYear</span> = <span class="syn-num">2005</span>;
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">birthYear</span>);     <span class="syn-cmt">// → 2005</span>
+
+<span class="syn-cmt">// birthYear = 2006;           // ❌ CRASH! TypeError: Assignment to constant variable</span>
+<span class="syn-cmt">// You physically cannot change a const. JavaScript stops and shows an error.</span>
+
+<span class="syn-cmt">// ===== let: the value can be UPDATED =====</span>
+<span class="syn-kw">let</span> <span class="syn-attr">score</span> = <span class="syn-num">0</span>;
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">score</span>);          <span class="syn-cmt">// → 0</span>
+
+<span class="syn-kw">score</span> = <span class="syn-num">10</span>;                   <span class="syn-cmt">// ✅ This is fine — let allows it</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">score</span>);          <span class="syn-cmt">// → 10</span>
+
+<span class="syn-kw">score</span> = <span class="syn-kw">score</span> + <span class="syn-num">5</span>;           <span class="syn-cmt">// ✅ Take the old value (10), add 5, store 15</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">score</span>);          <span class="syn-cmt">// → 15</span></code></pre>
+      </div>
+
+      <div class="under-the-hood">
+        <h4>What Happens in Computer Memory</h4>
+        <p>When you write <code>const birthYear = 2005;</code>, the computer:</p>
+        <ol>
+          <li>Reserves a small slot in memory</li>
+          <li>Labels that slot "birthYear"</li>
+          <li>Puts the number <code>2005</code> into it</li>
+          <li>Locks the slot so nobody can overwrite it</li>
+        </ol>
+        <p>When you write <code>let score = 0;</code> then later <code>score = 10;</code>, the computer replaces <code>0</code> with <code>10</code> in the same slot. The label "score" still points to the same slot, but the contents changed.</p>
+      </div>
+
+      <div class="common-mistake">
+        <h4>Common Mistake: Forgetting that <code>=</code> is NOT "equals"</h4>
+        <p>In math class, <code>x = 5</code> means "x is equal to 5." In JavaScript, <code>x = 5</code> means "put 5 into the box called x." This is called <strong>assignment</strong>, not comparison. We'll learn the real "equals" operator (<code>===</code>) later in this lesson.</p>
+        <p>So when you see <code>score = score + 5</code>, don't read it as an equation (that makes no sense in math!). Read it as: "Take the current value of score, add 5 to it, and put the result back into score."</p>
+      </div>
+
+      <h3>3.2 Naming Rules — What You Can and Can't Name a Variable</h3>
+
+      <div class="callout tip">
+        <strong>💡 Variable Naming Rules</strong>
+        <ul>
+          <li>Use <strong>camelCase</strong>: start lowercase, capitalize each new word: <code>firstName</code>, <code>userScore</code>, <code>isLoggedIn</code></li>
+          <li>Can contain: letters, digits, <code>$</code>, <code>_</code></li>
+          <li>Can <strong>NOT</strong> start with a digit: <code>1name</code> ❌, <code>name1</code> ✅</li>
+          <li>Can <strong>NOT</strong> use reserved words: <code>let</code>, <code>const</code>, <code>if</code>, <code>return</code> are taken</li>
+          <li>Be <strong>descriptive</strong>: <code>userAge</code> beats <code>x</code>. <code>totalPrice</code> beats <code>tp</code></li>
+          <li>JavaScript is <strong>case-sensitive</strong>: <code>name</code>, <code>Name</code>, and <code>NAME</code> are three different variables!</li>
+        </ul>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">Good vs Bad Names</span>
+        </div>
+        <pre><code><span class="syn-cmt">// ✅ Good names — descriptive, camelCase</span>
+<span class="syn-kw">const</span> <span class="syn-attr">firstName</span> = <span class="syn-str">"Altamash"</span>;
+<span class="syn-kw">const</span> <span class="syn-attr">userAge</span> = <span class="syn-num">20</span>;
+<span class="syn-kw">const</span> <span class="syn-attr">isLoggedIn</span> = <span class="syn-val">true</span>;
+<span class="syn-kw">let</span> <span class="syn-attr">totalPrice</span> = <span class="syn-num">499.99</span>;
+
+<span class="syn-cmt">// ❌ Bad names — avoid these</span>
+<span class="syn-cmt">// let x = "Altamash";         // What is "x"? Nobody knows</span>
+<span class="syn-cmt">// let first_name = "Al";      // Use camelCase, not snake_case</span>
+<span class="syn-cmt">// let 2cool = "yes";           // Can't start with a number</span>
+<span class="syn-cmt">// let let = "hello";           // "let" is a reserved word</span></code></pre>
+      </div>
+
+      <!-- ==================== SECTION 4: DATA TYPES IN DEPTH ==================== -->
+      <h2>4. Data Types — The 5 Kinds of Values</h2>
+
+      <p>Every value in JavaScript has a <strong>type</strong>. Think of it like this: when you label your moving boxes, you also know what <em>kind</em> of stuff is inside — "fragile dishes" vs "heavy books" vs "light clothes." Different types of stuff need different handling. JavaScript has 5 basic types you'll use every day:</p>
+
+      <div class="type-grid">
+        <div class="type-card string">
+          <h4>String</h4>
+          <div class="type-example">"Hello"</div>
+          <p class="type-desc">Text. Always wrapped in quotes. Can be 'single', "double", or `backtick`.</p>
+        </div>
+        <div class="type-card number">
+          <h4>Number</h4>
+          <div class="type-example">42, 3.14</div>
+          <p class="type-desc">Any numeric value — whole numbers and decimals. NO quotes!</p>
+        </div>
+        <div class="type-card boolean">
+          <h4>Boolean</h4>
+          <div class="type-example">true / false</div>
+          <p class="type-desc">A yes/no switch. Only two possible values. Powers all decisions.</p>
+        </div>
+        <div class="type-card null">
+          <h4>Null</h4>
+          <div class="type-example">null</div>
+          <p class="type-desc">"Nothing here" — you set it intentionally to say "this is empty on purpose."</p>
+        </div>
+        <div class="type-card undefined">
+          <h4>Undefined</h4>
+          <div class="type-example">undefined</div>
+          <p class="type-desc">A variable that exists but hasn't been given a value yet.</p>
+        </div>
+      </div>
+
+      <h3>4.1 Let's See Each Type in Detail</h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js — All 5 types</span>
+        </div>
+        <pre><code><span class="syn-cmt">// ===== STRING: Text data =====</span>
+<span class="syn-kw">const</span> <span class="syn-attr">greeting</span> = <span class="syn-str">"Hello, Altamash!"</span>;  <span class="syn-cmt">// double quotes</span>
+<span class="syn-kw">const</span> <span class="syn-attr">city</span> = <span class="syn-str">'Delhi'</span>;               <span class="syn-cmt">// single quotes (same thing)</span>
+<span class="syn-kw">const</span> <span class="syn-attr">message</span> = <span class="syn-str">`Welcome back`</span>;      <span class="syn-cmt">// backtick quotes (special — we'll explain)</span>
+
+<span class="syn-cmt">// ===== NUMBER: Numeric data =====</span>
+<span class="syn-kw">const</span> <span class="syn-attr">age</span> = <span class="syn-num">20</span>;                     <span class="syn-cmt">// whole number (integer)</span>
+<span class="syn-kw">const</span> <span class="syn-attr">price</span> = <span class="syn-num">99.99</span>;               <span class="syn-cmt">// decimal number (float)</span>
+<span class="syn-kw">const</span> <span class="syn-attr">temperature</span> = <span class="syn-num">-5</span>;             <span class="syn-cmt">// negative number</span>
+
+<span class="syn-cmt">// ===== BOOLEAN: true or false =====</span>
+<span class="syn-kw">const</span> <span class="syn-attr">isLoggedIn</span> = <span class="syn-val">true</span>;            <span class="syn-cmt">// yes, the user is logged in</span>
+<span class="syn-kw">const</span> <span class="syn-attr">hasPermission</span> = <span class="syn-val">false</span>;        <span class="syn-cmt">// no, they don't have permission</span>
+
+<span class="syn-cmt">// ===== NULL: intentionally empty =====</span>
+<span class="syn-kw">let</span> <span class="syn-attr">selectedUser</span> = <span class="syn-val">null</span>;            <span class="syn-cmt">// no user selected yet (on purpose)</span>
+
+<span class="syn-cmt">// ===== UNDEFINED: not yet assigned =====</span>
+<span class="syn-kw">let</span> <span class="syn-attr">middleName</span>;                     <span class="syn-cmt">// declared but no value given</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">middleName</span>);           <span class="syn-cmt">// → undefined</span></code></pre>
+      </div>
+
+      <div class="under-the-hood">
+        <h4>null vs undefined — What's the Difference?</h4>
+        <p>This confuses everyone at first. Here's the simple way to think about it:</p>
+        <ul>
+          <li><code>null</code> = <strong>You</strong> deliberately set it to "nothing." Like putting a label on an empty box that says "intentionally left empty." Example: <code>let user = null;</code> means "there's no user selected right now, and I know that."</li>
+          <li><code>undefined</code> = <strong>JavaScript</strong> automatically set it because you forgot to give it a value. Like a box that exists but nobody put anything in it yet. Example: <code>let x;</code> — you made the box but didn't fill it.</li>
+        </ul>
+        <p><strong>In practice:</strong> Use <code>null</code> when you want to say "empty on purpose." Never intentionally set something to <code>undefined</code> — that's JavaScript's job.</p>
+      </div>
+
+      <div class="key-concept">
+        <h4>⚡ THE TRAP: Strings vs Numbers — THE Most Common Bug</h4>
+        <p>This will bite you. Guaranteed. Read this carefully:</p>
+        <ul>
+          <li><code>"25"</code> — This is a <strong>STRING</strong>. It's text that happens to look like a number. The quotes make it text.</li>
+          <li><code>25</code> — This is a <strong>NUMBER</strong>. No quotes. JavaScript treats it as math.</li>
+        </ul>
+        <p>They behave <em>completely</em> differently:</p>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">The String vs Number Trap</span>
+        </div>
+        <pre><code><span class="syn-cmt">// NUMBERS: math works normally</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-num">25</span> + <span class="syn-num">25</span>);       <span class="syn-cmt">// → 50    (addition)</span>
+
+<span class="syn-cmt">// STRINGS: + glues them together (concatenation)</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-str">"25"</span> + <span class="syn-str">"25"</span>);   <span class="syn-cmt">// → "2525" (joined like text, NOT math!)</span>
+
+<span class="syn-cmt">// This is WHERE bugs happen.</span>
+<span class="syn-cmt">// You THINK you're adding numbers, but one is a string → you get text joining.</span>
+<span class="syn-cmt">// This happens constantly when reading from input fields (forms always give strings).</span></code></pre>
+      </div>
+
+      <p>You don't declare the type when you create a variable — JavaScript figures it out from the value. That's why it's called <strong>dynamically typed</strong>. In other languages (like TypeScript, which you'll learn later), you must declare types explicitly. (<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures" target="_blank">MDN: JavaScript data types</a>)</p>
+
+      <!-- ==================== SECTION 5: OPERATORS IN DEPTH ==================== -->
+      <h2>5. Operators — Doing Things With Values</h2>
+
+      <p>An <strong>operator</strong> is a symbol that performs an action on values. You already know some from math class. JavaScript has the same ones, plus a few extras.</p>
+
+      <h3>5.1 Arithmetic Operators (Math)</h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js — Math operators</span>
+        </div>
+        <pre><code><span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-num">5</span> + <span class="syn-num">3</span>);    <span class="syn-cmt">// → 8    Addition</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-num">10</span> - <span class="syn-num">4</span>);   <span class="syn-cmt">// → 6    Subtraction</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-num">6</span> * <span class="syn-num">7</span>);    <span class="syn-cmt">// → 42   Multiplication</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-num">20</span> / <span class="syn-num">4</span>);   <span class="syn-cmt">// → 5    Division</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-num">17</span> % <span class="syn-num">5</span>);   <span class="syn-cmt">// → 2    Remainder (modulo)</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-num">2</span> ** <span class="syn-num">3</span>);   <span class="syn-cmt">// → 8    Exponent (2 to the power of 3)</span></code></pre>
+      </div>
+
+      <div class="under-the-hood">
+        <h4>What is <code>%</code> (Modulo / Remainder)?</h4>
+        <p>This one confuses beginners. <code>17 % 5</code> means "divide 17 by 5 and give me the <strong>remainder</strong>." 17 ÷ 5 = 3 remainder <strong>2</strong>. So <code>17 % 5</code> = <code>2</code>.</p>
+        <p><strong>Why is this useful?</strong></p>
+        <ul>
+          <li>Check if a number is even: <code>number % 2 === 0</code> → it's even</li>
+          <li>Check if a number is odd: <code>number % 2 === 1</code> → it's odd</li>
+          <li>Wrap around values (like a clock): hours go 1→2→...→12→1→2</li>
+        </ul>
+      </div>
+
+      <h3>5.2 Using Operators with Variables</h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js — Real example</span>
+        </div>
+        <pre><code><span class="syn-kw">const</span> <span class="syn-attr">pricePerItem</span> = <span class="syn-num">299</span>;
+<span class="syn-kw">const</span> <span class="syn-attr">quantity</span> = <span class="syn-num">3</span>;
+<span class="syn-kw">const</span> <span class="syn-attr">subtotal</span> = <span class="syn-kw">pricePerItem</span> * <span class="syn-kw">quantity</span>;   <span class="syn-cmt">// 299 * 3 = 897</span>
+<span class="syn-kw">const</span> <span class="syn-attr">tax</span> = <span class="syn-kw">subtotal</span> * <span class="syn-num">0.18</span>;                <span class="syn-cmt">// 18% GST = 161.46</span>
+<span class="syn-kw">const</span> <span class="syn-attr">total</span> = <span class="syn-kw">subtotal</span> + <span class="syn-kw">tax</span>;                <span class="syn-cmt">// 897 + 161.46 = 1058.46</span>
+
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">subtotal</span>);  <span class="syn-cmt">// → 897</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">tax</span>);       <span class="syn-cmt">// → 161.46</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">total</span>);     <span class="syn-cmt">// → 1058.46</span></code></pre>
+      </div>
+
+      <div class="real-world">
+        <h4>This is Real Code</h4>
+        <p>This is exactly how an e-commerce site calculates prices. Store the price and quantity in variables, multiply them, calculate tax, add it up. Every shopping cart you've ever used runs code like this.</p>
+      </div>
+
+      <!-- ==================== SECTION 6: TEMPLATE LITERALS ==================== -->
+      <h2>6. Template Literals — Building Text with Variables</h2>
+
+      <p>You'll constantly need to combine text and variables. There are two ways to do this:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js — Old way vs New way</span>
+        </div>
+        <pre><code><span class="syn-kw">const</span> <span class="syn-attr">name</span> = <span class="syn-str">"Altamash"</span>;
+<span class="syn-kw">const</span> <span class="syn-attr">age</span> = <span class="syn-num">20</span>;
+
+<span class="syn-cmt">// ❌ OLD WAY: String concatenation (messy, error-prone)</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-str">"Hi, I'm "</span> + <span class="syn-kw">name</span> + <span class="syn-str">" and I'm "</span> + <span class="syn-kw">age</span> + <span class="syn-str">" years old."</span>);
+<span class="syn-cmt">// You have to manually add spaces, track quotes... it's painful</span>
+
+<span class="syn-cmt">// ✅ NEW WAY: Template literal (clean, readable)</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-str">`Hi, I'm ${</span><span class="syn-kw">name</span><span class="syn-str">} and I'm ${</span><span class="syn-kw">age</span><span class="syn-str">} years old.`</span>);
+<span class="syn-cmt">// Reads like plain English! Variables drop right in.</span></code></pre>
+      </div>
+
+      <div class="line-breakdown">
+        <div class="line-item">
+          <span class="line-code">` ` (backticks)</span>
+          <span class="line-explain">Template literals use <strong>backticks</strong>, not regular quotes. The backtick key is usually at the top-left of your keyboard, below <code>Esc</code>, next to <code>1</code>. On many keyboards it shares a key with <code>~</code> (tilde).</span>
+        </div>
+        <div class="line-item">
+          <span class="line-code">${name}</span>
+          <span class="line-explain">The <code>${}</code> is called an <strong>interpolation placeholder</strong>. Whatever variable or expression you put inside the curly braces gets replaced with its value. So <code>${name}</code> becomes <code>"Altamash"</code> and <code>${age}</code> becomes <code>20</code>.</span>
+        </div>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">You can put EXPRESSIONS inside ${}</span>
+        </div>
+        <pre><code><span class="syn-kw">const</span> <span class="syn-attr">price</span> = <span class="syn-num">200</span>;
+<span class="syn-kw">const</span> <span class="syn-attr">qty</span> = <span class="syn-num">3</span>;
+
+<span class="syn-cmt">// You can do math inside ${} !</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-str">`Total: ₹${</span><span class="syn-kw">price</span> * <span class="syn-kw">qty</span><span class="syn-str">}`</span>);
+<span class="syn-cmt">// → "Total: ₹600"</span>
+
+<span class="syn-cmt">// Multi-line text — template literals can span multiple lines</span>
+<span class="syn-kw">const</span> <span class="syn-attr">card</span> = <span class="syn-str">`
+  Name: ${</span><span class="syn-kw">name</span><span class="syn-str">}
+  Age:  ${</span><span class="syn-kw">age</span><span class="syn-str">}
+  City: Delhi
+`</span>;
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">card</span>);
+<span class="syn-cmt">// Prints a nice multi-line text block</span></code></pre>
+      </div>
+
+      <div class="real-world">
+        <h4>Why Template Literals Matter for Your Career</h4>
+        <p>In React and Next.js, you'll build HTML using JavaScript. Template literals are the first step toward that pattern. When you write <code>{`Hello ${user.name}`}</code> in React — that's a template literal! You're learning the foundation right now.</p>
+      </div>
+
+      <!-- ==================== SECTION 7: TYPEOF ==================== -->
+      <h2>7. Checking Types with <code>typeof</code> — Your First Debugging Tool</h2>
+
+      <p>When something goes wrong (and it will!), the first question is always: <em>"What type is this value?"</em> The <code>typeof</code> operator answers that instantly:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js</span>
+        </div>
+        <pre><code><span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">typeof</span> <span class="syn-str">"Hello"</span>);      <span class="syn-cmt">// → "string"</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">typeof</span> <span class="syn-num">42</span>);           <span class="syn-cmt">// → "number"</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">typeof</span> <span class="syn-val">true</span>);         <span class="syn-cmt">// → "boolean"</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">typeof</span> <span class="syn-val">undefined</span>);    <span class="syn-cmt">// → "undefined"</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">typeof</span> <span class="syn-val">null</span>);         <span class="syn-cmt">// → "object"  ⚠️ FAMOUS BUG!</span></code></pre>
+      </div>
+
+      <div class="callout warning">
+        <strong>⚠️ The <code>typeof null</code> Bug — Yes, It's a Real Bug in JavaScript</strong>
+        <p><code>typeof null</code> returns <code>"object"</code> instead of <code>"null"</code>. This is a mistake from 1995 when JavaScript was created in 10 days. The bug was never fixed because fixing it would break millions of existing websites. Just memorize it: <code>null</code> is NOT an object — it's a special "nothing" value. <code>typeof</code> just reports it incorrectly.</p>
+      </div>
+
+      <div class="step-walkthrough">
+        <h4>🔧 How to Use typeof for Debugging</h4>
+        <p>When your code does something unexpected, add <code>typeof</code> checks:</p>
+        <ol>
+          <li>Is <code>"5" + 3</code> giving <code>"53"</code> instead of <code>8</code>?</li>
+          <li>Add <code>console.log(typeof "5")</code> → shows <code>"string"</code></li>
+          <li>Now you know: one of your values is a string, not a number!</li>
+          <li>Fix: use <code>Number("5") + 3</code> → gives <code>8</code></li>
+        </ol>
+      </div>
+
+      <!-- ==================== SECTION 8: TYPE COERCION IN DEPTH ==================== -->
+      <h2>8. Type Coercion — JavaScript's Silent Bug-Maker</h2>
+
+      <p>This is the concept that trips up EVERY beginner. Read this section twice.</p>
+
+      <p><strong>Type coercion</strong> means JavaScript secretly converts one type to another when you mix types. It tries to be "helpful" but often creates bugs.</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js — Coercion examples</span>
+        </div>
+        <pre><code><span class="syn-cmt">// ===== THE + OPERATOR: The Troublemaker =====</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-str">"5"</span> + <span class="syn-num">3</span>);     <span class="syn-cmt">// → "53"   String wins! Number becomes string. Text joined.</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-num">5</span> + <span class="syn-str">"3"</span>);     <span class="syn-cmt">// → "53"   Same thing — string on either side = text joining</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-str">"Hello"</span> + <span class="syn-num">5</span>); <span class="syn-cmt">// → "Hello5"  Number converted to string, then joined</span>
+
+<span class="syn-cmt">// ===== THE -, *, / OPERATORS: They Only Do Math =====</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-str">"5"</span> - <span class="syn-num">3</span>);     <span class="syn-cmt">// → 2     String "5" converted to number 5, then 5-3=2</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-str">"5"</span> * <span class="syn-num">3</span>);     <span class="syn-cmt">// → 15    String "5" → number 5, then 5*3=15</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-str">"10"</span> / <span class="syn-num">2</span>);    <span class="syn-cmt">// → 5     String "10" → number 10, then 10/2=5</span>
+
+<span class="syn-cmt">// ===== WHAT HAPPENS WITH NON-NUMERIC STRINGS? =====</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-str">"hello"</span> - <span class="syn-num">3</span>); <span class="syn-cmt">// → NaN   "hello" can't become a number → Not a Number</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-str">"hello"</span> * <span class="syn-num">2</span>); <span class="syn-cmt">// → NaN   Same — nonsensical math gives NaN</span></code></pre>
+      </div>
+
+      <div class="key-concept">
+        <h4>Why <code>+</code> Is Different From <code>-</code>, <code>*</code>, <code>/</code></h4>
+        <p>The <code>+</code> operator does <strong>two completely different jobs</strong>:</p>
+        <ol>
+          <li><strong>Addition:</strong> when both sides are numbers → <code>5 + 3 = 8</code></li>
+          <li><strong>String concatenation:</strong> when either side is a string → <code>"5" + 3 = "53"</code></li>
+        </ol>
+        <p>When JavaScript sees a string on either side of <code>+</code>, it picks concatenation (text joining). The other operators (<code>-</code>, <code>*</code>, <code>/</code>) ONLY do math — they can't join text — so JavaScript always converts strings to numbers for those.</p>
+        <p><strong>This is the #1 source of bugs for beginners.</strong></p>
+      </div>
+
+      <h3>8.1 Explicit Conversion — How Professionals Handle Types</h3>
+
+      <p>Instead of letting JavaScript guess, <strong>you</strong> tell it what type you want. This is called <strong>explicit conversion</strong>:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js — Convert types on purpose</span>
+        </div>
+        <pre><code><span class="syn-cmt">// ===== String → Number =====</span>
+<span class="syn-kw">const</span> <span class="syn-attr">userInput</span> = <span class="syn-str">"42"</span>;                    <span class="syn-cmt">// from a form field (always a string!)</span>
+<span class="syn-kw">const</span> <span class="syn-attr">actualNumber</span> = <span class="syn-kw">Number</span>(<span class="syn-kw">userInput</span>);    <span class="syn-cmt">// convert it to a real number</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">actualNumber</span> + <span class="syn-num">8</span>);             <span class="syn-cmt">// → 50 (correct math!)</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">typeof</span> <span class="syn-kw">actualNumber</span>);          <span class="syn-cmt">// → "number"</span>
+
+<span class="syn-cmt">// What happens if the string isn't a valid number?</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">Number</span>(<span class="syn-str">"hello"</span>));               <span class="syn-cmt">// → NaN (Not a Number)</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">Number</span>(<span class="syn-str">""</span>));                    <span class="syn-cmt">// → 0 (empty string becomes 0)</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">Number</span>(<span class="syn-val">true</span>));                 <span class="syn-cmt">// → 1 (true = 1, false = 0)</span>
+
+<span class="syn-cmt">// ===== Number → String =====</span>
+<span class="syn-kw">const</span> <span class="syn-attr">score</span> = <span class="syn-num">95</span>;
+<span class="syn-kw">const</span> <span class="syn-attr">scoreText</span> = <span class="syn-kw">String</span>(<span class="syn-kw">score</span>);          <span class="syn-cmt">// convert to text</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">typeof</span> <span class="syn-kw">scoreText</span>);             <span class="syn-cmt">// → "string"</span>
+
+<span class="syn-cmt">// ===== Anything → Boolean =====</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">Boolean</span>(<span class="syn-num">0</span>));                    <span class="syn-cmt">// → false (0 is "falsy")</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">Boolean</span>(<span class="syn-str">""</span>));                   <span class="syn-cmt">// → false (empty string is "falsy")</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">Boolean</span>(<span class="syn-str">"hello"</span>));              <span class="syn-cmt">// → true  (non-empty string is "truthy")</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">Boolean</span>(<span class="syn-num">42</span>));                   <span class="syn-cmt">// → true  (non-zero number is "truthy")</span></code></pre>
+      </div>
+
+      <div class="callout tip">
+        <strong>💡 Golden Rule: Never Let JavaScript Guess</strong>
+        <p>If you need a number, use <code>Number()</code>. If you need a string, use <code>String()</code>. If you need a boolean, use <code>Boolean()</code>. Explicit conversion makes your intent clear and prevents bugs. This habit will save you <em>hours</em> of debugging.</p>
+      </div>
+
+      <!-- ==================== SECTION 9: COMPARISON OPERATORS ==================== -->
+      <h2>9. Comparison Operators — Asking Yes/No Questions</h2>
+
+      <p>Comparisons are how your code <em>asks questions</em>. Every comparison produces a <strong>boolean</strong>: <code>true</code> or <code>false</code>. Think of them as questions your code asks:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js — Comparison operators</span>
+        </div>
+        <pre><code><span class="syn-kw">const</span> <span class="syn-attr">age</span> = <span class="syn-num">20</span>;
+
+<span class="syn-cmt">// "Is age greater than 18?"</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">age</span> > <span class="syn-num">18</span>);     <span class="syn-cmt">// → true   (20 is greater than 18)</span>
+
+<span class="syn-cmt">// "Is age less than 18?"</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">age</span> < <span class="syn-num">18</span>);     <span class="syn-cmt">// → false  (20 is NOT less than 18)</span>
+
+<span class="syn-cmt">// "Is age greater than or equal to 20?"</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">age</span> >= <span class="syn-num">20</span>);    <span class="syn-cmt">// → true   (20 equals 20, so yes)</span>
+
+<span class="syn-cmt">// "Is age less than or equal to 19?"</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">age</span> <= <span class="syn-num">19</span>);    <span class="syn-cmt">// → false  (20 is NOT less than or equal to 19)</span>
+
+<span class="syn-cmt">// "Is age EXACTLY equal to 20?" (strict equality)</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">age</span> === <span class="syn-num">20</span>);   <span class="syn-cmt">// → true   (same value AND same type)</span>
+
+<span class="syn-cmt">// "Is age NOT equal to 20?"</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">age</span> !== <span class="syn-num">20</span>);   <span class="syn-cmt">// → false  (it IS 20, so "not equal" is false)</span></code></pre>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Operator</th><th>Question it Asks</th><th>Example</th><th>Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>></code></td><td>Is the left side bigger?</td><td><code>10 > 5</code></td><td><code>true</code></td></tr>
+          <tr><td><code><</code></td><td>Is the left side smaller?</td><td><code>3 < 8</code></td><td><code>true</code></td></tr>
+          <tr><td><code>>=</code></td><td>Is left bigger or equal?</td><td><code>5 >= 5</code></td><td><code>true</code></td></tr>
+          <tr><td><code><=</code></td><td>Is left smaller or equal?</td><td><code>7 <= 3</code></td><td><code>false</code></td></tr>
+          <tr><td><code>===</code></td><td>Are they exactly the same? (value AND type)</td><td><code>5 === 5</code></td><td><code>true</code></td></tr>
+          <tr><td><code>!==</code></td><td>Are they different?</td><td><code>"5" !== 5</code></td><td><code>true</code></td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout warning">
+        <strong>⚠️ <code>==</code> vs <code>===</code> — ALWAYS Use Triple Equals</strong>
+        <p>JavaScript has two "equals" operators:</p>
+        <ul>
+          <li><code>==</code> (loose equality) — Converts types before comparing. <code>"5" == 5</code> returns <code>true</code> because JavaScript converts the string <code>"5"</code> to the number <code>5</code> first. This causes unexpected bugs.</li>
+          <li><code>===</code> (strict equality) — Checks BOTH value AND type. <code>"5" === 5</code> returns <code>false</code> because a string is not a number. No surprises.</li>
+        </ul>
+        <p><strong>Rule: ALWAYS use <code>===</code> and <code>!==</code>. Pretend <code>==</code> doesn't exist.</strong> This single rule prevents an entire category of bugs that plague beginners. (<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_equality" target="_blank">MDN: Strict equality</a>)</p>
+      </div>
+
+      <!-- ==================== SECTION 10: LOGICAL OPERATORS ==================== -->
+      <h2>10. Logical Operators — Combining Conditions</h2>
+
+      <p>Real-world rules aren't simple. "Can this person enter the club?" isn't just "Are they 18+?" — it's "Are they 18+ <strong>AND</strong> do they have an ID?" Logical operators let you combine multiple conditions:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js — Logical operators</span>
+        </div>
+        <pre><code><span class="syn-kw">const</span> <span class="syn-attr">age</span> = <span class="syn-num">22</span>;
+<span class="syn-kw">const</span> <span class="syn-attr">hasID</span> = <span class="syn-val">true</span>;
+<span class="syn-kw">const</span> <span class="syn-attr">isBanned</span> = <span class="syn-val">false</span>;
+
+<span class="syn-cmt">// AND (&&): ALL conditions must be true</span>
+<span class="syn-cmt">// "Is age >= 18 AND does the person have an ID?"</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">age</span> >= <span class="syn-num">18</span> && <span class="syn-kw">hasID</span>);       <span class="syn-cmt">// → true  (both are true)</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">age</span> >= <span class="syn-num">18</span> && !<span class="syn-kw">hasID</span>);      <span class="syn-cmt">// → false (one is false = whole thing false)</span>
+
+<span class="syn-cmt">// OR (||): AT LEAST ONE condition must be true</span>
+<span class="syn-cmt">// "Is this person a member OR did they pay at the door?"</span>
+<span class="syn-kw">const</span> <span class="syn-attr">isMember</span> = <span class="syn-val">false</span>;
+<span class="syn-kw">const</span> <span class="syn-attr">paidEntry</span> = <span class="syn-val">true</span>;
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">isMember</span> || <span class="syn-kw">paidEntry</span>);    <span class="syn-cmt">// → true  (paidEntry is true, that's enough)</span>
+
+<span class="syn-cmt">// NOT (!): Flips true → false, false → true</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(!<span class="syn-val">true</span>);                     <span class="syn-cmt">// → false</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(!<span class="syn-val">false</span>);                    <span class="syn-cmt">// → true</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(!<span class="syn-kw">isBanned</span>);                 <span class="syn-cmt">// → true  ("is NOT banned" = true)</span></code></pre>
+      </div>
+
+      <table>
+        <thead><tr><th>Operator</th><th>Name</th><th>English</th><th>Rule</th></tr></thead>
+        <tbody>
+          <tr><td><code>&&</code></td><td>AND</td><td>"both must be true"</td><td>Returns <code>true</code> only if ALL conditions are <code>true</code></td></tr>
+          <tr><td><code>||</code></td><td>OR</td><td>"at least one must be true"</td><td>Returns <code>true</code> if ANY condition is <code>true</code></td></tr>
+          <tr><td><code>!</code></td><td>NOT</td><td>"flip it"</td><td>Flips <code>true</code> to <code>false</code> and vice versa</td></tr>
+        </tbody>
+      </table>
+
+      <div class="under-the-hood">
+        <h4>How to Read Complex Conditions</h4>
+        <p>When you see <code>age >= 18 && hasID && !isBanned</code>, read it as English:</p>
+        <p><em>"Is age 18 or more, AND does the person have an ID, AND is the person NOT banned?"</em></p>
+        <p>All three must be true for the whole thing to be true. If even ONE is false, the whole expression is false.</p>
+      </div>
+
+      <!-- ==================== SECTION 11: IF/ELSE IN DEPTH ==================== -->
+      <h2>11. Making Decisions: <code>if / else</code> — Where Code Starts Thinking</h2>
+
+      <p>Up until now, every line of your code runs no matter what. But real programs need to <em>make decisions</em>. "IF the user is logged in, show the dashboard. ELSE, show the login page." This is called <strong>conditional logic</strong> — and it's the heart of all programming.</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js — Simple if/else</span>
+        </div>
+        <pre><code><span class="syn-kw">const</span> <span class="syn-attr">temperature</span> = <span class="syn-num">35</span>;
+
+<span class="syn-kw">if</span> (<span class="syn-kw">temperature</span> > <span class="syn-num">30</span>) {
+  <span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-str">"It's hot! Stay hydrated. 🥵"</span>);
+} <span class="syn-kw">else</span> {
+  <span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-str">"Nice weather! Go for a walk. 😊"</span>);
+}
+<span class="syn-cmt">// → "It's hot! Stay hydrated. 🥵" (because 35 > 30 is true)</span></code></pre>
+      </div>
+
+      <div class="line-breakdown">
+        <div class="line-item">
+          <span class="line-code">if</span>
+          <span class="line-explain">The <code>if</code> keyword starts a decision. Think of it as asking a question.</span>
+        </div>
+        <div class="line-item">
+          <span class="line-code">(temperature > 30)</span>
+          <span class="line-explain">The <strong>condition</strong> goes inside parentheses <code>( )</code>. This is the question being asked: "Is temperature greater than 30?" It evaluates to <code>true</code> or <code>false</code>.</span>
+        </div>
+        <div class="line-item">
+          <span class="line-code">{ console.log("It's hot!"); }</span>
+          <span class="line-explain">The code inside the curly braces <code>{ }</code> runs ONLY if the condition is <code>true</code>. These curly braces are called a <strong>code block</strong>.</span>
+        </div>
+        <div class="line-item">
+          <span class="line-code">else { ... }</span>
+          <span class="line-explain"><code>else</code> provides the backup plan. Its code runs ONLY when the <code>if</code> condition is <code>false</code>.</span>
+        </div>
+      </div>
+
+      <h3>11.1 Multiple Branches with <code>else if</code></h3>
+
+      <p>What if you need more than two options? Use <code>else if</code> to add more branches:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js — Grade calculator</span>
+        </div>
+        <pre><code><span class="syn-kw">const</span> <span class="syn-attr">score</span> = <span class="syn-num">85</span>;
+
+<span class="syn-kw">if</span> (<span class="syn-kw">score</span> >= <span class="syn-num">90</span>) {
+  <span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-str">"Grade: A — Excellent!"</span>);
+} <span class="syn-kw">else if</span> (<span class="syn-kw">score</span> >= <span class="syn-num">80</span>) {
+  <span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-str">"Grade: B — Good job!"</span>);
+} <span class="syn-kw">else if</span> (<span class="syn-kw">score</span> >= <span class="syn-num">70</span>) {
+  <span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-str">"Grade: C — Keep practicing."</span>);
+} <span class="syn-kw">else if</span> (<span class="syn-kw">score</span> >= <span class="syn-num">60</span>) {
+  <span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-str">"Grade: D — Needs improvement."</span>);
+} <span class="syn-kw">else</span> {
+  <span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-str">"Grade: F — Let's review and retry."</span>);
+}
+<span class="syn-cmt">// → "Grade: B — Good job!" (because 85 >= 80 is the first true condition)</span></code></pre>
+      </div>
+
+      <div class="diagram">
+        <svg viewBox="0 0 700 280" width="700" role="img" aria-label="Flowchart showing if/else if/else decision branching">
+          <defs>
+            <marker id="arrow9d" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" class="dg-arrow-head"/>
+            </marker>
+          </defs>
+          <rect x="280" y="10" width="140" height="45" rx="8" class="dg-box"/>
+          <text x="350" y="37" text-anchor="middle" class="dg-title">score = 85</text>
+
+          <line x1="350" y1="55" x2="350" y2="80" class="dg-arrow" marker-end="url(#arrow9d)"/>
+
+          <polygon points="350,85 430,130 350,175 270,130" class="dg-diamond"/>
+          <text x="350" y="125" text-anchor="middle" class="dg-title">score ≥ 90?</text>
+          <text x="350" y="140" text-anchor="middle" class="dg-sub">false</text>
+
+          <line x1="430" y1="130" x2="490" y2="130" class="dg-arrow" marker-end="url(#arrow9d)"/>
+          <text x="445" y="122" class="dg-sub">no</text>
+
+          <polygon points="570,85 650,130 570,175 490,130" class="dg-diamond"/>
+          <text x="570" y="125" text-anchor="middle" class="dg-title">score ≥ 80?</text>
+          <text x="570" y="140" text-anchor="middle" class="dg-sub">true!</text>
+
+          <line x1="570" y1="175" x2="570" y2="210" class="dg-arrow" marker-end="url(#arrow9d)"/>
+          <text x="582" y="195" class="dg-sub">yes</text>
+
+          <rect x="490" y="215" width="160" height="45" rx="8" class="dg-box-success"/>
+          <text x="570" y="242" text-anchor="middle" class="dg-title">"Grade: B"</text>
+
+          <line x1="350" y1="175" x2="350" y2="210" class="dg-arrow" marker-end="url(#arrow9d)"/>
+          <text x="362" y="195" class="dg-sub">yes</text>
+
+          <rect x="270" y="215" width="160" height="45" rx="8" class="dg-box-success"/>
+          <text x="350" y="242" text-anchor="middle" class="dg-title">"Grade: A"</text>
+        </svg>
+        <p class="diagram-caption">Figure 4 — The <code>if / else if</code> chain. JavaScript checks top-to-bottom. The first <code>true</code> branch runs; the rest are skipped.</p>
+      </div>
+
+      <div class="under-the-hood">
+        <h4>How JavaScript Processes if/else if/else</h4>
+        <p>Think of it like going through airport security checkpoints:</p>
+        <ol>
+          <li>JavaScript checks the first <code>if</code> condition: <code>score >= 90</code> → is 85 ≥ 90? <strong>No</strong> (false). Skip this block.</li>
+          <li>Move to next <code>else if</code>: <code>score >= 80</code> → is 85 ≥ 80? <strong>Yes!</strong> (true). Run this block. Print "Grade: B".</li>
+          <li><strong>STOP.</strong> Don't check any more conditions. The first match wins.</li>
+          <li>Even though 85 is also ≥ 70 and ≥ 60, those checks never happen because we already found a match.</li>
+        </ol>
+        <p><strong>Key insight:</strong> Order matters! Put the most specific conditions first (≥ 90 before ≥ 80 before ≥ 70). If you put ≥ 60 first, everyone with 60+ would match it and you'd never reach the higher grades.</p>
+      </div>
+
+      <div class="common-mistake">
+        <h4>Common Mistake: Missing curly braces</h4>
+        <p>Always wrap your code in <code>{ }</code> — even if it's just one line. Skipping braces is technically allowed but causes bugs when you add more lines later:</p>
+        <pre><code>// ❌ Dangerous — looks like both lines are in the if, but only the first is:
+if (score >= 90)
+  console.log("Grade A");
+  console.log("Well done!");  // This ALWAYS runs, even for low scores!
+
+// ✅ Safe — curly braces make the scope clear:
+if (score >= 90) {
+  console.log("Grade A");
+  console.log("Well done!");  // Only runs when score >= 90
+}</code></pre>
+      </div>
+
+      <!-- ==================== SECTION 12: STRING METHODS ==================== -->
+      <h2>12. Working with Strings — Built-in Tools</h2>
+
+      <p>Strings come with built-in <strong>methods</strong> — think of them as tools that come pre-installed. You don't need to build them; JavaScript provides them for free.</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js — String methods</span>
+        </div>
+        <pre><code><span class="syn-kw">const</span> <span class="syn-attr">name</span> = <span class="syn-str">"Altamash"</span>;
+
+<span class="syn-cmt">// .length — how many characters? (a property, NOT a method)</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">name</span>.length);              <span class="syn-cmt">// → 8</span>
+
+<span class="syn-cmt">// .toUpperCase() — convert to ALL CAPS</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">name</span>.toUpperCase());      <span class="syn-cmt">// → "ALTAMASH"</span>
+
+<span class="syn-cmt">// .toLowerCase() — convert to all lowercase</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">name</span>.toLowerCase());      <span class="syn-cmt">// → "altamash"</span>
+
+<span class="syn-cmt">// .includes() — does this text contain a substring?</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">name</span>.includes(<span class="syn-str">"tam"</span>));     <span class="syn-cmt">// → true</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">name</span>.includes(<span class="syn-str">"xyz"</span>));     <span class="syn-cmt">// → false</span>
+
+<span class="syn-cmt">// .slice(start, end) — extract a piece of the string</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">name</span>.slice(<span class="syn-num">0</span>, <span class="syn-num">4</span>));        <span class="syn-cmt">// → "Alta" (characters 0,1,2,3)</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">name</span>.slice(<span class="syn-num">4</span>));           <span class="syn-cmt">// → "mash" (from position 4 to the end)</span>
+
+<span class="syn-cmt">// .trim() — remove spaces from both ends</span>
+<span class="syn-kw">const</span> <span class="syn-attr">messy</span> = <span class="syn-str">"   hello   "</span>;
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">messy</span>.trim());            <span class="syn-cmt">// → "hello" (spaces gone!)</span>
+
+<span class="syn-cmt">// .replace() — swap out text</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">name</span>.replace(<span class="syn-str">"mash"</span>, <span class="syn-str">"MASH"</span>)); <span class="syn-cmt">// → "AltaMASH"</span></code></pre>
+      </div>
+
+      <div class="key-concept">
+        <h4>Property vs Method — How to Tell the Difference</h4>
+        <ul>
+          <li><code>name.length</code> — <strong>Property</strong>. No parentheses. It's a stored value — just reading data. "How long is this string?"</li>
+          <li><code>name.toUpperCase()</code> — <strong>Method</strong>. Has parentheses <code>()</code>. It <em>does something</em> — it's an action. "Please convert this to uppercase."</li>
+        </ul>
+        <p>The pattern is always: <code>value.property</code> or <code>value.method()</code>. The parentheses tell you: "this is an action."</p>
+      </div>
+
+      <div class="under-the-hood">
+        <h4>Strings are Immutable — Methods Don't Change the Original</h4>
+        <p>This is crucial. When you call <code>name.toUpperCase()</code>, it does NOT change <code>name</code>. It creates a <strong>brand new string</strong> and returns it. The original stays the same:</p>
+        <pre><code>const name = "Altamash";
+name.toUpperCase();       // Creates "ALTAMASH" but we didn't save it!
+console.log(name);        // → still "Altamash" — unchanged!
+
+// To keep the result, save it in a new variable:
+const upperName = name.toUpperCase();
+console.log(upperName);   // → "ALTAMASH" ✅</code></pre>
+      </div>
+
+      <!-- ==================== SECTION 13: LIVE PLAYGROUND ==================== -->
+      <h2>13. Play With It Right Now</h2>
+      <p>Type code in the editor below, press <strong>Run</strong> (or <code>Ctrl + Enter</code>), and watch the console output appear. Try breaking things on purpose — errors teach you more than success.</p>
+
+      <div class="js-playground"
+           data-reset='// ===== EXPERIMENT ZONE =====
+// Change ANY value and hit Run to see what happens!
+
+// 1. Variables
+const firstName = "Altamash";
+let score = 85;
+const isReady = true;
+
+console.log(`Name: ${firstName}`);
+console.log(`Score: ${score}`);
+console.log(`Ready: ${isReady}`);
+
+// 2. Types — check what type each value is
+console.log("---Types---");
+console.log(typeof firstName);    // "string"
+console.log(typeof score);        // "number"
+console.log(typeof isReady);      // "boolean"
+
+// 3. The String/Number trap
+console.log("---The Trap---");
+console.log(5 + 3);          // 8 (math)
+console.log("5" + "3");      // "53" (text joining!)
+console.log("5" + 3);        // "53" (string wins!)
+console.log("5" - 3);        // 2 (- only does math)
+
+// 4. Fix the trap with Number()
+const userInput = "42";
+console.log(Number(userInput) + 8);  // 50 ✅
+
+// 5. Comparisons
+console.log("---Comparisons---");
+console.log(score >= 80);    // true
+console.log(score === 100);  // false
+console.log("5" === 5);      // false (different types!)
+
+// 6. If/else decision
+if (score >= 90) {
+  console.log("Grade A!");
+} else if (score >= 80) {
+  console.log("Grade B — nice work!");
+} else {
+  console.log("Keep going!");
+}
+
+// 7. String methods
+console.log("---Strings---");
+console.log(firstName.toUpperCase());
+console.log(firstName.length);
+console.log(firstName.includes("tam"));
+console.log(firstName.slice(0, 4));
+'>
+        <div class="jsp-wrapper">
+          <div class="jsp-editor-row">
+            <pre class="jsp-line-nums" aria-hidden="true"></pre>
+            <textarea class="jsp-editor" spellcheck="false" aria-label="JavaScript editor"></textarea>
+          </div>
+          <div class="jsp-toolbar">
+            <button class="jsp-run-btn" title="Run (Ctrl + Enter)">▶ Run</button>
+            <button class="jsp-reset-btn" title="Reset to starter code">↺ Reset</button>
+          </div>
+          <pre class="jsp-console" aria-label="Console output"></pre>
+        </div>
+      </div>
+
+      <div class="callout tip">
+        <strong>💡 Challenges to Try in the Playground</strong>
+        <ol>
+          <li>Change <code>score</code> to different values (95, 72, 55) and run it — does the grade change correctly?</li>
+          <li>Try <code>console.log("hello" - 3)</code> — what does <code>NaN</code> mean?</li>
+          <li>Try <code>console.log(typeof null)</code> — you'll see the famous bug</li>
+          <li>Create your own variable with your city name and log it with a template literal</li>
+          <li>Try <code>console.log(Boolean(0))</code> and <code>console.log(Boolean(""))</code> — what are "falsy" values?</li>
+        </ol>
+      </div>
+
+      <!-- ==================== SECTION 14: QUIZ ==================== -->
+      <h2>14. Test Your Knowledge</h2>
+
+      <div class="practice-zone">
+        <h3>Quiz: JavaScript Foundations (10 Questions)</h3>
+
+        <div class="quiz-container" data-quiz="multi-step">
+          <div class="quiz-progress-bar"><div class="quiz-progress-fill"></div></div>
+
+          <!-- Question 1 -->
+          <div class="quiz-step active" data-step="1">
+            <div class="quiz-question">Which keyword should you use by default for most variables?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false">let because it lets you change values</button>
+              <button class="quiz-option" data-correct="false">var because it is the original keyword</button>
+              <button class="quiz-option" data-correct="true">const because it protects from accidents</button>
+              <button class="quiz-option" data-correct="false">static because it locks values permanently</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. <code>const</code> is the default — it prevents accidental reassignment. Use <code>let</code> only when the value must change. Never use <code>var</code>.</div>
+            <div class="quiz-feedback incorrect">Use <code>const</code> by default. It protects your values from being accidentally overwritten. Only switch to <code>let</code> when a value genuinely needs to change (like a counter or score).</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="quiz-step" data-step="2">
+            <div class="quiz-question">Where should you load your external JavaScript file?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false">Inside the head tag before any content</button>
+              <button class="quiz-option" data-correct="true">At the end of the body before its tag</button>
+              <button class="quiz-option" data-correct="false">After the closing html tag on page end</button>
+              <button class="quiz-option" data-correct="false">Anywhere since order does not matter here</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. At the end of <code>&lt;body&gt;</code>, all HTML elements already exist, so your JavaScript can find and manipulate them.</div>
+            <div class="quiz-feedback incorrect">Scripts run immediately when the browser reaches them. At the end of the body, all elements are already parsed — your JS can safely find them.</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="quiz-step" data-step="3">
+            <div class="quiz-question">What is the data type of the value <code>"404"</code>?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false">Number since it contains only digits</button>
+              <button class="quiz-option" data-correct="false">Integer since the digits make it whole</button>
+              <button class="quiz-option" data-correct="true">String because it is wrapped in quotes</button>
+              <button class="quiz-option" data-correct="false">Boolean because it is an error status</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. Anything in quotes is a string — even if it looks like a number. <code>"404"</code> is text.</div>
+            <div class="quiz-feedback incorrect">The quotes are the clue. <code>"404"</code> is a string (text). <code>404</code> without quotes would be a number. They behave completely differently with the <code>+</code> operator.</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 4 -->
+          <div class="quiz-step" data-step="4">
+            <div class="quiz-question">What does <code>"5" + 3</code> evaluate to?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false">The number eight since five plus three</button>
+              <button class="quiz-option" data-correct="true">The string fifty three joined together</button>
+              <button class="quiz-option" data-correct="false">An error because types do not match up</button>
+              <button class="quiz-option" data-correct="false">The value undefined since it is invalid</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. When <code>+</code> sees a string on either side, it switches to text-joining mode. <code>"5" + 3</code> → <code>"53"</code> (string concatenation, not math).</div>
+            <div class="quiz-feedback incorrect"><code>+</code> does double duty: math for numbers, joining for strings. Since <code>"5"</code> is a string, JavaScript converts <code>3</code> to <code>"3"</code> and joins them: <code>"53"</code>.</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 5 -->
+          <div class="quiz-step" data-step="5">
+            <div class="quiz-question">How do you embed a variable inside a template literal?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false">Use plus signs around the variable name</button>
+              <button class="quiz-option" data-correct="false">Use hash tag then the variable name here</button>
+              <button class="quiz-option" data-correct="true">Use dollar sign then curly braces around</button>
+              <button class="quiz-option" data-correct="false">Use square brackets around variable name</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. <code>${variable}</code> inside backticks: <code>`Hello ${name}`</code></div>
+            <div class="quiz-feedback incorrect">Template literals use <code>${expression}</code> — dollar sign + curly braces — inside backtick strings.</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 6 -->
+          <div class="quiz-step" data-step="6">
+            <div class="quiz-question">What does <code>console.log()</code> do?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false">Saves a message permanently into a file</button>
+              <button class="quiz-option" data-correct="true">Prints a message to the DevTools console</button>
+              <button class="quiz-option" data-correct="false">Displays an alert popup to the user now</button>
+              <button class="quiz-option" data-correct="false">Writes the message into the HTML content</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. It prints to the browser's Console (F12) — invisible to page visitors. Your #1 debugging tool.</div>
+            <div class="quiz-feedback incorrect"><code>console.log()</code> outputs to the DevTools Console panel. Press F12 to see it. It's for developers, not users.</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 7 -->
+          <div class="quiz-step" data-step="7">
+            <div class="quiz-question">What does <code>===</code> (triple equals) check?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="true">Both the value and the type must match</button>
+              <button class="quiz-option" data-correct="false">Only the value after converting the type</button>
+              <button class="quiz-option" data-correct="false">Whether a variable has been declared yet</button>
+              <button class="quiz-option" data-correct="false">If both operands are exactly the same obj</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. <code>===</code> (strict equality) checks both value AND type. <code>"5" === 5</code> is <code>false</code> because string ≠ number.</div>
+            <div class="quiz-feedback incorrect"><code>===</code> is strict equality — it requires both the value and the type to be identical. Always use <code>===</code> instead of <code>==</code>.</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 8 -->
+          <div class="quiz-step" data-step="8">
+            <div class="quiz-question">What does the <code>&&</code> (AND) operator require?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="true">All conditions must evaluate to true here</button>
+              <button class="quiz-option" data-correct="false">Only one condition needs to be true value</button>
+              <button class="quiz-option" data-correct="false">It flips the boolean value to its opposite</button>
+              <button class="quiz-option" data-correct="false">Both sides must have the exact same value</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. <code>&&</code> (AND) returns <code>true</code> only when ALL conditions are <code>true</code>. If any is <code>false</code>, the whole thing is <code>false</code>.</div>
+            <div class="quiz-feedback incorrect"><code>&&</code> is AND — every condition must be <code>true</code>. For "at least one true," use <code>||</code> (OR).</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 9 -->
+          <div class="quiz-step" data-step="9">
+            <div class="quiz-question">What does <code>"hello".toUpperCase()</code> return?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="true">A new string containing the text HELLO</button>
+              <button class="quiz-option" data-correct="false">It changes the original string to HELLO</button>
+              <button class="quiz-option" data-correct="false">The boolean value true since it worked</button>
+              <button class="quiz-option" data-correct="false">It returns the number of capital letters</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. String methods return a <strong>new</strong> string — they never change the original. Strings are immutable.</div>
+            <div class="quiz-feedback incorrect">String methods create and return a new string. The original stays unchanged. You must save the result: <code>const upper = name.toUpperCase();</code></div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 10 -->
+          <div class="quiz-step" data-step="10">
+            <div class="quiz-question">In an <code>if / else if / else</code> chain, how many branches run?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="true">Only one single branch runs then it stops</button>
+              <button class="quiz-option" data-correct="false">All branches that have a true condition</button>
+              <button class="quiz-option" data-correct="false">The first branch and the last else always</button>
+              <button class="quiz-option" data-correct="false">Every branch runs and results are combined</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. The first branch whose condition is <code>true</code> runs, then JavaScript skips all remaining branches. Only one wins.</div>
+            <div class="quiz-feedback incorrect">In an if/else-if/else chain, JavaScript checks conditions top to bottom. The FIRST true condition runs, and all remaining branches are skipped.</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Results -->
+          <div class="quiz-step" data-step="results">
+            <div class="quiz-results-card">
+              <div class="quiz-score-circle">–</div>
+              <p><strong>Quiz Complete!</strong></p>
+              <p>Review any concepts you got wrong using the <a href="../reference/javascript-foundations.html">JavaScript Foundations cheatsheet</a>.</p>
+              <button class="quiz-retry-btn">Retry Quiz</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SECTION 15: FILL-IN-THE-BLANK ==================== -->
+      <h2>15. Retrieval Practice: Fill In The Blanks</h2>
+      <p>Write from memory. If you can't recall it, that's the point — effortful retrieval is how knowledge sticks. Don't scroll up to check!</p>
+
+      <div class="fill-blank-exercise" data-answers='["const", "birthYear", "template", "${name}", "console.log", "TypeError", "===", "&&"]'>
+        <div class="fill-blank-line">
+          <span>/* 1. Which keyword creates a variable that CANNOT be changed? */</span>
+        </div>
+        <div class="fill-blank-line">
+          <input class="fill-blank-input" data-index="0" placeholder="___">
+          <span>&nbsp;birthYear = 2005;</span>
+        </div>
+
+        <div class="fill-blank-line" style="margin-top: 1rem;">
+          <span>/* 2. Complete the camelCase variable name */</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>const</span>
+          <input class="fill-blank-input" data-index="1" placeholder="___">
+          <span>&nbsp;= 2005;</span>
+        </div>
+
+        <div class="fill-blank-line" style="margin-top: 1rem;">
+          <span>/* 3. A backtick string with ${} is called a _____ literal */</span>
+        </div>
+        <div class="fill-blank-line">
+          <input class="fill-blank-input" data-index="2" placeholder="___">
+        </div>
+
+        <div class="fill-blank-line" style="margin-top: 1rem;">
+          <span>/* 4. Fill in the interpolation placeholder */</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>const greeting = `Hello, </span>
+          <input class="fill-blank-input" data-index="3" placeholder="___">
+          <span>`;</span>
+        </div>
+
+        <div class="fill-blank-line" style="margin-top: 1rem;">
+          <span>/* 5. Which function prints to the DevTools Console? */</span>
+        </div>
+        <div class="fill-blank-line">
+          <input class="fill-blank-input" data-index="4" placeholder="___">
+          <span>("Hello!");</span>
+        </div>
+
+        <div class="fill-blank-line" style="margin-top: 1rem;">
+          <span>/* 6. What error do you get when reassigning a const? */</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>// Assignment to constant → </span>
+          <input class="fill-blank-input" data-index="5" placeholder="___">
+        </div>
+
+        <div class="fill-blank-line" style="margin-top: 1rem;">
+          <span>/* 7. Which equality operator checks BOTH value and type? */</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>console.log(5 </span>
+          <input class="fill-blank-input" data-index="6" placeholder="___">
+          <span> 5); // true</span>
+        </div>
+
+        <div class="fill-blank-line" style="margin-top: 1rem;">
+          <span>/* 8. Which logical operator means "both must be true"? */</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>console.log(age >= 18 </span>
+          <input class="fill-blank-input" data-index="7" placeholder="___">
+          <span> hasID); // AND</span>
+        </div>
+
+        <button class="fill-blank-check-btn">Check Answers</button>
+        <div class="fill-blank-feedback"></div>
+      </div>
+
+      <!-- ==================== SECTION 16: BUILD CHALLENGE ==================== -->
+      <h2>16. Build Challenge: Bring Your Portfolio to Life</h2>
+      <p>In <a href="0008-responsive-design.html">Lesson 8</a> you built <code>practices/lesson8-portfolio.html</code>. Now we'll wire JavaScript into it — the first time your portfolio's content is <strong>generated by code</strong>, not hand-typed HTML.</p>
+
+      <div class="step-walkthrough">
+        <h4>🪜 Step-by-Step Build Instructions</h4>
+        <ol>
+          <li><strong>Create a new file</strong> called <code>practices/lesson9-profile.js</code></li>
+          <li><strong>Link it</strong> at the end of your portfolio's <code>&lt;body&gt;</code>:
+            <div class="code-block">
+              <div class="code-block-header">
+                <div class="code-block-dots"><span></span><span></span><span></span></div>
+                <span class="code-block-filename">lesson8-portfolio.html — add this line</span>
+              </div>
+              <pre><code><span class="syn-tag">&lt;script</span> <span class="syn-attr">src</span>=<span class="syn-str">"lesson9-profile.js"</span><span class="syn-tag">&gt;&lt;/script&gt;</span></code></pre>
+            </div>
+          </li>
+          <li><strong>In the JS file</strong>, create variables that describe YOU:
+            <div class="code-block">
+              <div class="code-block-header">
+                <div class="code-block-dots"><span></span><span></span><span></span></div>
+                <span class="code-block-filename">lesson9-profile.js</span>
+              </div>
+              <pre><code><span class="syn-cmt">// Step 1: Store your data in variables</span>
+<span class="syn-kw">const</span> <span class="syn-attr">firstName</span> = <span class="syn-str">"Altamash"</span>;
+<span class="syn-kw">const</span> <span class="syn-attr">focus</span> = <span class="syn-str">"Full Stack Web Development"</span>;
+<span class="syn-kw">const</span> <span class="syn-attr">projectsBuilt</span> = <span class="syn-num">8</span>;
+<span class="syn-kw">const</span> <span class="syn-attr">readyForJS</span> = <span class="syn-val">true</span>;</code></pre>
+            </div>
+          </li>
+          <li><strong>Build an HTML card</strong> using a template literal:
+            <div class="code-block">
+              <div class="code-block-header">
+                <div class="code-block-dots"><span></span><span></span><span></span></div>
+                <span class="code-block-filename">lesson9-profile.js</span>
+              </div>
+              <pre><code><span class="syn-cmt">// Step 2: Build HTML with a template literal</span>
+<span class="syn-kw">const</span> <span class="syn-attr">profileCard</span> = <span class="syn-str">`
+  &lt;div class="card"&gt;
+    &lt;h2&gt;${</span><span class="syn-kw">firstName</span><span class="syn-str">}&lt;/h2&gt;
+    &lt;p&gt;Focus: ${</span><span class="syn-kw">focus</span><span class="syn-str">}&lt;/p&gt;
+    &lt;p&gt;Projects: ${</span><span class="syn-kw">projectsBuilt</span><span class="syn-str">}&lt;/p&gt;
+    &lt;p&gt;JavaScript-ready: ${</span><span class="syn-kw">readyForJS</span><span class="syn-str">}&lt;/p&gt;
+  &lt;/div&gt;
+`</span>;
+
+<span class="syn-cmt">// Step 3: Log it first to check</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">profileCard</span>);</code></pre>
+            </div>
+          </li>
+          <li><strong>Add a placeholder</strong> in your HTML:
+            <div class="code-block">
+              <div class="code-block-header">
+                <div class="code-block-dots"><span></span><span></span><span></span></div>
+                <span class="code-block-filename">lesson8-portfolio.html — add this where you want the card</span>
+              </div>
+              <pre><code><span class="syn-tag">&lt;div</span> <span class="syn-attr">id</span>=<span class="syn-str">"profile"</span><span class="syn-tag">&gt;&lt;/div&gt;</span></code></pre>
+            </div>
+          </li>
+          <li><strong>Inject the card into the page</strong> — this is the magic:
+            <div class="code-block">
+              <div class="code-block-header">
+                <div class="code-block-dots"><span></span><span></span><span></span></div>
+                <span class="code-block-filename">lesson9-profile.js — add this at the bottom</span>
+              </div>
+              <pre><code><span class="syn-cmt">// Step 4: Put the HTML on the page!</span>
+<span class="syn-kw">document</span>.<span class="syn-attr">getElementById</span>(<span class="syn-str">"profile"</span>).<span class="syn-attr">innerHTML</span> = <span class="syn-kw">profileCard</span>;</code></pre>
+            </div>
+          </li>
+          <li><strong>Open your portfolio in the browser.</strong> The profile card should appear — generated by JavaScript! Open DevTools (F12) → Console to confirm no errors.</li>
+        </ol>
+      </div>
+
+      <div class="under-the-hood">
+        <h4>What Just Happened — The data → template → inject Pattern</h4>
+        <ol>
+          <li><strong>Data:</strong> You stored information in variables (<code>firstName</code>, <code>focus</code>, etc.)</li>
+          <li><strong>Template:</strong> You built an HTML string using a template literal with <code>${}</code></li>
+          <li><strong>Inject:</strong> You put that HTML into the page using <code>document.getElementById().innerHTML</code></li>
+        </ol>
+        <p>This exact pattern — <strong>data → template → inject</strong> — is the foundation of EVERY modern framework. React does this. Vue does this. Next.js does this. They just make it more automatic and powerful. But the core idea is what you just built.</p>
+      </div>
+
+      <div class="callout warning">
+        <strong>⚠️ This Pattern is the Foundation</strong>
+        You've just done the single most important thing in DOM scripting. Every React component you'll write in the future is essentially this: take data, build HTML from it, show it on the page. If this pattern makes sense, you're ready for frameworks.
+      </div>
+
+      <div class="callout tip">
+        <strong>💡 Stretch goal</strong>
+        Make the card respond to a click. Add a button that runs <code>alert("Hi, I'm " + firstName)</code>. You don't know the <code>addEventListener</code> syntax yet — try it, get an error, and bring that error to me. Errors are how we learn.
+      </div>
+
+      <p><strong>Primary Sources:</strong> <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting" target="_blank">MDN: Dynamic scripting with JavaScript</a> is the definitive free course. Also <a href="https://javascript.info/first-steps" target="_blank">javascript.info: JavaScript Fundamentals</a> — the highest-quality beginner JS tutorial online.</p>
+
+      <p><em>Finished the build? Type <code>/teach</code> and show me your portfolio. I'll review your variables, template literals, and the injection pattern. After this, we move on to <strong>functions and event handlers</strong> — where pages start truly reacting to users.</em></p>
+
+      <div class="callout tip">
+        <strong>💬 Questions? Ask your teacher.</strong>
+        Variables, data types, operators, comparisons, if/else, template literals, the console — if anything feels fuzzy, ask me now. Better yet: break it in the playground above and paste me the error. This is the most important foundation of Phase 3, so let's make it rock-solid before moving on.
+      </div>
+    </main>
+
+    <footer class="navigation-footer">
+      <a href="0008-responsive-design.html">← Lesson 8: Responsive Design</a>
+      <a href="0010-javascript-functions.html">Lesson 10: Functions &amp; Events →</a>
+    </footer>
+  </div>
+</body>
+</html>

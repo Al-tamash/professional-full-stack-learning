@@ -1,251 +1,405 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Professional Full Stack Web Development Dashboard</title>
-  <link rel="stylesheet" href="../assets/style.css">
-  <style>
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-    @media (min-width: 600px) {
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Professional Full Stack Web Development Dashboard</title>
+    <link rel="stylesheet" href="../assets/style.css" />
+    <style>
       .dashboard-grid {
-        grid-template-columns: 1fr 1fr;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        margin-top: 2rem;
       }
-    }
-    .dashboard-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
-      transition: all 0.2s ease;
-    }
-    .dashboard-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-    .dashboard-card h3 {
-      margin-top: 0;
-      font-family: var(--font-serif);
-      font-size: 1.6rem;
-      font-weight: 400;
-      color: var(--text-serif);
-    }
-    .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 0.25rem 0.5rem;
-      border-radius: 4px;
-      margin-bottom: 0.75rem;
-      letter-spacing: 0.05em;
-    }
-    .badge.completed {
-      background-color: var(--success-soft);
-      color: var(--success);
-      border: 1px solid var(--success);
-    }
-    .badge.reference {
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent);
-    }
-    .badge.system {
-      background-color: var(--border);
-      color: var(--text-muted);
-      border: 1px solid var(--border-focus);
-    }
-    .card-link {
-      display: inline-block;
-      margin-top: 1rem;
-      font-weight: 600;
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .card-link:hover {
-      text-decoration: underline;
-    }
-    .stats-bar {
-      display: flex;
-      gap: 1rem;
-      margin-bottom: 2rem;
-      background-color: var(--accent-soft);
-      border: 1px solid var(--accent);
-      padding: 1rem 1.5rem;
-      border-radius: var(--radius);
-      align-items: center;
-      justify-content: space-around;
-    }
-    .stat-item {
-      text-align: center;
-    }
-    .stat-number {
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1;
-    }
-    .stat-label {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 0.25rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-weight: 600;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <div class="lesson-meta">Full Stack Web Development Portal</div>
-      <h1>Syllabus Dashboard</h1>
-      <p>Track your progress from foundational HTML/CSS to advanced backend and database architecture. Build real projects, complete practice sessions, and track resources.</p>
-    </header>
+      @media (min-width: 600px) {
+        .dashboard-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .dashboard-card {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        transition: all 0.2s ease;
+      }
+      .dashboard-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+      .dashboard-card h3 {
+        margin-top: 0;
+        font-family: var(--font-serif);
+        font-size: 1.6rem;
+        font-weight: 400;
+        color: var(--text-serif);
+      }
+      .badge {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        margin-bottom: 0.75rem;
+        letter-spacing: 0.05em;
+      }
+      .badge.completed {
+        background-color: var(--success-soft);
+        color: var(--success);
+        border: 1px solid var(--success);
+      }
+      .badge.reference {
+        background-color: var(--accent-soft);
+        color: var(--accent);
+        border: 1px solid var(--accent);
+      }
+      .badge.system {
+        background-color: var(--border);
+        color: var(--text-muted);
+        border: 1px solid var(--border-focus);
+      }
+      .card-link {
+        display: inline-block;
+        margin-top: 1rem;
+        font-weight: 600;
+        color: var(--accent);
+        text-decoration: none;
+      }
+      .card-link:hover {
+        text-decoration: underline;
+      }
+      .stats-bar {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        background-color: var(--accent-soft);
+        border: 1px solid var(--accent);
+        padding: 1rem 1.5rem;
+        border-radius: var(--radius);
+        align-items: center;
+        justify-content: space-around;
+      }
+      .stat-item {
+        text-align: center;
+      }
+      .stat-number {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--accent);
+        line-height: 1;
+      }
+      .stat-label {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin-top: 0.25rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="lesson-meta">Full Stack Web Development Portal</div>
+        <h1>Syllabus Dashboard</h1>
+        <p>
+          Track your progress from foundational HTML/CSS to advanced backend and
+          database architecture. Build real projects, complete practice
+          sessions, and track resources.
+        </p>
+      </header>
 
-    <main>
-      <!-- Stats / Progress Summary -->
-      <div class="stats-bar">
-        <div class="stat-item">
-          <div class="stat-number">6</div>
-          <div class="stat-label">Lessons Active</div>
-        </div>
-        <div class="stat-item" style="border-left: 1px solid var(--accent); border-right: 1px solid var(--accent); padding: 0 1.5rem;">
-          <div class="stat-number">4</div>
-          <div class="stat-label">Reference Guides</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">3</div>
-          <div class="stat-label">Course Files</div>
-        </div>
-      </div>
-
-      <h2>Interactive Lessons</h2>
-      <p>Complete build challenges and interactive quizzes to lock in core concept knowledge.</p>
-      
-      <div class="dashboard-grid">
-        <!-- Lesson 1 -->
-        <div class="dashboard-card">
-          <span class="badge completed">HTML Foundation</span>
-          <h3>1. Your First Web Page</h3>
-          <p>Understand the skeleton of a web page, learn the anatomy of HTML elements, and configure the mandatory document structure.</p>
-          <a href="0001-your-first-web-page.html" class="card-link">Start Lesson →</a>
-        </div>
-
-        <!-- Lesson 2 -->
-        <div class="dashboard-card">
-          <span class="badge completed">Structure & Meaning</span>
-          <h3>2. Semantic HTML</h3>
-          <p>Ditch generic nested containers and learn tags that define structure, optimize for accessibility, and boost search engine ranking (SEO).</p>
-          <a href="0002-semantic-html.html" class="card-link">Start Lesson →</a>
+      <main>
+        <!-- Stats / Progress Summary -->
+        <div class="stats-bar">
+          <div class="stat-item">
+            <div class="stat-number">9</div>
+            <div class="stat-label">Lessons Active</div>
+          </div>
+          <div
+            class="stat-item"
+            style="
+              border-left: 1px solid var(--accent);
+              border-right: 1px solid var(--accent);
+              padding: 0 1.5rem;
+            "
+          >
+            <div class="stat-number">6</div>
+            <div class="stat-label">Reference Guides</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">3</div>
+            <div class="stat-label">Course Files</div>
+          </div>
         </div>
 
-        <!-- Lesson 3 -->
-        <div class="dashboard-card">
-          <span class="badge completed">Data Collection &amp; Display</span>
-          <h3>3. HTML Forms &amp; Tables</h3>
-          <p>Build contact forms, collect user data, and display structured information. Covers inputs, labels, validation, and table anatomy.</p>
-          <a href="0003-html-forms-and-tables.html" class="card-link">Start Lesson →</a>
+        <h2>Interactive Lessons</h2>
+        <p>
+          Complete build challenges and interactive quizzes to lock in core
+          concept knowledge.
+        </p>
+
+        <div class="dashboard-grid">
+          <!-- Lesson 1 -->
+          <div class="dashboard-card">
+            <span class="badge completed">HTML Foundation</span>
+            <h3>1. Your First Web Page</h3>
+            <p>
+              Understand the skeleton of a web page, learn the anatomy of HTML
+              elements, and configure the mandatory document structure.
+            </p>
+            <a href="0001-your-first-web-page.html" class="card-link"
+              >Start Lesson →</a
+            >
+          </div>
+
+          <!-- Lesson 2 -->
+          <div class="dashboard-card">
+            <span class="badge completed">Structure & Meaning</span>
+            <h3>2. Semantic HTML</h3>
+            <p>
+              Ditch generic nested containers and learn tags that define
+              structure, optimize for accessibility, and boost search engine
+              ranking (SEO).
+            </p>
+            <a href="0002-semantic-html.html" class="card-link"
+              >Start Lesson →</a
+            >
+          </div>
+
+          <!-- Lesson 3 -->
+          <div class="dashboard-card">
+            <span class="badge completed">Data Collection &amp; Display</span>
+            <h3>3. HTML Forms &amp; Tables</h3>
+            <p>
+              Build contact forms, collect user data, and display structured
+              information. Covers inputs, labels, validation, and table anatomy.
+            </p>
+            <a href="0003-html-forms-and-tables.html" class="card-link"
+              >Start Lesson →</a
+            >
+          </div>
+
+          <!-- Lesson 4 -->
+          <div class="dashboard-card">
+            <span class="badge completed">Visual Styling</span>
+            <h3>4. CSS Foundations</h3>
+            <p>
+              Make pages look professional. Covers selectors, the box model,
+              colors, units, typography, specificity, and live CSS playgrounds.
+            </p>
+            <a href="0004-css-foundations.html" class="card-link"
+              >Start Lesson →</a
+            >
+          </div>
+
+          <!-- Lesson 5 -->
+          <div class="dashboard-card">
+            <span class="badge completed">Practical CSS</span>
+            <h3>5. CSS in Action</h3>
+            <p>
+              Display property, positioning (relative/absolute/fixed/sticky),
+              hover effects, CSS transitions, shadows, gradients, and CSS
+              variables.
+            </p>
+            <a href="0005-css-in-action.html" class="card-link"
+              >Start Lesson →</a
+            >
+          </div>
+
+          <!-- Lesson 6 -->
+          <div class="dashboard-card">
+            <span class="badge completed">CSS Layout</span>
+            <h3>6. CSS Layout with Flexbox</h3>
+            <p>
+              The most important layout tool in CSS. Axes model,
+              justify-content, align-items, gap, flex-wrap, item properties, and
+              real-world patterns.
+            </p>
+            <a href="0006-css-layout-flexbox.html" class="card-link"
+              >Start Lesson →</a
+            >
+          </div>
+
+          <!-- Lesson 7 -->
+          <div class="dashboard-card">
+            <span class="badge completed">2D Layout</span>
+            <h3>7. CSS Grid</h3>
+            <p>
+              Two-dimensional layout mastery. Columns + rows simultaneously. The
+              fr unit, repeat(), minmax(), item placement, and real-world
+              patterns like dashboards and holy grail layouts.
+            </p>
+            <a href="0007-css-grid.html" class="card-link">Start Lesson →</a>
+          </div>
+
+          <!-- Lesson 8 -->
+          <div class="dashboard-card">
+            <span class="badge completed">Responsive</span>
+            <h3>8. Responsive Design</h3>
+            <p>
+              Build for every screen. Viewport meta tag, mobile-first thinking,
+              media queries, clamp() fluid typography, responsive images, and
+              universal container patterns.
+            </p>
+            <a href="0008-responsive-design.html" class="card-link"
+              >Start Lesson →</a
+            >
+          </div>
+
+          <!-- Lesson 9 -->
+          <div class="dashboard-card">
+            <span class="badge completed">JavaScript Deep Dive</span>
+            <h3>9. JavaScript Foundations</h3>
+            <p>
+              Phase 3 begins. Deep dive edition: variables (let/const), 5 primitive
+              types, string vs number trap, explicit type conversion, strict equality (===),
+              logical operators (&amp;&amp;/||), if/else if decision chains, string methods,
+              and injecting HTML into the page.
+            </p>
+            <a href="0009-javascript-foundations.html" class="card-link"
+              >Start Lesson →</a
+            >
+          </div>
         </div>
 
-        <!-- Lesson 4 -->
-        <div class="dashboard-card">
-          <span class="badge completed">Visual Styling</span>
-          <h3>4. CSS Foundations</h3>
-          <p>Make pages look professional. Covers selectors, the box model, colors, units, typography, specificity, and live CSS playgrounds.</p>
-          <a href="0004-css-foundations.html" class="card-link">Start Lesson →</a>
+        <h2>Quick Reference Guides</h2>
+        <p>
+          Keep these reference documents handy during build tasks and freelance
+          project creation.
+        </p>
+
+        <div class="dashboard-grid" style="margin-top: 1rem">
+          <!-- Reference 1 -->
+          <div class="dashboard-card">
+            <span class="badge reference">Reference</span>
+            <h3>HTML Essential Tags</h3>
+            <p>
+              A categorized guide of fundamental tags including headings, text
+              grouping, inline elements, list configurations, and structural
+              elements.
+            </p>
+            <a href="../reference/html-essential-tags.html" class="card-link"
+              >Open Reference Guide →</a
+            >
+          </div>
+
+          <!-- Reference 2 -->
+          <div class="dashboard-card">
+            <span class="badge reference">Reference</span>
+            <h3>HTML Forms &amp; Tables</h3>
+            <p>
+              Cheat sheet for form elements, input types, validation attributes,
+              and table structure. Quick reference for build tasks.
+            </p>
+            <a href="../reference/html-forms-and-tables.html" class="card-link"
+              >Open Reference Guide →</a
+            >
+          </div>
+
+          <!-- Reference 3 -->
+          <div class="dashboard-card">
+            <span class="badge reference">Reference</span>
+            <h3>CSS Foundations</h3>
+            <p>
+              Selectors with specificity scores, box model layers, units, color
+              formats, typography properties, and the essential CSS reset.
+            </p>
+            <a href="../reference/css-foundations.html" class="card-link"
+              >Open Reference Guide →</a
+            >
+          </div>
+
+          <!-- Reference 4 -->
+          <div class="dashboard-card">
+            <span class="badge reference">Reference</span>
+            <h3>Flexbox Cheatsheet</h3>
+            <p>
+              All container and item properties, the axis rule, gap syntax, and
+              5 copy-paste patterns for the most common layout scenarios.
+            </p>
+            <a href="../reference/flexbox-cheatsheet.html" class="card-link"
+              >Open Reference Guide →</a
+            >
+          </div>
+
+          <!-- Reference 5 -->
+          <div class="dashboard-card">
+            <span class="badge reference">Reference</span>
+            <h3>CSS Grid Cheatsheet</h3>
+            <p>
+              Container and item properties, fr unit, repeat()/minmax(), grid
+              line numbers, alignment, 5 copy-paste patterns, and Grid vs
+              Flexbox decision table.
+            </p>
+            <a href="../reference/css-grid-cheatsheet.html" class="card-link"
+              >Open Reference Guide →</a
+            >
+          </div>
+
+          <!-- Reference 6 -->
+          <div class="dashboard-card">
+            <span class="badge reference">Reference</span>
+            <h3>JavaScript Foundations</h3>
+            <p>
+              Variables (let/const), primitive types, type conversion, operators,
+              strict equality (===), logical operators, if/else branch flow, string
+              methods, and data → template → inject DOM pattern.
+            </p>
+            <a href="../reference/javascript-foundations.html" class="card-link"
+              >Open Reference Guide →</a
+            >
+          </div>
         </div>
 
-        <!-- Lesson 5 -->
-        <div class="dashboard-card">
-          <span class="badge completed">Practical CSS</span>
-          <h3>5. CSS in Action</h3>
-          <p>Display property, positioning (relative/absolute/fixed/sticky), hover effects, CSS transitions, shadows, gradients, and CSS variables.</p>
-          <a href="0005-css-in-action.html" class="card-link">Start Lesson →</a>
+        <h2>Course Materials</h2>
+        <p>
+          Global files governing your learning goals and resources in this
+          workspace.
+        </p>
+
+        <div
+          class="dashboard-grid"
+          style="margin-top: 1rem; margin-bottom: 3rem"
+        >
+          <!-- Mission -->
+          <div class="dashboard-card">
+            <span class="badge system">Mission</span>
+            <h3>Mission Document</h3>
+            <p>
+              Review the primary 3-month goals, success parameters, constraints,
+              and full-stack roadmap milestones.
+            </p>
+            <a href="../MISSION.md" class="card-link">Open MISSION.md →</a>
+          </div>
+
+          <!-- Resources -->
+          <div class="dashboard-card">
+            <span class="badge system">Resources</span>
+            <h3>Learning Resources</h3>
+            <p>
+              A list of verified high-quality documentation, textbooks, blogs,
+              and community forums for help.
+            </p>
+            <a href="../RESOURCES.md" class="card-link">Open RESOURCES.md →</a>
+          </div>
+
+          <!-- Notes -->
+          <div class="dashboard-card">
+            <span class="badge system">Notes</span>
+            <h3>Teaching & Session Notes</h3>
+            <p>
+              The record of lessons, focus areas, and session-by-session history
+              for reference.
+            </p>
+            <a href="../NOTES.md" class="card-link">Open NOTES.md →</a>
+          </div>
         </div>
-
-        <!-- Lesson 6 -->
-        <div class="dashboard-card">
-          <span class="badge completed">CSS Layout</span>
-          <h3>6. CSS Layout with Flexbox</h3>
-          <p>The most important layout tool in CSS. Axes model, justify-content, align-items, gap, flex-wrap, item properties, and real-world patterns.</p>
-          <a href="0006-css-layout-flexbox.html" class="card-link">Start Lesson →</a>
-        </div>
-      </div>
-
-      <h2>Quick Reference Guides</h2>
-      <p>Keep these reference documents handy during build tasks and freelance project creation.</p>
-
-      <div class="dashboard-grid" style="margin-top: 1rem;">
-        <!-- Reference 1 -->
-        <div class="dashboard-card">
-          <span class="badge reference">Reference</span>
-          <h3>HTML Essential Tags</h3>
-          <p>A categorized guide of fundamental tags including headings, text grouping, inline elements, list configurations, and structural elements.</p>
-          <a href="../reference/html-essential-tags.html" class="card-link">Open Reference Guide →</a>
-        </div>
-
-        <!-- Reference 2 -->
-        <div class="dashboard-card">
-          <span class="badge reference">Reference</span>
-          <h3>HTML Forms &amp; Tables</h3>
-          <p>Cheat sheet for form elements, input types, validation attributes, and table structure. Quick reference for build tasks.</p>
-          <a href="../reference/html-forms-and-tables.html" class="card-link">Open Reference Guide →</a>
-        </div>
-
-        <!-- Reference 3 -->
-        <div class="dashboard-card">
-          <span class="badge reference">Reference</span>
-          <h3>CSS Foundations</h3>
-          <p>Selectors with specificity scores, box model layers, units, color formats, typography properties, and the essential CSS reset.</p>
-          <a href="../reference/css-foundations.html" class="card-link">Open Reference Guide →</a>
-        </div>
-
-        <!-- Reference 4 -->
-        <div class="dashboard-card">
-          <span class="badge reference">Reference</span>
-          <h3>Flexbox Cheatsheet</h3>
-          <p>All container and item properties, the axis rule, gap syntax, and 5 copy-paste patterns for the most common layout scenarios.</p>
-          <a href="../reference/flexbox-cheatsheet.html" class="card-link">Open Reference Guide →</a>
-        </div>
-      </div>
-
-      <h2>Course Materials</h2>
-      <p>Global files governing your learning goals and resources in this workspace.</p>
-
-      <div class="dashboard-grid" style="margin-top: 1rem; margin-bottom: 3rem;">
-        <!-- Mission -->
-        <div class="dashboard-card">
-          <span class="badge system">Mission</span>
-          <h3>Mission Document</h3>
-          <p>Review the primary 3-month goals, success parameters, constraints, and full-stack roadmap milestones.</p>
-          <a href="../MISSION.md" class="card-link">Open MISSION.md →</a>
-        </div>
-
-        <!-- Resources -->
-        <div class="dashboard-card">
-          <span class="badge system">Resources</span>
-          <h3>Learning Resources</h3>
-          <p>A list of verified high-quality documentation, textbooks, blogs, and community forums for help.</p>
-          <a href="../RESOURCES.md" class="card-link">Open RESOURCES.md →</a>
-        </div>
-
-        <!-- Notes -->
-        <div class="dashboard-card">
-          <span class="badge system">Notes</span>
-          <h3>Teaching & Session Notes</h3>
-          <p>The record of lessons, focus areas, and session-by-session history for reference.</p>
-          <a href="../NOTES.md" class="card-link">Open NOTES.md →</a>
-        </div>
-      </div>
-
-    </main>
-  </div>
-</body>
+      </main>
+    </div>
+  </body>
 </html>

@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 8: Responsive Design — Building for Every Screen</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/quiz.js" defer></script>
+  <script src="../assets/fill-blank.js" defer></script>
+  <script src="../assets/css-playground.js" defer></script>
+  <script src="../assets/responsive-viewer.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="lesson-phase">Phase 2 — CSS</span>
+      <div class="lesson-meta">Lesson 0008 • Intermediate</div>
+      <h1>Responsive Design</h1>
+      <p>Over <strong>60% of web traffic</strong> comes from mobile devices. If your site only looks good on a laptop, you've already lost most of your users. Responsive design isn't a bonus feature — it's <em>the baseline</em>. Every professional site you've ever used is responsive. After this lesson, yours will be too.</p>
+    </header>
+
+    <main>
+      <!-- ==================== SECTION 1: THE VIEWPORT ==================== -->
+      <h2>1. The Viewport Meta Tag</h2>
+      <p>Every HTML page you've created already has this line in the <code>&lt;head&gt;</code>:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">index.html</span>
+        </div>
+        <pre><code><span class="syn-tag">&lt;meta</span> <span class="syn-attr">name</span>=<span class="syn-str">"viewport"</span> <span class="syn-attr">content</span>=<span class="syn-str">"width=device-width, initial-scale=1.0"</span><span class="syn-tag">&gt;</span></code></pre>
+      </div>
+
+      <p>Without this tag, mobile browsers render pages at ~980px wide and then zoom out to fit — making everything tiny and unreadable. This tag tells the browser: "Match the viewport width to the device width. Don't zoom out." (<a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_tag" target="_blank">MDN: Viewport meta tag</a>)</p>
+
+      <div class="callout warning">
+        <strong>⚠️ Never omit this tag</strong>
+        Without it, media queries don't work on mobile. The browser thinks the viewport is 980px wide regardless of the actual screen. This is the #1 reason "my responsive design doesn't work on my phone."
+      </div>
+
+      <!-- ==================== SECTION 2: MOBILE-FIRST ==================== -->
+      <h2>2. Mobile-First: The Right Way to Think</h2>
+      <p>There are two approaches to responsive design:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Approach</th>
+            <th>Base Styles For</th>
+            <th>Media Queries Add</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Desktop-First</strong> ❌</td>
+            <td>Large screens</td>
+            <td><code>max-width</code> to shrink down</td>
+          </tr>
+          <tr>
+            <td><strong>Mobile-First</strong> ✅</td>
+            <td>Small screens</td>
+            <td><code>min-width</code> to expand up</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="key-concept">
+        <h4>Why Mobile-First Wins</h4>
+        <strong>1. Simpler base CSS.</strong> A mobile layout is usually a single column — the simplest structure. You start simple and add complexity.<br>
+        <strong>2. Progressive enhancement.</strong> Small screens get fast-loading minimal CSS. Larger screens get extra features. If a media query fails, the site still works.<br>
+        <strong>3. Industry standard.</strong> Every modern CSS framework (Tailwind, Bootstrap) is mobile-first. Every professional developer thinks this way.<br><br>
+        (<a href="https://web.dev/articles/responsive-web-design-basics" target="_blank">web.dev: Responsive web design basics</a>)
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">style.css — Mobile-First Pattern</span>
+        </div>
+        <pre><code><span class="syn-cmt">/* BASE: Mobile styles (no media query needed) */</span>
+<span class="syn-kw">.cards</span> {
+  <span class="syn-attr">display</span>: <span class="syn-val">grid</span>;
+  <span class="syn-attr">grid-template-columns</span>: <span class="syn-val">1fr</span>;  <span class="syn-cmt">/* Single column on mobile */</span>
+  <span class="syn-attr">gap</span>: <span class="syn-val">16px</span>;
+}
+
+<span class="syn-cmt">/* TABLET: 2 columns at 600px+ */</span>
+<span class="syn-kw">@media</span> (<span class="syn-attr">min-width</span>: <span class="syn-val">600px</span>) {
+  <span class="syn-kw">.cards</span> {
+    <span class="syn-attr">grid-template-columns</span>: <span class="syn-val">1fr 1fr</span>;
+  }
+}
+
+<span class="syn-cmt">/* DESKTOP: 3 columns at 1024px+ */</span>
+<span class="syn-kw">@media</span> (<span class="syn-attr">min-width</span>: <span class="syn-val">1024px</span>) {
+  <span class="syn-kw">.cards</span> {
+    <span class="syn-attr">grid-template-columns</span>: <span class="syn-val">1fr 1fr 1fr</span>;
+  }
+}</code></pre>
+      </div>
+
+      <p>Notice: the base styles have <strong>no media query</strong>. They're the default. Media queries only add overrides for <em>larger</em> screens using <code>min-width</code>.</p>
+
+      <!-- ==================== SECTION 3: MEDIA QUERIES ==================== -->
+      <h2>3. Media Queries: The Syntax</h2>
+      <p>A media query is a CSS <code>@media</code> rule that applies styles only when a condition is true:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">style.css</span>
+        </div>
+        <pre><code><span class="syn-kw">@media</span> (<span class="syn-attr">min-width</span>: <span class="syn-val">768px</span>) {
+  <span class="syn-cmt">/* These styles ONLY apply when viewport is 768px or wider */</span>
+  <span class="syn-kw">.sidebar</span> {
+    <span class="syn-attr">display</span>: <span class="syn-val">block</span>;
+  }
+}</code></pre>
+      </div>
+
+      <p>The rules inside the <code>@media</code> block are <strong>ignored</strong> when the condition is false. When the viewport meets the condition, those rules activate and override base styles (normal CSS cascade rules apply). (<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Using_media_queries" target="_blank">MDN: Using media queries</a>)</p>
+
+      <h3>Common Breakpoints</h3>
+      <p>There's no "official" set, but these are the most widely used:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Breakpoint</th>
+            <th>Target</th>
+            <th>Usage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>480px</code></td>
+            <td>Large phones</td>
+            <td>Rarely needed if base styles are mobile-first</td>
+          </tr>
+          <tr>
+            <td><code>600px</code></td>
+            <td>Small tablets / landscape phones</td>
+            <td>Switch from 1-column to 2-column</td>
+          </tr>
+          <tr>
+            <td><code>768px</code></td>
+            <td>Tablets</td>
+            <td>Show sidebar, expand navigation</td>
+          </tr>
+          <tr>
+            <td><code>1024px</code></td>
+            <td>Small desktops / laptops</td>
+            <td>Full desktop layout</td>
+          </tr>
+          <tr>
+            <td><code>1280px</code></td>
+            <td>Large desktops</td>
+            <td>Extra-wide layouts, max-width containers</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout tip">
+        <strong>💡 Design for content, not devices</strong>
+        Don't memorize breakpoints. Resize your browser slowly. When the layout <em>breaks</em>, add a breakpoint <em>there</em>. Let your content decide the breakpoints, not arbitrary device widths. (<a href="https://www.youtube.com/watch?v=0ohtVzCSHqs" target="_blank">Kevin Powell: Stop using so many media queries</a>)
+      </div>
+
+      <!-- ==================== SECTION 4: LIVE DEMO ==================== -->
+      <h2>4. See It In Action</h2>
+      <p>Click the viewport buttons below to see how media queries change the layout at different screen sizes:</p>
+
+      <div class="responsive-viewer"
+           data-widths='[320, 480, 768, 1024]'
+           data-height="260"
+           data-html='<nav style="display:flex; justify-content:space-between; align-items:center; padding:8px 16px; background:#8b5cf6; color:#fff; font-family:sans-serif; font-size:14px;"><b>MySite</b><span class="nav-links">Home &bull; About &bull; Contact</span></nav><div class="cards" style="padding:16px;"><div style="background:#f0ebff; padding:16px; border-radius:8px; font-family:sans-serif; font-size:14px;"><b>Card 1</b><br>Content here</div><div style="background:#f0ebff; padding:16px; border-radius:8px; font-family:sans-serif; font-size:14px;"><b>Card 2</b><br>Content here</div><div style="background:#f0ebff; padding:16px; border-radius:8px; font-family:sans-serif; font-size:14px;"><b>Card 3</b><br>Content here</div></div>'
+           data-css='.cards { display:grid; grid-template-columns:1fr; gap:12px; } @media (min-width:480px) { .cards { grid-template-columns:1fr 1fr; } } @media (min-width:768px) { .cards { grid-template-columns:1fr 1fr 1fr; } }'>
+      </div>
+
+      <p>At 320px: single column. At 480px: 2 columns. At 768px: 3 columns. The base CSS is mobile-first — the <code>@media</code> rules only add columns as space permits.</p>
+
+      <!-- ==================== SECTION 5: FLUID TYPOGRAPHY ==================== -->
+      <h2>5. Fluid Typography with <code>clamp()</code></h2>
+      <p>Hard-coding font sizes creates problems. 3rem looks great on desktop but overwhelms a phone screen. You could use media queries, but there's a better way — <code>clamp()</code>:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">style.css</span>
+        </div>
+        <pre><code><span class="syn-kw">h1</span> {
+  <span class="syn-cmt">/* clamp(minimum, preferred, maximum) */</span>
+  <span class="syn-attr">font-size</span>: <span class="syn-val">clamp(1.8rem, 4vw + 1rem, 3.5rem)</span>;
+}
+
+<span class="syn-kw">p</span> {
+  <span class="syn-attr">font-size</span>: <span class="syn-val">clamp(0.95rem, 1.5vw + 0.5rem, 1.15rem)</span>;
+}</code></pre>
+      </div>
+
+      <p>How <code>clamp()</code> works:</p>
+      <ul>
+        <li><strong>Minimum</strong> (1.8rem) — font never shrinks below this, even on tiny screens</li>
+        <li><strong>Preferred</strong> (4vw + 1rem) — scales with the viewport width. <code>vw</code> = 1% of viewport width</li>
+        <li><strong>Maximum</strong> (3.5rem) — font never grows past this, even on ultrawide monitors</li>
+      </ul>
+
+      <p>The result: smooth, proportional scaling with <strong>no media queries and no jumps</strong>. The browser calculates the right size for every viewport width automatically. (<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/clamp" target="_blank">MDN: clamp()</a>)</p>
+
+      <div class="callout tip">
+        <strong>💡 clamp() works on anything, not just fonts</strong>
+        You can use it for padding, margins, widths — any numeric CSS property. <code>padding: clamp(1rem, 3vw, 3rem)</code> gives you fluid spacing.
+      </div>
+
+      <!-- ==================== SECTION 6: RESPONSIVE IMAGES ==================== -->
+      <h2>6. Responsive Images</h2>
+      <p>By default, images render at their intrinsic pixel size. A 2000px-wide photo will overflow a 375px phone screen. The fix is one CSS rule:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">style.css — Add this to your CSS reset</span>
+        </div>
+        <pre><code><span class="syn-kw">img</span> {
+  <span class="syn-attr">max-width</span>: <span class="syn-val">100%</span>;
+  <span class="syn-attr">height</span>: <span class="syn-val">auto</span>;
+  <span class="syn-attr">display</span>: <span class="syn-val">block</span>;
+}</code></pre>
+      </div>
+
+      <ul>
+        <li><code>max-width: 100%</code> — image never exceeds its container width</li>
+        <li><code>height: auto</code> — maintain aspect ratio (prevents squishing)</li>
+        <li><code>display: block</code> — removes the mysterious 4px gap below images (images are inline by default)</li>
+      </ul>
+
+      <p>This single rule should be in <strong>every CSS reset you ever write</strong>. It makes all images fluid by default. (<a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Images_media_forms" target="_blank">MDN: Images in CSS</a>)</p>
+
+      <h3>The <code>srcset</code> Attribute (Performance)</h3>
+      <p>For production sites, you'll want to serve different image sizes to different devices — no point sending a 2MB desktop image to a phone on 4G:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">index.html</span>
+        </div>
+        <pre><code><span class="syn-tag">&lt;img</span>
+  <span class="syn-attr">src</span>=<span class="syn-str">"photo-800.jpg"</span>
+  <span class="syn-attr">srcset</span>=<span class="syn-str">"photo-400.jpg 400w,
+         photo-800.jpg 800w,
+         photo-1200.jpg 1200w"</span>
+  <span class="syn-attr">sizes</span>=<span class="syn-str">"(max-width: 600px) 100vw,
+        (max-width: 1024px) 50vw,
+        33vw"</span>
+  <span class="syn-attr">alt</span>=<span class="syn-str">"Project screenshot"</span>
+<span class="syn-tag">&gt;</span></code></pre>
+      </div>
+
+      <p>The browser selects the best image based on the device's viewport width and pixel density. You don't need to master <code>srcset</code> right now — just know it exists. You'll use it in production projects later. (<a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Responsive_images" target="_blank">MDN: Responsive images</a>)</p>
+
+      <!-- ==================== SECTION 7: RESPONSIVE PATTERNS ==================== -->
+      <h2>7. Common Responsive Patterns</h2>
+
+      <h3>Pattern 1: Hidden Sidebar on Mobile</h3>
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">style.css</span>
+        </div>
+        <pre><code><span class="syn-cmt">/* Mobile: sidebar hidden */</span>
+<span class="syn-kw">.sidebar</span> {
+  <span class="syn-attr">display</span>: <span class="syn-val">none</span>;
+}
+
+<span class="syn-cmt">/* Desktop: show sidebar */</span>
+<span class="syn-kw">@media</span> (<span class="syn-attr">min-width</span>: <span class="syn-val">768px</span>) {
+  <span class="syn-kw">.page</span> {
+    <span class="syn-attr">display</span>: <span class="syn-val">grid</span>;
+    <span class="syn-attr">grid-template-columns</span>: <span class="syn-val">250px 1fr</span>;
+  }
+  <span class="syn-kw">.sidebar</span> {
+    <span class="syn-attr">display</span>: <span class="syn-val">block</span>;
+  }
+}</code></pre>
+      </div>
+
+      <h3>Pattern 2: Stack Navigation on Mobile</h3>
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">style.css</span>
+        </div>
+        <pre><code><span class="syn-cmt">/* Mobile: stack nav vertically */</span>
+<span class="syn-kw">.nav</span> {
+  <span class="syn-attr">display</span>: <span class="syn-val">flex</span>;
+  <span class="syn-attr">flex-direction</span>: <span class="syn-val">column</span>;
+  <span class="syn-attr">gap</span>: <span class="syn-val">8px</span>;
+}
+
+<span class="syn-cmt">/* Desktop: horizontal nav */</span>
+<span class="syn-kw">@media</span> (<span class="syn-attr">min-width</span>: <span class="syn-val">768px</span>) {
+  <span class="syn-kw">.nav</span> {
+    <span class="syn-attr">flex-direction</span>: <span class="syn-val">row</span>;
+    <span class="syn-attr">justify-content</span>: <span class="syn-val">space-between</span>;
+    <span class="syn-attr">align-items</span>: <span class="syn-val">center</span>;
+  }
+}</code></pre>
+      </div>
+
+      <h3>Pattern 3: Fluid Container with Max-Width</h3>
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">style.css</span>
+        </div>
+        <pre><code><span class="syn-kw">.container</span> {
+  <span class="syn-attr">width</span>: <span class="syn-val">100%</span>;
+  <span class="syn-attr">max-width</span>: <span class="syn-val">1200px</span>;
+  <span class="syn-attr">margin</span>: <span class="syn-val">0 auto</span>;
+  <span class="syn-attr">padding</span>: <span class="syn-val">0 clamp(1rem, 3vw, 3rem)</span>;
+}</code></pre>
+      </div>
+
+      <p>This is the <strong>universal container pattern</strong>. Full width on mobile, capped at 1200px on desktop, auto-centered, with fluid padding that scales between 1rem and 3rem. You'll use this on every project.</p>
+
+      <h3>Pattern 4: Responsive Grid (No Media Queries)</h3>
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">style.css</span>
+        </div>
+        <pre><code><span class="syn-cmt">/* You learned this in Lesson 7 — now you see why it matters */</span>
+<span class="syn-kw">.cards</span> {
+  <span class="syn-attr">display</span>: <span class="syn-val">grid</span>;
+  <span class="syn-attr">grid-template-columns</span>: <span class="syn-val">repeat(auto-fill, minmax(280px, 1fr))</span>;
+  <span class="syn-attr">gap</span>: <span class="syn-val">24px</span>;
+}</code></pre>
+      </div>
+
+      <p>This was introduced in Lesson 7, but now you understand <em>why</em> it's so powerful — it's a responsive pattern that doesn't need a single media query.</p>
+
+      <!-- ==================== SECTION 8: RELATIVE UNITS ==================== -->
+      <h2>8. Responsive Units: The Full Picture</h2>
+      <p>You've seen <code>px</code>, <code>rem</code>, <code>%</code>, and now <code>vw</code>. Here's when to use each:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Unit</th>
+            <th>Relative To</th>
+            <th>Best For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>px</code></td>
+            <td>Nothing (absolute)</td>
+            <td>Borders, shadows, thin lines — things that shouldn't scale</td>
+          </tr>
+          <tr>
+            <td><code>rem</code></td>
+            <td>Root font size (usually 16px)</td>
+            <td>Font sizes, spacing, most dimensions — the default choice</td>
+          </tr>
+          <tr>
+            <td><code>em</code></td>
+            <td>Parent element's font size</td>
+            <td>Component-internal spacing (padding relative to text size)</td>
+          </tr>
+          <tr>
+            <td><code>%</code></td>
+            <td>Parent element's size</td>
+            <td>Widths inside containers, flexible grid tracks</td>
+          </tr>
+          <tr>
+            <td><code>vw</code> / <code>vh</code></td>
+            <td>Viewport width / height</td>
+            <td>Full-screen sections, fluid typography inside <code>clamp()</code></td>
+          </tr>
+          <tr>
+            <td><code>fr</code></td>
+            <td>Remaining space in grid</td>
+            <td>CSS Grid column/row sizing only</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout tip">
+        <strong>💡 The Rule of Thumb</strong>
+        Use <code>rem</code> for almost everything. Use <code>px</code> for borders and box-shadows. Use <code>%</code> for widths. Use <code>vw</code> only inside <code>clamp()</code>. Use <code>fr</code> only in Grid. When in doubt, use <code>rem</code>.
+      </div>
+
+      <!-- ==================== SECTION 9: TESTING ==================== -->
+      <h2>9. Testing Responsiveness</h2>
+      <p>You don't need a phone to test mobile layouts. Every browser has built-in device simulation:</p>
+
+      <ol>
+        <li><strong>Open DevTools</strong>: Press <code>F12</code> or <code>Ctrl + Shift + I</code></li>
+        <li><strong>Toggle device toolbar</strong>: Press <code>Ctrl + Shift + M</code> (or click the phone/tablet icon)</li>
+        <li><strong>Select a device</strong>: Choose "iPhone 14", "iPad", etc. from the dropdown</li>
+        <li><strong>Drag the handles</strong>: Resize the viewport freely to find where your layout breaks</li>
+      </ol>
+
+      <div class="callout warning">
+        <strong>⚠️ DevTools ≠ a real phone</strong>
+        DevTools simulates viewport <em>size</em>, not touch behavior, performance, or rendering differences. Always test on a real device before shipping to production. But for development, DevTools is your primary tool.
+      </div>
+
+      <!-- ==================== SECTION 10: QUIZ ==================== -->
+      <h2>10. Test Your Knowledge</h2>
+
+      <div class="practice-zone">
+        <h3>Quiz: Responsive Design</h3>
+
+        <div class="quiz-container" data-quiz="multi-step">
+          <div class="quiz-progress-bar"><div class="quiz-progress-fill"></div></div>
+
+          <!-- Question 1 -->
+          <div class="quiz-step active" data-step="1">
+            <div class="quiz-question">In mobile-first CSS, what type of media query do you use to add styles for larger screens?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false">@media with max-width targets larger screens</button>
+              <button class="quiz-option" data-correct="true">@media with min-width targets larger screens</button>
+              <button class="quiz-option" data-correct="false">@media with device-width targets larger screens</button>
+              <button class="quiz-option" data-correct="false">@media with screen-size targets larger screens</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. Mobile-first means your base CSS is for small screens, and you use <code>min-width</code> to layer on styles for larger viewports.</div>
+            <div class="quiz-feedback incorrect">Not quite. Mobile-first uses <code>min-width</code>: "at a minimum of X width, apply these styles." Desktop-first uses <code>max-width</code>.</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="quiz-step" data-step="2">
+            <div class="quiz-question">What does the viewport meta tag <code>width=device-width</code> do?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false">Sets the page width to exactly 1024 pixel width</button>
+              <button class="quiz-option" data-correct="false">Forces all images to be device width in pixels</button>
+              <button class="quiz-option" data-correct="true">Makes the viewport match the actual device width</button>
+              <button class="quiz-option" data-correct="false">Disables horizontal scrolling on all device sizes</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. Without it, mobile browsers assume ~980px width. This tag tells the browser to use the real device width.</div>
+            <div class="quiz-feedback incorrect">The viewport meta tag sets the CSS viewport width to match the physical device width, enabling media queries to work correctly on mobile.</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="quiz-step" data-step="3">
+            <div class="quiz-question">What does <code>clamp(1rem, 3vw + 0.5rem, 2rem)</code> do?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false">Sets the value to exactly 3vw plus half a rem always</button>
+              <button class="quiz-option" data-correct="true">Scales between 1rem minimum and 2rem maximum value</button>
+              <button class="quiz-option" data-correct="false">Only uses the middle value when viewport is 768 px</button>
+              <button class="quiz-option" data-correct="false">Clamps the element to the center of the screen area</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. The value scales with viewport width (3vw + 0.5rem) but never drops below 1rem or exceeds 2rem.</div>
+            <div class="quiz-feedback incorrect"><code>clamp(min, preferred, max)</code> means: use the preferred value, but never go below min or above max. It creates smooth, bounded scaling.</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 4 -->
+          <div class="quiz-step" data-step="4">
+            <div class="quiz-question">Why is <code>max-width: 100%</code> essential on images?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="true">It prevents images from overflowing their containers</button>
+              <button class="quiz-option" data-correct="false">It makes images load faster on all mobile devices</button>
+              <button class="quiz-option" data-correct="false">It converts images to responsive image file format</button>
+              <button class="quiz-option" data-correct="false">It automatically crops images to match container size</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. Without it, a 2000px-wide image overflows a 375px phone screen. <code>max-width: 100%</code> constrains images to their container.</div>
+            <div class="quiz-feedback incorrect">Images render at their intrinsic size by default. <code>max-width: 100%</code> caps them at the container width, preventing horizontal overflow.</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 5 -->
+          <div class="quiz-step" data-step="5">
+            <div class="quiz-question">Where do you put base (mobile) styles in a mobile-first stylesheet?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false">Inside a @media (max-width: 480px) media query block</button>
+              <button class="quiz-option" data-correct="false">Inside a @media (min-width: 0px) query at the top</button>
+              <button class="quiz-option" data-correct="true">Outside any media query, as the default CSS styles</button>
+              <button class="quiz-option" data-correct="false">Inside a @media (mobile) special query at the top</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. Mobile-first means base styles (no media query) are for mobile. <code>@media (min-width: ...)</code> adds overrides for larger screens.</div>
+            <div class="quiz-feedback incorrect">In mobile-first CSS, base styles <em>are</em> the mobile styles — they need no media query. Media queries only add complexity for larger screens.</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 6 -->
+          <div class="quiz-step" data-step="6">
+            <div class="quiz-question">Which approach builds a responsive grid without any media queries?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false">Using percentage widths with float: left and clearfix</button>
+              <button class="quiz-option" data-correct="false">Flexbox with flex-wrap: wrap and fixed pixel widths</button>
+              <button class="quiz-option" data-correct="true">CSS Grid with repeat(auto-fill, minmax(250px, 1fr))</button>
+              <button class="quiz-option" data-correct="false">Setting width: 100vw on every element in the grid page</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. <code>repeat(auto-fill, minmax(...))</code> creates as many columns as fit, auto-reflowing as the viewport resizes — no media queries needed.</div>
+            <div class="quiz-feedback incorrect">The pattern from Lesson 7: <code>repeat(auto-fill, minmax(250px, 1fr))</code> creates columns that are at least 250px, fitting as many as possible — fully responsive without media queries.</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Results -->
+          <div class="quiz-step" data-step="results">
+            <div class="quiz-results-card">
+              <div class="quiz-score-circle">–</div>
+              <p><strong>Quiz Complete!</strong></p>
+              <p>Review any concepts you got wrong using the <a href="../reference/responsive-design-cheatsheet.html">Responsive Design cheatsheet</a>.</p>
+              <button class="quiz-retry-btn">Retry Quiz</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SECTION 11: FILL-IN-THE-BLANK ==================== -->
+      <h2>11. Retrieval Practice: Fill In The Blanks</h2>
+      <p>Write from memory. If you can't recall it, that's the point — effortful retrieval is how knowledge sticks.</p>
+
+      <div class="fill-blank-exercise" data-answers='["grid", "1fr", "min-width", "1fr 1fr", "min-width", "1fr 1fr 1fr"]'>
+        <div class="fill-blank-line">
+          <span>/* Mobile-first responsive card grid */</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>.cards {</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;display:</span>
+          <input class="fill-blank-input" data-index="0" placeholder="___">
+          <span>;</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;grid-template-columns:</span>
+          <input class="fill-blank-input" data-index="1" placeholder="___">
+          <span>;</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;gap: 16px;</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>}</span>
+        </div>
+        <div class="fill-blank-line" style="margin-top: 1rem;">
+          <span>@media (</span>
+          <input class="fill-blank-input" data-index="2" placeholder="___">
+          <span>: 600px) {</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;.cards { grid-template-columns:</span>
+          <input class="fill-blank-input" data-index="3" placeholder="___">
+          <span>; }</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>}</span>
+        </div>
+        <div class="fill-blank-line" style="margin-top: 1rem;">
+          <span>@media (</span>
+          <input class="fill-blank-input" data-index="4" placeholder="___">
+          <span>: 1024px) {</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>&nbsp;&nbsp;.cards { grid-template-columns:</span>
+          <input class="fill-blank-input" data-index="5" placeholder="___">
+          <span>; }</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>}</span>
+        </div>
+
+        <button class="fill-blank-check-btn">Check Answers</button>
+        <div class="fill-blank-feedback"></div>
+      </div>
+
+      <!-- ==================== SECTION 12: BUILD CHALLENGE ==================== -->
+      <h2>12. Build Challenge: Responsive Portfolio</h2>
+      <p>This is the <strong>capstone of Phase 2 (CSS)</strong>. Take everything from Lessons 4–8 and build a fully responsive portfolio site from scratch. No templates. No copying. Your design, your code.</p>
+
+      <ol>
+        <li>Create <code>practices/lesson8-portfolio.html</code> and <code>practices/lesson8-style.css</code></li>
+        <li><strong>Start mobile-first</strong> — write all base styles for a 320px screen first:
+          <ul>
+            <li>Single-column layout</li>
+            <li>Stacked navigation (logo above links)</li>
+            <li>Full-width cards</li>
+          </ul>
+        </li>
+        <li>Add a <strong>tablet breakpoint</strong> at <code>600px</code>:
+          <ul>
+            <li>2-column card grid</li>
+            <li>Horizontal navigation</li>
+          </ul>
+        </li>
+        <li>Add a <strong>desktop breakpoint</strong> at <code>1024px</code>:
+          <ul>
+            <li>3-column card grid</li>
+            <li>Max-width container (1200px) with auto margins</li>
+            <li>Optional: sidebar layout</li>
+          </ul>
+        </li>
+        <li>Apply these responsive techniques:
+          <ul>
+            <li>Fluid typography: <code>clamp()</code> on h1, h2, and body text</li>
+            <li>Responsive images: <code>max-width: 100%; height: auto</code></li>
+            <li>Fluid container padding: <code>padding: 0 clamp(1rem, 3vw, 3rem)</code></li>
+            <li>CSS Grid <em>or</em> Flexbox — your choice per component</li>
+          </ul>
+        </li>
+        <li><strong>Test in DevTools</strong>: resize from 320px to 1400px. <em>No horizontal scrollbars should appear at any width.</em></li>
+      </ol>
+
+      <div class="callout warning">
+        <strong>⚠️ This Is the Test</strong>
+        This challenge combines everything from 5 lessons: CSS properties (L4), display/position/transitions (L5), Flexbox (L6), Grid (L7), and responsive design (L8). If you can build this without looking at old lessons, your CSS foundation is <strong>solid</strong>. Use the reference sheets if you need property names: <a href="../reference/css-foundations.html">CSS Foundations</a>, <a href="../reference/flexbox-cheatsheet.html">Flexbox</a>, <a href="../reference/css-grid-cheatsheet.html">Grid</a>, <a href="../reference/responsive-design-cheatsheet.html">Responsive Design</a>.
+      </div>
+
+      <p><strong>Primary Sources:</strong> <a href="https://web.dev/articles/responsive-web-design-basics" target="_blank">web.dev: Responsive web design basics</a> is Google's definitive guide. Also: <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design" target="_blank">MDN: Responsive design</a> and <a href="https://www.youtube.com/@KevinJPowell" target="_blank">Kevin Powell's responsive design playlist</a>.</p>
+
+      <p><em>Finished the build? Type <code>/teach</code> and show me your portfolio. I'll review your responsive breakpoints, check for horizontal overflow, and verify mobile-first structure. After this, we move on to <strong>Phase 3: JavaScript</strong>.</em></p>
+
+      <div class="callout tip">
+        <strong>💬 Questions? Ask your teacher.</strong>
+        Media queries, clamp(), breakpoint strategy, viewport units — if anything feels fuzzy, ask me now. This is the last CSS lesson before JavaScript. Don't carry uncertainty into the next phase.
+      </div>
+    </main>
+
+    <footer class="navigation-footer">
+      <a href="0007-css-grid.html">← Lesson 7: CSS Grid</a>
+      <a href="0009-javascript-foundations.html">Lesson 9: JavaScript Foundations →</a>
+    </footer>
+  </div>
+</body>
+</html>

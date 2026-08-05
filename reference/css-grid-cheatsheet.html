@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Grid Cheatsheet — Quick Reference</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .ref-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    @media (max-width: 600px) {
+      .ref-grid { grid-template-columns: 1fr; }
+    }
+    .ref-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .ref-card h4 {
+      font-family: var(--font-mono);
+      color: var(--accent);
+      font-size: 0.95rem;
+      margin: 0 0 0.75rem 0;
+    }
+    .ref-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .ref-card li {
+      font-size: 0.9rem;
+      padding: 0.3rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .ref-card li:last-child { border-bottom: none; }
+    .ref-card li code {
+      font-weight: 600;
+      color: var(--text-serif);
+    }
+    .quick-copy {
+      background: var(--bg-code);
+      color: var(--text-code);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius);
+      margin: 1rem 0;
+      line-height: 1.7;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .ref-section {
+      margin-top: 2rem;
+    }
+    .decision-table td:first-child {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="lesson-phase">Reference</span>
+      <div class="lesson-meta">CSS Grid — Quick Reference</div>
+      <h1>CSS Grid Cheatsheet</h1>
+      <p>All container and item properties, the line-number system, <code>fr</code> unit, <code>repeat()</code> + <code>minmax()</code>, and copy-paste patterns for common layouts. Print this out.</p>
+    </header>
+
+    <main>
+      <!-- THE RULE -->
+      <div class="key-concept">
+        <h4>The One Rule</h4>
+        <strong>Flexbox</strong> = one dimension (row OR column). <strong>Grid</strong> = two dimensions (rows AND columns). Use Grid for page layouts and anything that needs neat rows + columns. Use Flexbox inside individual components.
+      </div>
+
+      <!-- CONTAINER PROPERTIES -->
+      <h2>Container Properties</h2>
+      <p>Set these on the element with <code>display: grid</code>.</p>
+
+      <div class="ref-grid">
+        <div class="ref-card">
+          <h4>grid-template-columns</h4>
+          <ul>
+            <li><code>1fr 1fr 1fr</code> — 3 equal columns</li>
+            <li><code>200px 1fr</code> — fixed + flexible</li>
+            <li><code>1fr 2fr 1fr</code> — weighted columns</li>
+            <li><code>repeat(4, 1fr)</code> — 4 equal columns</li>
+            <li><code>repeat(auto-fill, minmax(250px, 1fr))</code> — responsive</li>
+          </ul>
+        </div>
+
+        <div class="ref-card">
+          <h4>grid-template-rows</h4>
+          <ul>
+            <li><code>auto</code> — height from content (default)</li>
+            <li><code>100px 200px</code> — explicit row heights</li>
+            <li><code>1fr 2fr</code> — proportional rows</li>
+            <li><code>auto 1fr auto</code> — header/body/footer</li>
+            <li><code>repeat(3, 100px)</code> — 3 equal rows</li>
+          </ul>
+        </div>
+
+        <div class="ref-card">
+          <h4>gap</h4>
+          <ul>
+            <li><code>16px</code> — equal row and column gaps</li>
+            <li><code>24px 16px</code> — row-gap column-gap</li>
+            <li><code>row-gap: 24px</code> — longhand for rows</li>
+            <li><code>column-gap: 16px</code> — longhand for cols</li>
+          </ul>
+        </div>
+
+        <div class="ref-card">
+          <h4>Alignment (Container)</h4>
+          <ul>
+            <li><code>justify-items</code> — horizontal alignment of all items in cells</li>
+            <li><code>align-items</code> — vertical alignment of all items in cells</li>
+            <li><code>justify-content</code> — horizontal alignment of the grid itself</li>
+            <li><code>align-content</code> — vertical alignment of the grid itself</li>
+            <li><code>place-items: center</code> — shorthand for both item alignments</li>
+            <li>Values: <code>start</code> <code>end</code> <code>center</code> <code>stretch</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ITEM PROPERTIES -->
+      <h2>Item Properties</h2>
+      <p>Set these on individual grid items (children of the grid container).</p>
+
+      <div class="ref-grid">
+        <div class="ref-card">
+          <h4>grid-column</h4>
+          <ul>
+            <li><code>1 / 3</code> — from line 1 to line 3 (2 columns)</li>
+            <li><code>1 / -1</code> — span the entire row</li>
+            <li><code>span 2</code> — take up 2 columns from current position</li>
+            <li><code>2 / span 3</code> — start at line 2, span 3 cols</li>
+          </ul>
+        </div>
+
+        <div class="ref-card">
+          <h4>grid-row</h4>
+          <ul>
+            <li><code>1 / 3</code> — from line 1 to line 3 (2 rows)</li>
+            <li><code>span 2</code> — take up 2 rows</li>
+            <li><code>1 / -1</code> — span all explicit rows</li>
+          </ul>
+        </div>
+
+        <div class="ref-card">
+          <h4>Alignment (Item)</h4>
+          <ul>
+            <li><code>justify-self</code> — override horizontal alignment for this item</li>
+            <li><code>align-self</code> — override vertical alignment for this item</li>
+            <li><code>place-self: center</code> — center this item in its cell</li>
+          </ul>
+        </div>
+
+        <div class="ref-card">
+          <h4>Grid Line Numbers</h4>
+          <ul>
+            <li>Lines start at <code>1</code>, not 0</li>
+            <li>3 columns → 4 column lines (1, 2, 3, 4)</li>
+            <li><code>-1</code> = last line, <code>-2</code> = second to last</li>
+            <li>Lines are <em>between</em> tracks (like fence posts)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- KEY FUNCTIONS -->
+      <h2>Key Functions</h2>
+
+      <div class="ref-grid">
+        <div class="ref-card">
+          <h4>repeat(count, size)</h4>
+          <ul>
+            <li><code>repeat(3, 1fr)</code> = <code>1fr 1fr 1fr</code></li>
+            <li><code>repeat(auto-fill, ...)</code> — as many as fit</li>
+            <li><code>repeat(auto-fit, ...)</code> — as many as fit, collapse empties</li>
+          </ul>
+        </div>
+
+        <div class="ref-card">
+          <h4>minmax(min, max)</h4>
+          <ul>
+            <li><code>minmax(200px, 1fr)</code> — at least 200px, can grow</li>
+            <li><code>minmax(0, 1fr)</code> — can shrink to 0</li>
+            <li>Usually combined with <code>repeat(auto-fill, ...)</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- COPY-PASTE PATTERNS -->
+      <h2>Copy-Paste Patterns</h2>
+
+      <h3>1. Responsive Card Grid</h3>
+      <div class="quick-copy">.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}</div>
+
+      <h3>2. Holy Grail Layout</h3>
+      <div class="quick-copy">.page {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+.header { grid-column: 1 / -1; }
+.footer { grid-column: 1 / -1; }</div>
+
+      <h3>3. Dashboard with Spanning Widgets</h3>
+      <div class="quick-copy">.dashboard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.widget-wide { grid-column: span 2; }
+.widget-tall { grid-row: span 2; }
+.widget-full { grid-column: 1 / -1; }</div>
+
+      <h3>4. Centered Content (simplest centering in CSS)</h3>
+      <div class="quick-copy">.center-me {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+}</div>
+
+      <h3>5. Fixed Sidebar + Fluid Content</h3>
+      <div class="quick-copy">.layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+}</div>
+
+      <!-- DECISION TABLE -->
+      <h2>Grid vs Flexbox Decision Table</h2>
+      <table class="decision-table">
+        <thead>
+          <tr><th>Scenario</th><th>Use</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Navigation bar</td><td>Flexbox</td></tr>
+          <tr><td>Page layout (header/sidebar/main/footer)</td><td>Grid</td></tr>
+          <tr><td>Card grid / gallery</td><td>Grid</td></tr>
+          <tr><td>Button group in a row</td><td>Flexbox</td></tr>
+          <tr><td>Dashboard with spanning widgets</td><td>Grid</td></tr>
+          <tr><td>Centering a single thing</td><td>Either</td></tr>
+          <tr><td>Components inside a grid cell</td><td>Flexbox</td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top: 2rem;"><strong>Canonical references:</strong>
+        <a href="https://css-tricks.com/snippets/css/complete-guide-grid/" target="_blank">CSS-Tricks: A Complete Guide to CSS Grid</a> •
+        <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" target="_blank">MDN: CSS Grid Layout</a>
+      </p>
+    </main>
+
+    <footer class="navigation-footer">
+      <a href="css-foundations.html">← CSS Foundations Reference</a>
+      <a href="../lessons/0007-css-grid.html">Back to Lesson 7 →</a>
+    </footer>
+  </div>
+</body>
+</html>

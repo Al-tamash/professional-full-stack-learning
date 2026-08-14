@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 11: Conditionals &amp; Logic — Making Decisions in Code</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/quiz.js" defer></script>
+  <script src="../assets/fill-blank.js" defer></script>
+  <script src="../assets/js-playground.js" defer></script>
+  <style>
+    .diagram {
+      margin: 1.75rem 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      overflow-x: auto;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+    .diagram svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+    .diagram-caption {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+      font-style: italic;
+    }
+    .dg-label { font-family: var(--font-mono); font-size: 12px; fill: var(--text-main); }
+    .dg-sub { font-family: var(--font-sans); font-size: 10px; fill: var(--text-muted); }
+    .dg-title { font-family: var(--font-sans); font-size: 11px; font-weight: 700; fill: var(--text-serif); }
+    .dg-box { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+    .dg-box-muted { fill: var(--bg-page); stroke: var(--border-focus); stroke-width: 1.5; }
+    .dg-box-success { fill: var(--success-soft); stroke: var(--success); stroke-width: 1.5; }
+    .dg-box-warning { fill: var(--warning-soft); stroke: var(--warning); stroke-width: 1.5; }
+    .dg-arrow { stroke: var(--text-muted); stroke-width: 1.8; fill: none; }
+    .dg-arrow-head { fill: var(--text-muted); }
+    .dg-diamond { fill: #fef3c7; stroke: #d97706; stroke-width: 1.5; }
+
+    .under-the-hood {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+      color: var(--text-main);
+    }
+    .under-the-hood h4 {
+      margin-top: 0;
+      color: var(--accent);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .under-the-hood p, .under-the-hood li, .under-the-hood ol, .under-the-hood ul {
+      color: var(--text-main);
+    }
+    
+    .truthy-falsy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .falsy-card {
+      background: var(--error-soft);
+      border: 1px solid var(--error);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      color: var(--text-main);
+    }
+    .falsy-card h4 { color: var(--error); margin-top: 0; }
+    .falsy-card p, .falsy-card li { color: var(--text-main); }
+
+    .truthy-card {
+      background: var(--success-soft);
+      border: 1px solid var(--success);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      color: var(--text-main);
+    }
+    .truthy-card h4 { color: var(--success); margin-top: 0; }
+    .truthy-card p, .truthy-card li { color: var(--text-main); }
+
+    .demo-calculator {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      color: var(--text-main);
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      color: var(--text-serif);
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: inherit;
+    }
+    .btn-calc {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .calc-result {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 6px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+  <header class="lesson-header">
+    <div class="container">
+      <div class="lesson-badge">Phase 3: JavaScript • Lesson 11</div>
+      <h1>Conditionals &amp; Control Flow — Teaching Code to Make Decisions</h1>
+      <p class="lesson-subtitle">Learn how computers evaluate conditions, compare values, branch execution paths, and implement real-world business logic like pros.</p>
+      <nav class="lesson-nav">
+        <a href="0010-functions-and-events.html">← Lesson 10: Functions &amp; Events</a>
+        <a href="../index.html">Course Index</a>
+        <a href="../reference/conditionals-and-logic.html">Reference Sheet →</a>
+        <a href="0012-arrays-and-objects.html">Lesson 12: Arrays &amp; Objects →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SECTION 1: LEARNING OBJECTIVE -->
+    <section class="lesson-section">
+      <h2>1. Learning Objective</h2>
+      <p>Until now, your JavaScript code has executed strictly from top to bottom, running every single line in order. Real software doesn't work like that! Real software makes <strong>decisions</strong> based on data.</p>
+      <p>In this lesson, you will learn how to control the flow of execution using <strong>conditionals</strong> and <strong>logic</strong>:</p>
+      <ul>
+        <li>Understand <strong>Control Flow</strong> and how JavaScript decides which code runs and which code gets skipped.</li>
+        <li>Master <strong>Comparison Operators</strong> (<code>===</code>, <code>!==</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>) and understand why loose equality (<code>==</code>) is dangerous.</li>
+        <li>Use <code>if</code>, <code>else if</code>, and <code>else</code> blocks to branch execution.</li>
+        <li>Master the exact list of 8 <strong>Falsy values</strong> in JavaScript and understand <strong>Truthy</strong> evaluation.</li>
+        <li>Combine conditions with <strong>Logical Operators</strong> (<code>&amp;&amp;</code>, <code>||</code>, <code>!</code>) and leverage <strong>Short-Circuit Evaluation</strong>.</li>
+        <li>Use the <strong>Nullish Coalescing Operator (<code>??</code>)</strong> vs the OR operator (<code>||</code>) for safe default values.</li>
+        <li>Write concise inline decisions using the <strong>Ternary Operator (<code>? :</code>)</strong>.</li>
+        <li>Handle multi-case branching using <code>switch</code> statements and know when to use them over <code>if/else</code>.</li>
+      </ul>
+      
+      <div class="real-world-callout">
+        <h4>💡 Why this matters in real-world development</h4>
+        <p>Every dynamic web application is built on conditionals:</p>
+        <ul>
+          <li><strong>Auth Guards:</strong> <code>if (!user.isLoggedIn) { redirectToLogin(); }</code></li>
+          <li><strong>E-Commerce Checkout:</strong> <code>if (cartTotal &gt; 50) { applyFreeShipping(); }</code></li>
+          <li><strong>UI Rendering in React:</strong> <code>{isLoading ? &lt;Spinner /&gt; : &lt;ProductList /&gt;}</code></li>
+          <li><strong>Form Validation:</strong> <code>if (email.includes("@")) { submitForm(); } else { showError(); }</code></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PREREQUISITES -->
+    <section class="lesson-section">
+      <h2>2. Prerequisites Revision</h2>
+      <p>Before diving in, let's quickly review the core concepts from previous lessons that conditionals build upon:</p>
+      <table class="concept-table">
+        <thead>
+          <tr>
+            <th>Concept</th>
+            <th>What It Means</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Variables</strong></td>
+            <td>Containers that store values in memory.</td>
+            <td><code>const userAge = 20;</code></td>
+          </tr>
+          <tr>
+            <td><strong>Boolean Type</strong></td>
+            <td>A primitive data type with only two values: <code>true</code> or <code>false</code>.</td>
+            <td><code>const isOver18 = true;</code></td>
+          </tr>
+          <tr>
+            <td><strong>Functions</strong></td>
+            <td>Reusable blocks of code that take inputs and return outputs.</td>
+            <td><code>function checkAge(age) { ... }</code></td>
+          </tr>
+          <tr>
+            <td><strong>Events</strong></td>
+            <td>User interactions like clicks or input changes that trigger code.</td>
+            <td><code>button.addEventListener("click", handleClick);</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION 3: CONCEPT EXPLANATION -->
+    <section class="lesson-section">
+      <h2>3. Concept Explanation (From Scratch)</h2>
+
+      <h3>What is "Control Flow"?</h3>
+      <p>By default, JavaScript reads and executes your script line by line from top to bottom. This sequential execution is called <strong>default control flow</strong>. <strong>Conditionals</strong> are special structures that interrupt this straight-line path, allowing your program to take different branches based on whether a condition is <code>true</code> or <code>false</code>.</p>
+
+      <h3>1. Comparison Operators</h3>
+      <p>Before making a decision, JavaScript needs to compare values. A comparison expression always evaluates to a Boolean: <code>true</code> or <code>false</code>.</p>
+      
+      <table class="concept-table">
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Name</th>
+            <th>Example</th>
+            <th>Result</th>
+            <th>Why / Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>===</code></td>
+            <td>Strict Equality</td>
+            <td><code>5 === 5</code><br><code>5 === "5"</code></td>
+            <td><code>true</code><br><code>false</code></td>
+            <td>Checks both <strong>value AND data type</strong>. Always use this!</td>
+          </tr>
+          <tr>
+            <td><code>!==</code></td>
+            <td>Strict Inequality</td>
+            <td><code>10 !== 5</code><br><code>5 !== "5"</code></td>
+            <td><code>true</code><br><code>true</code></td>
+            <td>Returns true if value OR data type is different.</td>
+          </tr>
+          <tr>
+            <td><code>&gt;</code></td>
+            <td>Greater Than</td>
+            <td><code>10 &gt; 5</code></td>
+            <td><code>true</code></td>
+            <td>Is left value strictly larger than right value?</td>
+          </tr>
+          <tr>
+            <td><code>&lt;</code></td>
+            <td>Less Than</td>
+            <td><code>3 &lt; 8</code></td>
+            <td><code>true</code></td>
+            <td>Is left value strictly smaller than right value?</td>
+          </tr>
+          <tr>
+            <td><code>&gt;=</code></td>
+            <td>Greater Than or Equal</td>
+            <td><code>18 &gt;= 18</code></td>
+            <td><code>true</code></td>
+            <td>Is left value larger than or equal to right value?</td>
+          </tr>
+          <tr>
+            <td><code>&lt;=</code></td>
+            <td>Less Than or Equal</td>
+            <td><code>5 &lt;= 10</code></td>
+            <td><code>true</code></td>
+            <td>Is left value smaller than or equal to right value?</td>
+          </tr>
+          <tr style="background: #fff1f2;">
+            <td><code>==</code></td>
+            <td>Loose Equality ⚠️</td>
+            <td><code>5 == "5"</code></td>
+            <td><code>true</code></td>
+            <td><strong>DANGER!</strong> Converts types automatically before comparing. Avoid in production!</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>2. The <code>if</code>, <code>else if</code>, and <code>else</code> Decision Ladder</h3>
+      <p>The basic structure for decision-making in JavaScript:</p>
+      <pre><code>if (condition) {
+  // Runs if condition is true
+} else if (anotherCondition) {
+  // Runs if first condition was false AND anotherCondition is true
+} else {
+  // Runs if all previous conditions were false
+}</code></pre>
+
+      <h3>3. Truthy and Falsy Values</h3>
+      <p>In JavaScript, every single value has an inherent boolean equivalent when converted to a boolean (a process called <strong>coercion</strong>).</p>
+      
+      <div class="truthy-falsy-grid">
+        <div class="falsy-card">
+          <h4>❌ The EXACT 8 Falsy Values in JavaScript</h4>
+          <p>Only these 8 values evaluate to <code>false</code> in a boolean context:</p>
+          <ol>
+            <td><code>false</code> (the boolean false)</td>
+            <td><code>0</code> (number zero)</td>
+            <td><code>-0</code> (negative zero)</td>
+            <td><code>0n</code> (BigInt zero)</td>
+            <td><code>""</code> (empty string)</td>
+            <td><code>null</code> (absence of value)</td>
+            <td><code>undefined</code> (unassigned)</td>
+            <td><code>NaN</code> (Not-a-Number)</td>
+          </ol>
+        </div>
+        <div class="truthy-card">
+          <h4>✅ Truthy Values</h4>
+          <p><strong>EVERYTHING ELSE</strong> in JavaScript is Truthy! This includes:</p>
+          <ul>
+            <td>All non-zero numbers (<code>42</code>, <code>-1</code>, <code>3.14</code>)</td>
+            <td>Non-empty strings (<code>"hello"</code>, <code>"0"</code>, <code>"false"</code>)</td>
+            <td>Empty arrays <code>[]</code> (Yes! An empty array is truthy!)</td>
+            <td>Empty objects <code>{}</code> (Yes! An empty object is truthy!)</td>
+            <td>Functions <code>function() {}</code></td>
+          </ul>
+        </div>
+      </div>
+
+      <h3>4. Logical Operators: <code>&amp;&amp;</code>, <code>||</code>, <code>!</code></h3>
+      <p>Logical operators let you combine multiple conditions together:</p>
+      <ul>
+        <li><strong><code>&amp;&amp;</code> (AND):</strong> Returns <code>true</code> ONLY if ALL conditions are true.</li>
+        <li><strong><code>||</code> (OR):</strong> Returns <code>true</code> if AT LEAST ONE condition is true.</li>
+        <li><strong><code>!</code> (NOT):</strong> Flips boolean value. <code>!true</code> becomes <code>false</code>. Double bang <code>!!val</code> converts any value to its actual boolean representation!</li>
+      </ul>
+
+      <h3>5. Short-Circuit Evaluation</h3>
+      <p>JavaScript evaluates logical expressions from left to right and stops as soon as the outcome is guaranteed:</p>
+      <ul>
+        <li>In <code>A &amp;&amp; B</code>: If <code>A</code> is falsy, JS stops immediately and returns <code>A</code>. It never evaluates <code>B</code>!</li>
+        <li>In <code>A || B</code>: If <code>A</code> is truthy, JS stops immediately and returns <code>A</code>. It never evaluates <code>B</code>!</li>
+      </ul>
+
+      <h3>6. Nullish Coalescing Operator (<code>??</code>)</h3>
+      <p>Introduced in ES2020, <code>??</code> returns the right side ONLY if the left side is <code>null</code> or <code>undefined</code>. Unlike <code>||</code>, it does NOT treat <code>0</code> or <code>""</code> as missing!</p>
+      <pre><code>const userScore = 0;
+
+// Problem with OR (||): treats 0 as falsy and overwrites valid score 0!
+const score1 = userScore || 10; // score1 is 10 (Wrong!)
+
+// Solution with Nullish Coalescing (??): keeps 0!
+const score2 = userScore ?? 10; // score2 is 0 (Correct!)</code></pre>
+
+      <h3>7. Ternary Operator (<code>? :</code>)</h3>
+      <p>A shorthand inline replacement for a simple <code>if/else</code> block that returns a value:</p>
+      <pre><code>// Syntax: condition ? valueIfTrue : valueIfFalse
+const status = age &gt;= 18 ? "Adult" : "Minor";</code></pre>
+
+      <h3>8. The <code>switch</code> Statement</h3>
+      <p>When you have a single variable that could match many exact discrete values (e.g. user role, order status, days of the week), <code>switch</code> provides clean syntax:</p>
+      <pre><code>switch (orderStatus) {
+  case "pending":
+    console.log("Order placed.");
+    break;
+  case "shipped":
+    console.log("Order on the way.");
+    break;
+  case "delivered":
+    console.log("Order complete.");
+    break;
+  default:
+    console.log("Unknown status.");
+}</code></pre>
+    </section>
+
+    <!-- SECTION 4: MENTAL MODEL -->
+    <section class="lesson-section">
+      <h2>4. Mental Model &amp; Analogies</h2>
+      <div class="under-the-hood">
+        <h4>🎢 Real-World Analogy: Theme Park Security Gate</h4>
+        <p>Imagine you are entering a high-speed roller coaster ride at a theme park:</p>
+        <ul>
+          <li><strong>Comparison (<code>height &gt;= 140</code>):</strong> The security height stick measure. You are either tall enough (<code>true</code>) or not (<code>false</code>).</li>
+          <li><strong>Logical AND (<code>height &gt;= 140 &amp;&amp; hasTicket</code>):</strong> You MUST be tall enough AND have a valid ticket. If you fail height, the guard doesn't even bother checking your ticket (Short-Circuit evaluation!).</li>
+          <li><strong>Logical OR (<code>isVIP || hasFastPass</code>):</strong> You get priority entry if you are either a VIP guest OR holding a fast pass. If you show a VIP card, the guard stops checking fast pass immediately!</li>
+          <li><strong>Switch Statement:</strong> A multi-lane ticket gate (Lane 1: Standard, Lane 2: VIP, Lane 3: Staff). Depending on your ticket type, you walk directly into your assigned lane.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FLOWCHARTS & DIAGRAMS -->
+    <section class="lesson-section">
+      <h2>5. Visual Flowcharts &amp; Tables</h2>
+
+      <div class="diagram">
+        <svg viewBox="0 0 700 320" width="100%" height="auto">
+          <!-- Flowchart Start -->
+          <rect x="250" y="20" width="200" height="40" rx="20" class="dg-box"></rect>
+          <text x="350" y="45" text-anchor="middle" class="dg-label">Start: Evaluate if (age >= 18)</text>
+
+          <!-- Arrow Down to Diamond -->
+          <line x1="350" y1="60" x2="350" y2="100" class="dg-arrow" marker-end="url(#arrow)"></line>
+
+          <!-- Diamond Decision -->
+          <polygon points="350,100 450,140 350,180 250,140" class="dg-diamond"></polygon>
+          <text x="350" y="144" text-anchor="middle" class="dg-title">Is age >= 18?</text>
+
+          <!-- Left Arrow (NO) -->
+          <line x1="250" y1="140" x2="140" y2="140" class="dg-arrow"></line>
+          <line x1="140" y1="140" x2="140" y2="220" class="dg-arrow"></line>
+          <text x="190" y="130" text-anchor="middle" class="dg-sub" fill="#e11d48">FALSE (Minor)</text>
+
+          <!-- Right Arrow (YES) -->
+          <line x1="450" y1="140" x2="560" y2="140" class="dg-arrow"></line>
+          <line x1="560" y1="140" x2="560" y2="220" class="dg-arrow"></line>
+          <text x="510" y="130" text-anchor="middle" class="dg-sub" fill="#16a34a">TRUE (Adult)</text>
+
+          <!-- Left Outcome Box -->
+          <rect x="50" y="220" width="180" height="50" rx="8" class="dg-box-warning"></rect>
+          <text x="140" y="250" text-anchor="middle" class="dg-label">Show "Access Denied"</text>
+
+          <!-- Right Outcome Box -->
+          <rect x="470" y="220" width="180" height="50" rx="8" class="dg-box-success"></rect>
+          <text x="560" y="250" text-anchor="middle" class="dg-label">Show "Welcome In!"</text>
+        </svg>
+        <div class="diagram-caption">Figure 1: Visual execution flow of an <code>if / else</code> decision branch in JavaScript memory.</div>
+      </div>
+
+      <h3>Comparison: Loose Equality (<code>==</code>) vs Strict Equality (<code>===</code>)</h3>
+      <table class="concept-table">
+        <thead>
+          <tr>
+            <th>Expression</th>
+            <th>Loose Equality <code>==</code></th>
+            <th>Strict Equality <code>===</code></th>
+            <th>Why the difference occurs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>5 == "5"</code></td>
+            <td><strong style="color:#16a34a;">true</strong></td>
+            <td><strong style="color:#e11d48;">false</strong></td>
+            <td><code>==</code> coerces string <code>"5"</code> to number <code>5</code>. <code>===</code> sees Number vs String.</td>
+          </tr>
+          <tr>
+            <td><code>0 == false</code></td>
+            <td><strong style="color:#16a34a;">true</strong></td>
+            <td><strong style="color:#e11d48;">false</strong></td>
+            <td><code>==</code> coerces boolean <code>false</code> to number <code>0</code>.</td>
+          </tr>
+          <tr>
+            <td><code>"" == false</code></td>
+            <td><strong style="color:#16a34a;">true</strong></td>
+            <td><strong style="color:#e11d48;">false</strong></td>
+            <td><code>==</code> coerces empty string to number <code>0</code> and <code>false</code> to <code>0</code>.</td>
+          </tr>
+          <tr>
+            <td><code>null == undefined</code></td>
+            <td><strong style="color:#16a34a;">true</strong></td>
+            <td><strong style="color:#e11d48;">false</strong></td>
+            <td>Spec rule ECMA-262 7.2.14: <code>null</code> and <code>undefined</code> loosely equal only each other.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION 6: STEP-BY-STEP EXAMPLES -->
+    <section class="lesson-section">
+      <h2>6. Code Examples: Basic to Industry Level</h2>
+
+      <h3>Example 1: Basic <code>if / else if / else</code></h3>
+      <pre><code>function calculateDiscount(cartTotal) {
+  // Line 1: Check if total qualifies for top-tier 20% discount
+  if (cartTotal &gt;= 100) {
+    return cartTotal * 0.20;
+  } 
+  // Line 2: Check if total qualifies for mid-tier 10% discount
+  else if (cartTotal &gt;= 50) {
+    return cartTotal * 0.10;
+  } 
+  // Line 3: Fallback for purchases below $50
+  else {
+    return 0;
+  }
+}
+
+console.log(calculateDiscount(120)); // Output: 24 (20%)
+console.log(calculateDiscount(75));  // Output: 7.5 (10%)
+console.log(calculateDiscount(30));  // Output: 0</code></pre>
+
+      <h3>Example 2: Modern Early Return Pattern (Guard Clauses)</h3>
+      <p>Instead of deeply nested <code>if/else</code> blocks, professional software engineers write clean <strong>Guard Clauses</strong>:</p>
+      <pre><code>function processUserPayment(user, amount) {
+  // Guard Clause 1: Validate input existence
+  if (!user) {
+    return { success: false, reason: "No user provided" };
+  }
+
+  // Guard Clause 2: Check active status
+  if (!user.isActive) {
+    return { success: false, reason: "Account inactive" };
+  }
+
+  // Guard Clause 3: Verify funds
+  if (user.balance &lt; amount) {
+    return { success: false, reason: "Insufficient balance" };
+  }
+
+  // Main Happy Path (un-nested!)
+  user.balance -= amount;
+  return { success: true, newBalance: user.balance };
+}</code></pre>
+    </section>
+
+    <!-- SECTION 7: VISUAL EXECUTION -->
+    <section class="lesson-section">
+      <h2>7. Visual Execution &amp; JS Engine Mechanics</h2>
+      <div class="under-the-hood">
+        <h4>⚙️ What Happens Inside the V8 Engine During <code>if (a &amp;&amp; b)</code></h4>
+        <ol>
+          <li><strong>Step 1 (Parse Expression):</strong> The engine creates an Execution Context and evaluates identifier <code>a</code> in the current Environment Record (Scope).</li>
+          <li><strong>Step 2 (ToBoolean Abstract Operation):</strong> V8 invokes ECMAScript internal spec operation <code>ToBoolean(a)</code>.</li>
+          <li><strong>Step 3 (Short-Circuit Check):</strong>
+            <ul>
+              <li>If <code>ToBoolean(a)</code> returns <code>false</code>, V8 halts evaluation of the line immediately! <code>b</code> is never read or executed. The expression returns <code>a</code>.</li>
+              <li>If <code>ToBoolean(a)</code> returns <code>true</code>, V8 evaluates identifier <code>b</code> and returns <code>b</code>.</li>
+            </ul>
+          </li>
+          <li><strong>Step 4 (Branch Jump):</strong> The Bytecode Compiler issues a conditional jump instruction (<code>JumpIfFalse</code>) to skip the <code>if</code> block body if the result was falsy.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SECTION 8: COMMON MISTAKES -->
+    <section class="lesson-section">
+      <h2>8. Common Mistakes &amp; How to Fix Them</h2>
+
+      <div class="falsy-card" style="margin-bottom:1rem;">
+        <h4>❌ Mistake 1: Accidental Assignment in Condition (<code>=</code> instead of <code>===</code>)</h4>
+        <pre><code>// WRONG: Assigns 5 to x, which evaluates to 5 (truthy!), so block ALWAYS runs!
+let x = 0;
+if (x = 5) {
+  console.log("x is 5!"); // Always executes!
+}
+
+// CORRECT: Use strict equality comparison
+if (x === 5) {
+  console.log("x is 5!");
+}</code></pre>
+      </div>
+
+      <div class="falsy-card" style="margin-bottom:1rem;">
+        <h4>❌ Mistake 2: Using <code>||</code> for Defaults when Zero or Empty String is Valid</h4>
+        <pre><code>// WRONG: If user set custom padding to 0, 0 is falsy, so it resets to 20!
+const userPadding = 0;
+const padding = userPadding || 20; // padding becomes 20!
+
+// CORRECT: Use Nullish Coalescing (??) which respects 0 and ""
+const safePadding = userPadding ?? 20; // safePadding is 0!</code></pre>
+      </div>
+
+      <div class="falsy-card">
+        <h4>❌ Mistake 3: Forgetting <code>break</code> in Switch Statements (Fall-Through Bug)</h4>
+        <pre><code>// WRONG: Missing break causes execution to fall through to next case!
+switch (role) {
+  case "admin":
+    enableAdminTools();
+    // Missing break!
+  case "user":
+    enableUserTools(); // Admin gets this too accidentally!
+    break;
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- SECTION 9: INTERVIEW PERSPECTIVE -->
+    <section class="lesson-section">
+      <h2>9. Interview Perspective &amp; Tricky Questions</h2>
+      <div class="under-the-hood">
+        <h4>🔥 Top Interview Questions &amp; Coding Traps</h4>
+
+        <p><strong>Q1: What does <code>[] == ![]</code> evaluate to and WHY?</strong></p>
+        <p><strong>Answer:</strong> It evaluates to <code>true</code>! Here is the step-by-step ECMAScript coercion sequence:</p>
+        <ol>
+          <li><code>![]</code> is evaluated first. <code>[]</code> is an object, which is truthy. So <code>![]</code> becomes <code>false</code>.</li>
+          <li>Expression is now <code>[] == false</code>.</li>
+          <li>Spec rule: Comparing Object to Boolean coerces boolean to number. <code>false</code> becomes <code>0</code>. Expression: <code>[] == 0</code>.</li>
+          <li>Spec rule: Comparing Object to Number invokes <code>ToPrimitive([])</code>, which yields empty string <code>""</code>. Expression: <code>"" == 0</code>.</li>
+          <li>Spec rule: Comparing String to Number coerces <code>""</code> to number <code>0</code>. Expression: <code>0 == 0</code>.</li>
+          <li>Result: <code>true</code>! (This is why strict <code>===</code> is mandatory in modern software engineering).</li>
+        </ol>
+
+        <p><strong>Q2: What is the difference between <code>||</code> and <code>??</code>?</strong></p>
+        <p><strong>Answer:</strong> <code>||</code> checks for <em>falsy</em> values (8 values including <code>0</code>, <code>""</code>, <code>false</code>). <code>??</code> checks strictly for <em>nullish</em> values (only <code>null</code> and <code>undefined</code>).</p>
+      </div>
+    </section>
+
+    <!-- SECTION 10: BEST PRACTICES -->
+    <section class="lesson-section">
+      <h2>10. Industry Best Practices</h2>
+      <ul>
+        <li><strong>Rule 1: Always use <code>===</code> and <code>!==</code>.</strong> Never use loose <code>==</code> unless explicitly checking for both <code>null</code> and <code>undefined</code> via <code>val == null</code>.</li>
+        <li><strong>Rule 2: Prefer Guard Clauses over Nested <code>if/else</code>.</strong> Keep code flat and easy to read.</li>
+        <li><strong>Rule 3: Use <code>??</code> for Default Fallbacks.</strong> Protect user options where <code>0</code> or <code>""</code> are valid choices.</li>
+        <li><strong>Rule 4: Keep Boolean expressions readable.</strong> Extract complex conditions into well-named boolean variables:
+          <pre><code>// Hard to read:
+if (user.age &gt;= 18 &amp;&amp; user.hasActiveSubscription &amp;&amp; !user.isBanned) { ... }
+
+// Clean & Self-Documenting:
+const canAccessPremiumContent = user.age &gt;= 18 &amp;&amp; user.hasActiveSubscription &amp;&amp; !user.isBanned;
+if (canAccessPremiumContent) { ... }</code></pre>
+        </li>
+      </ul>
+    </section>
+
+    <!-- SECTION 11: REAL-WORLD USE CASES -->
+    <section class="lesson-section">
+      <h2>11. Real-World Use Cases in Modern Stacks</h2>
+
+      <h3>1. React &amp; Next.js Conditional Rendering</h3>
+      <pre><code>// In React JSX: Short-circuiting with &&
+function DashboardHeader({ user }) {
+  return (
+    &lt;header&gt;
+      &lt;h1&gt;Welcome back, {user.name}&lt;/h1&gt;
+      {/* Renders badge ONLY if user is admin */}
+      {user.isAdmin &amp;&amp; &lt;span className="admin-badge"&gt;Admin&lt;/span&gt;}
+      
+      {/* Ternary for state-based UI */}
+      {user.isPro ? &lt;ProFeatures /&gt; : &lt;UpgradeBanner /&gt;}
+    &lt;/header&gt;
+  );
+}</code></pre>
+
+      <h3>2. Node.js &amp; Express Authentication Middleware</h3>
+      <pre><code>// Express API route auth guard
+function requireAuth(req, res, next) {
+  const authHeader = req.headers.authorization;
+
+  // Guard Clause: missing token
+  if (!authHeader) {
+    return res.status(401).json({ error: "Access denied. No token provided." });
+  }
+
+  // Guard Clause: invalid token syntax
+  if (!authHeader.startsWith("Bearer ")) {
+    return res.status(400).json({ error: "Invalid token format." });
+  }
+
+  next(); // Token OK -> proceed to controller
+}</code></pre>
+    </section>
+
+    <!-- INTERACTIVE PLAYGROUND -->
+    <section class="lesson-section">
+      <h2>Interactive JS Playground: Test Conditionals Live</h2>
+      <div id="js-playground-conditionals"></div>
+      <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          if (window.JSPlayground) {
+            new JSPlayground("#js-playground-conditionals", {
+              initialCode: `// Try modifying these values and hit Run!
+const userAge = 20;
+const hasTicket = true;
+const isVIP = false;
+
+// 1. Guard Clause check
+if (userAge < 18) {
+  console.log("Access Denied: Must be 18+");
+} else if (hasTicket || isVIP) {
+  console.log("Welcome to the event! VIP or Ticket verified.");
+} else {
+  console.log("Access Denied: Please purchase a ticket.");
+}
+
+// 2. Testing Nullish Coalescing vs OR
+const userScore = 0;
+console.log("Using OR || :", userScore || 100);
+console.log("Using Nullish ?? :", userScore ?? 100);`
+            });
+          }
+        });
+      </script>
+    </section>
+
+    <!-- SECTION 12: PRACTICE QUESTIONS -->
+    <section class="lesson-section">
+      <h2>12. Practice Questions &amp; Exercises</h2>
+      <p>Test your knowledge with these 10 practice questions (Answers at the end of the session!):</p>
+      <ol>
+        <li>What is the boolean evaluation of <code>Boolean("0")</code>?</li>
+        <li>What does <code>5 &gt; 3 &amp;&amp; 2 &lt; 1</code> evaluate to?</li>
+        <li>What is the difference between <code>5 == "5"</code> and <code>5 === "5"</code>?</li>
+        <li>What are the 8 falsy values in JavaScript?</li>
+        <li>What will <code>const x = null ?? "default";</code> store in <code>x</code>?</li>
+        <li>What will <code>const y = "" || "fallback";</code> store in <code>y</code>?</li>
+        <li>Convert this <code>if/else</code> statement into a ternary expression: <br><code>let msg; if (score &gt;= 50) msg = "Pass"; else msg = "Fail";</code></li>
+        <li>Why does <code>if ([]) console.log("Hi");</code> print "Hi"?</li>
+        <li>What happens if you omit the <code>break</code> statement inside a <code>switch</code> case?</li>
+        <li>What does <code>!true</code> evaluate to? What about <code>!!100</code>?</li>
+      </ol>
+    </section>
+
+    <!-- SECTION 13: MINI PROJECT -->
+    <section class="lesson-section">
+      <h2>13. Mini Project: Interactive E-Commerce Discount &amp; Eligibility Calculator</h2>
+      <p>Use the live interactive tool below to test how real-world nested decision rules calculate customer totals:</p>
+
+      <div class="demo-calculator">
+        <h3>🛍️ Smart Discount Engine</h3>
+        <div class="form-group">
+          <label for="calc-cart">Cart Subtotal ($):</label>
+          <input type="number" id="calc-cart" value="80" min="0">
+        </div>
+        <div class="form-group">
+          <label for="calc-age">Customer Age:</label>
+          <input type="number" id="calc-age" value="22" min="1">
+        </div>
+        <div class="form-group">
+          <label for="calc-membership">Membership Level:</label>
+          <select id="calc-membership">
+            <option value="none">Standard Member</option>
+            <option value="silver">Silver Tier (5% extra)</option>
+            <option value="gold">Gold VIP Tier (15% extra)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="calc-promo">Promo Code:</label>
+          <input type="text" id="calc-promo" placeholder="Try SAVE20 or FREESHIP">
+        </div>
+        <button class="btn-calc" id="btn-run-calc">Calculate Final Price</button>
+
+        <div class="calc-result" id="calc-output">
+          Click button above to evaluate business logic rules...
+        </div>
+      </div>
+
+      <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          const btn = document.getElementById("btn-run-calc");
+          btn.addEventListener("click", () => {
+            const cart = Number(document.getElementById("calc-cart").value) || 0;
+            const age = Number(document.getElementById("calc-age").value) || 0;
+            const membership = document.getElementById("calc-membership").value;
+            const promo = document.getElementById("calc-promo").value.trim().toUpperCase();
+            const output = document.getElementById("calc-output");
+
+            // Guard clause: Age restriction
+            if (age < 18) {
+              output.innerHTML = `<span style="color:#e11d48">❌ Error: Customer must be 18 or older to make a purchase.</span>`;
+              return;
+            }
+
+            let discountPercent = 0;
+            let freeShipping = false;
+
+            // Tier 1: Cart total discount
+            if (cart >= 100) {
+              discountPercent += 10;
+            }
+
+            // Tier 2: Membership discount (Switch)
+            switch (membership) {
+              case "silver":
+                discountPercent += 5;
+                break;
+              case "gold":
+                discountPercent += 15;
+                freeShipping = true;
+                break;
+            }
+
+            // Tier 3: Promo code check
+            if (promo === "SAVE20") {
+              discountPercent += 20;
+            } else if (promo === "FREESHIP") {
+              freeShipping = true;
+            }
+
+            const discountAmount = (cart * discountPercent) / 100;
+            const finalPrice = cart - discountAmount;
+
+            output.innerHTML = `
+              <strong>✅ Order Evaluation Summary:</strong><br>
+              • Original Price: $${cart.toFixed(2)}<br>
+              • Applied Discount: ${discountPercent}% (-$${discountAmount.toFixed(2)})<br>
+              • Shipping Fee: ${freeShipping ? '<span style="color:#16a34a">FREE</span>' : '$5.99'}<br>
+              ------------------------------------<br>
+              <strong>🛒 Final Charge: $${(finalPrice + (freeShipping ? 0 : 5.99)).toFixed(2)}</strong>
+            `;
+          });
+        });
+      </script>
+    </section>
+
+    <!-- INTERACTIVE QUIZ & FILL-BLANK -->
+    <section class="lesson-section">
+      <h2>Interactive Self-Assessment</h2>
+      
+      <h3>Concept Quiz</h3>
+      <div id="lesson-quiz"></div>
+      <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          if (window.QuizWidget) {
+            new QuizWidget("#lesson-quiz", [
+              {
+                question: "Which of the following is NOT one of the 8 falsy values in JavaScript?",
+                options: ["0", "\"\"", "[]", "undefined"],
+                correct: 2,
+                explanation: "An empty array [] is an Object, and ALL objects in JavaScript are Truthy!"
+              },
+              {
+                question: "What is the result of '5' === 5?",
+                options: ["true", "false", "undefined", "NaN"],
+                correct: 1,
+                explanation: "Strict equality === checks both value AND data type. String '5' is not equal to Number 5."
+              },
+              {
+                question: "What does the Nullish Coalescing operator (??) check for?",
+                options: ["Any falsy value", "Only null or undefined", "Only false and 0", "Only empty strings"],
+                correct: 1,
+                explanation: "?? checks strictly for null or undefined, preserving valid falsy values like 0 or empty string."
+              }
+            ]);
+          }
+        });
+      </script>
+
+      <h3 style="margin-top: 2rem;">Fill-in-the-Blank Retrieval Practice</h3>
+      <div id="fill-blank-exercise"></div>
+      <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          if (window.FillInTheBlank) {
+            new FillInTheBlank("#fill-blank-exercise", [
+              {
+                sentence: "Strict equality in JavaScript uses the ___ operator to prevent type coercion.",
+                answer: "===",
+                hint: "Three equals signs"
+              },
+              {
+                sentence: "Early return blocks placed at the start of a function to reject invalid input are called ___ clauses.",
+                answer: "guard",
+                hint: "Protective security term"
+              },
+              {
+                sentence: "Evaluating expressions from left to right and stopping early is known as ___-circuit evaluation.",
+                answer: "short",
+                hint: "Electrical term"
+              }
+            ]);
+          }
+        });
+      </script>
+    </section>
+
+    <!-- SECTION 14: LESSON SUMMARY -->
+    <section class="lesson-section">
+      <h2>14. Lesson Summary</h2>
+      <ul>
+        <li>Conditionals control the branch path of execution based on boolean truth values.</li>
+        <li>Always use strict equality <code>===</code> and strict inequality <code>!==</code>.</li>
+        <li>Memorize the 8 Falsy values: <code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>. Everything else is truthy (including <code>[]</code> and <code>{}</code>!).</li>
+        <li>Use <strong>Guard Clauses</strong> to keep functions clean and avoid nested <code>if/else</code> callback hell.</li>
+        <li>Use <code>??</code> when <code>0</code> or <code>""</code> are valid user inputs that shouldn't be overwritten by fallbacks.</li>
+      </ul>
+    </section>
+
+    <!-- SECTION 15: QUICK REVISION NOTES -->
+    <section class="lesson-section">
+      <h2>15. Quick 5-Minute Revision Notes</h2>
+      <div class="under-the-hood">
+        <ul>
+          <li><code>===</code> checks Value + Type. <code>==</code> coerces types (Avoid!).</li>
+          <li><code>A &amp;&amp; B</code> returns A if A is falsy, else returns B.</li>
+          <li><code>A || B</code> returns A if A is truthy, else returns B.</li>
+          <li><code>A ?? B</code> returns A if A is NOT null/undefined, else returns B.</li>
+          <li><code>cond ? x : y</code> is shorthand for inline <code>if/else</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 16: CHALLENGE -->
+    <section class="lesson-section">
+      <h2>16. Cumulative Challenge</h2>
+      <div class="under-the-hood">
+        <h4>🏆 Challenge: Building an Automated Grade &amp; Scholarship Evaluator</h4>
+        <p>Combine Lesson 9 (Variables), Lesson 10 (Functions &amp; Events), and Lesson 11 (Conditionals) to build a function <code>evaluateStudent(score, attendance, hasDisciplinaryAction)</code>:</p>
+        <ul>
+          <li>If <code>hasDisciplinaryAction</code> is true, return <code>"Disqualified due to conduct"</code> immediately (Guard clause!).</li>
+          <li>If attendance is less than 75%, return <code>"Failed due to low attendance"</code>.</li>
+          <li>If score is &gt;= 90 AND attendance &gt;= 90, return <code>"Passed with High Honors & Scholarship"</code>.</li>
+          <li>If score is &gt;= 70, return <code>"Passed"</code>.</li>
+          <li>Else, return <code>"Failed"</code>.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-footer">
+    <div class="container">
+      <p>Professional Full Stack Web Development Curriculum • Altamash Learning Workspace</p>
+    </div>
+  </footer>
+</body>
+</html>

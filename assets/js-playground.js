@@ -16,11 +16,11 @@
  */
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.js-playground').forEach((playground) => {
-    const editor = playground.querySelector('.js-playground-editor')
-    const runBtn = playground.querySelector('.js-playground-run-btn')
-    const resetBtn = playground.querySelector('.js-playground-reset-btn')
-    const consoleEl = playground.querySelector('.js-playground-console')
-    const lineNumbers = playground.querySelector('.js-playground-lines')
+    const editor = playground.querySelector('.js-playground-editor') || playground.querySelector('.jsp-editor')
+    const runBtn = playground.querySelector('.js-playground-run-btn') || playground.querySelector('.jsp-run-btn')
+    const resetBtn = playground.querySelector('.js-playground-reset-btn') || playground.querySelector('.jsp-reset-btn')
+    const consoleEl = playground.querySelector('.js-playground-console') || playground.querySelector('.jsp-console')
+    const lineNumbers = playground.querySelector('.js-playground-lines') || playground.querySelector('.jsp-line-numbers') || playground.querySelector('.jsp-line-nums')
 
     if (!editor || !runBtn || !consoleEl) return
 

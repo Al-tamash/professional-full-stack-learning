@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reference: Arrays &amp; Objects</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .ref-section { margin-bottom: 2.5rem; }
+    .ref-section h3 { border-bottom: 2px solid var(--accent); padding-bottom: 0.35rem; }
+    .ref-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+    .ref-table th { background: var(--accent-soft); border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; font-weight: 600; }
+    .ref-table td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; vertical-align: top; }
+    .ref-table tr:nth-child(even) td { background: var(--bg-card); }
+    .syntax-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; margin: 1rem 0; }
+    .syntax-box h4 { margin-top: 0; color: var(--accent); font-size: 0.9rem; }
+    .syntax-box pre { margin: 0.5rem 0 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="lesson-phase">Reference Document</span>
+      <h1>Arrays &amp; Objects</h1>
+      <p>Quick reference for <a href="../lessons/0012-arrays-and-objects.html">Lesson 12</a>. Print this and pin it next to your monitor.</p>
+    </header>
+    <main>
+
+      <div class="ref-section">
+        <h3>Array — Ordered List</h3>
+        <div class="syntax-box">
+          <h4>Create, read, count, add, remove</h4>
+          <pre><code>const fruits = ["apple", "banana", "mango"];
+
+fruits[0];          // "apple"  — first item, index 0
+fruits[2];          // "mango"  — last item, index length - 1
+fruits.length;       // 3        — item count
+
+fruits.push("kiwi"); // add to the end
+fruits.pop();         // remove from the end</code></pre>
+        </div>
+        <table class="ref-table">
+          <thead>
+            <tr><th>Term</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Array</strong></td><td>An ordered list of values, written with <code>[ ]</code></td></tr>
+            <tr><td><strong>Element / Item</strong></td><td>One value stored inside an array</td></tr>
+            <tr><td><strong>Index</strong></td><td>The position of an item — starts at <code>0</code>, not <code>1</code></td></tr>
+            <tr><td><strong>.length</strong></td><td>A count of items in the array</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ref-section">
+        <h3>Object — Named Values</h3>
+        <div class="syntax-box">
+          <h4>Create, read (two ways), update, add</h4>
+          <pre><code>const user = { name: "Sara", age: 30 };
+
+user.name;        // "Sara"  — dot notation
+user["name"];     // "Sara"  — bracket notation
+
+user.age = 31;    // update an existing property
+user.city = "Pune"; // add a new property</code></pre>
+        </div>
+        <div class="syntax-box">
+          <h4>Nested objects</h4>
+          <pre><code>const user = {
+  name: "Sara",
+  address: { city: "Pune", zip: "411001" }
+};
+
+user.address.city; // "Pune" — chain the dots</code></pre>
+        </div>
+        <table class="ref-table">
+          <thead>
+            <tr><th>Term</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Object</strong></td><td>A set of named values, written with <code>{ }</code></td></tr>
+            <tr><td><strong>Key</strong></td><td>The name given to a stored value</td></tr>
+            <tr><td><strong>Property</strong></td><td>One key and its value, together</td></tr>
+            <tr><td><strong>Dot notation</strong></td><td><code>object.key</code> — use when the key name is fixed text</td></tr>
+            <tr><td><strong>Bracket notation</strong></td><td><code>object["key"]</code> or <code>object[variable]</code> — use when the key name comes from a variable, or has spaces</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ref-section">
+        <h3>Array of Objects — the Real-World Shape</h3>
+        <div class="syntax-box">
+          <h4>Most API responses and database records look like this</h4>
+          <pre><code>const contacts = [
+  { name: "Sara",  phone: "555-0101" },
+  { name: "Kabir", phone: "555-0192" }
+];
+
+contacts[0];        // { name: "Sara", phone: "555-0101" }
+contacts[0].name;   // "Sara"
+contacts[1].phone;  // "555-0192"</code></pre>
+        </div>
+      </div>
+
+      <div class="ref-section">
+        <h3>Looping — <code>for...of</code></h3>
+        <div class="syntax-box">
+          <h4>Visit every item in an array</h4>
+          <pre><code>for (const contact of contacts) {
+  console.log(contact.name);
+}</code></pre>
+        </div>
+        <p>Array methods like <code>.map()</code>, <code>.filter()</code>, and <code>.reduce()</code> replace most loops in real codebases. They are covered in the next lesson.</p>
+      </div>
+
+      <div class="ref-section">
+        <h3>Common Mistakes</h3>
+        <table class="ref-table">
+          <thead>
+            <tr><th>Mistake</th><th>Fix</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Reading <code>fruits[fruits.length]</code></td><td>The last valid index is <code>fruits.length - 1</code></td></tr>
+            <tr><td>Confusing key with value</td><td>The <strong>key</strong> is the name; the <strong>value</strong> is what it stores</td></tr>
+            <tr><td>Using <code>[ ]</code> when you mean <code>{ }</code></td><td>Square brackets are for lists; curly braces are for named values</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+</body>
+</html>

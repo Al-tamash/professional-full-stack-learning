@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reference: Functions &amp; Events</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .ref-section { margin-bottom: 2.5rem; }
+    .ref-section h3 { border-bottom: 2px solid var(--accent); padding-bottom: 0.35rem; }
+    .ref-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+    .ref-table th { background: var(--accent-soft); border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; font-weight: 600; }
+    .ref-table td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; vertical-align: top; }
+    .ref-table tr:nth-child(even) td { background: var(--bg-card); }
+    .syntax-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; margin: 1rem 0; }
+    .syntax-box h4 { margin-top: 0; color: var(--accent); font-size: 0.9rem; }
+    .syntax-box pre { margin: 0.5rem 0 0; }
+    .danger { color: #e64553; font-weight: 600; }
+    .safe { color: var(--success); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="lesson-phase">Reference Document</span>
+      <h1>Functions &amp; Events</h1>
+      <p>Quick reference for <a href="../lessons/0010-functions-and-events.html">Lesson 10</a>. Print this and pin it next to your monitor.</p>
+    </header>
+    <main>
+
+      <div class="ref-section">
+        <h3>Three Ways to Create Functions</h3>
+        <div class="syntax-box">
+          <h4>1. Function Declaration (hoisted)</h4>
+          <pre><code>function add(a, b) {
+  return a + b;
+}</code></pre>
+        </div>
+        <div class="syntax-box">
+          <h4>2. Function Expression (not hoisted)</h4>
+          <pre><code>const add = function(a, b) {
+  return a + b;
+};</code></pre>
+        </div>
+        <div class="syntax-box">
+          <h4>3. Arrow Function ⭐ (not hoisted, preferred)</h4>
+          <pre><code>// Full
+const add = (a, b) => { return a + b; };
+
+// Implicit return (single expression)
+const add = (a, b) => a + b;
+
+// Single parameter — no parens needed
+const double = n => n * 2;
+
+// No parameters — empty parens required
+const getRandom = () => Math.random();</code></pre>
+        </div>
+      </div>
+
+      <div class="ref-section">
+        <h3>Parameters &amp; Arguments</h3>
+        <table class="ref-table">
+          <tr><th>Term</th><th>Definition</th><th>Example</th></tr>
+          <tr><td>Parameter</td><td>Placeholder in the function definition</td><td><code>function greet(<strong>name</strong>)</code></td></tr>
+          <tr><td>Argument</td><td>Actual value passed at call time</td><td><code>greet(<strong>"Altamash"</strong>)</code></td></tr>
+          <tr><td>Default Parameter</td><td>Fallback if no argument provided</td><td><code>(name = "Guest") =&gt; ...</code></td></tr>
+        </table>
+      </div>
+
+      <div class="ref-section">
+        <h3>Return Values</h3>
+        <table class="ref-table">
+          <tr><th>Rule</th><th>Explanation</th></tr>
+          <tr><td><code>return value;</code></td><td>Immediately stops the function and sends <code>value</code> back</td></tr>
+          <tr><td>No return</td><td>Function returns <code>undefined</code></td></tr>
+          <tr><td class="danger">Newline after return</td><td>ASI inserts <code>;</code> — returns <code>undefined</code> instead of your value!</td></tr>
+          <tr><td>Arrow implicit return</td><td><code>(x) =&gt; x * 2</code> — no <code>{}</code> means auto-return</td></tr>
+        </table>
+      </div>
+
+      <div class="ref-section">
+        <h3>Scope</h3>
+        <table class="ref-table">
+          <tr><th>Scope</th><th>Where Declared</th><th>Who Can Access</th></tr>
+          <tr><td>Global</td><td>Outside any function</td><td>Everyone</td></tr>
+          <tr><td>Local / Function</td><td>Inside a function</td><td>Only that function</td></tr>
+          <tr><td>Block (let/const)</td><td>Inside <code>{ }</code></td><td>Only that block</td></tr>
+        </table>
+        <p><strong>Rule:</strong> Functions can see OUT, but the outside cannot see IN.</p>
+      </div>
+
+      <div class="ref-section">
+        <h3>addEventListener Syntax</h3>
+        <div class="syntax-box">
+          <h4>Pattern</h4>
+          <pre><code>element.addEventListener("eventType", handlerFunction);</code></pre>
+        </div>
+        <p class="safe">✅ Correct: <code>btn.addEventListener("click", handleClick);</code></p>
+        <p class="danger">❌ Wrong: <code>btn.addEventListener("click", handleClick());</code> — calls immediately!</p>
+      </div>
+
+      <div class="ref-section">
+        <h3>Common Event Types</h3>
+        <table class="ref-table">
+          <tr><th>Event</th><th>Fires When</th><th>Typical Element</th></tr>
+          <tr><td><code>"click"</code></td><td>User clicks</td><td>Buttons, links, any element</td></tr>
+          <tr><td><code>"input"</code></td><td>Input value changes (live)</td><td><code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code></td></tr>
+          <tr><td><code>"change"</code></td><td>Input loses focus after change</td><td><code>&lt;select&gt;</code>, <code>&lt;input&gt;</code></td></tr>
+          <tr><td><code>"submit"</code></td><td>Form is submitted</td><td><code>&lt;form&gt;</code></td></tr>
+          <tr><td><code>"keydown"</code></td><td>Key is pressed</td><td>Any element / <code>document</code></td></tr>
+          <tr><td><code>"mouseenter"</code></td><td>Mouse enters element</td><td>Any element</td></tr>
+          <tr><td><code>"mouseleave"</code></td><td>Mouse leaves element</td><td>Any element</td></tr>
+        </table>
+      </div>
+
+      <div class="ref-section">
+        <h3>The Event Object (e)</h3>
+        <table class="ref-table">
+          <tr><th>Property / Method</th><th>Returns</th></tr>
+          <tr><td><code>e.type</code></td><td>Event type string (<code>"click"</code>)</td></tr>
+          <tr><td><code>e.target</code></td><td>The element that fired the event</td></tr>
+          <tr><td><code>e.target.value</code></td><td>Current value of an input element</td></tr>
+          <tr><td><code>e.key</code></td><td>Which key was pressed (<code>"Enter"</code>)</td></tr>
+          <tr><td><code>e.preventDefault()</code></td><td>Stops browser default behavior</td></tr>
+          <tr><td><code>e.clientX / e.clientY</code></td><td>Mouse coordinates</td></tr>
+        </table>
+      </div>
+
+      <div class="ref-section">
+        <h3>Critical Patterns</h3>
+        <div class="syntax-box">
+          <h4>Form Submit Pattern (used in every framework)</h4>
+          <pre><code>form.addEventListener("submit", (e) => {
+  e.preventDefault();              // Stop page reload
+  const value = input.value.trim(); // Read + clean input
+  if (value === "") return;         // Validate
+  // ... do something with value
+});</code></pre>
+        </div>
+        <div class="syntax-box">
+          <h4>Live Input Preview Pattern</h4>
+          <pre><code>input.addEventListener("input", (e) => {
+  preview.textContent = e.target.value;
+});</code></pre>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</body>
+</html>

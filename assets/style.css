@@ -633,21 +633,29 @@ blockquote {
   margin: 1.5rem 0;
   font-size: 0.95rem;
   line-height: 1.5;
+  color: var(--text-main);
+}
+
+.callout p, .callout li {
+  color: var(--text-main);
 }
 
 .callout.tip {
   background: var(--success-soft);
   border: 1px solid var(--success);
+  color: var(--text-main);
 }
 
 .callout.warning {
   background: var(--warning-soft);
   border: 1px solid var(--warning);
+  color: var(--text-main);
 }
 
 .callout strong {
   display: block;
   margin-bottom: 0.25rem;
+  color: var(--text-serif);
 }
 
 /* TABLE */

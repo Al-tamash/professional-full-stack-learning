@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 10: Functions &amp; Events — Making Pages React to Users</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/quiz.js" defer></script>
+  <script src="../assets/fill-blank.js" defer></script>
+  <script src="../assets/js-playground.js" defer></script>
+  <style>
+    /* ===== Diagram components (carried from Lesson 9) ===== */
+    .diagram {
+      margin: 1.75rem 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      overflow-x: auto;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+    .diagram svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+    .diagram-caption {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+      font-style: italic;
+    }
+    .dg-label { font-family: var(--font-mono); font-size: 12px; fill: var(--text-main); }
+    .dg-sub { font-family: var(--font-sans); font-size: 10px; fill: var(--text-muted); }
+    .dg-title { font-family: var(--font-sans); font-size: 11px; font-weight: 700; fill: var(--text-serif); }
+    .dg-box { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+    .dg-box-muted { fill: var(--bg-page); stroke: var(--border-focus); stroke-width: 1.5; }
+    .dg-box-success { fill: var(--success-soft); stroke: var(--success); stroke-width: 1.5; }
+    .dg-box-warning { fill: var(--warning-soft); stroke: var(--warning); stroke-width: 1.5; }
+    .dg-arrow { stroke: var(--text-muted); stroke-width: 1.8; fill: none; }
+    .dg-arrow-head { fill: var(--text-muted); }
+    .dg-diamond { fill: var(--warning-soft); stroke: var(--warning); stroke-width: 1.5; }
+
+    /* Step-by-step walkthrough blocks */
+    .step-walkthrough {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .step-walkthrough h4 { margin-top: 0; color: var(--accent); font-size: 0.95rem; }
+    .step-walkthrough ol { padding-left: 1.25rem; }
+    .step-walkthrough ol li { margin-bottom: 0.5rem; line-height: 1.6; }
+
+    /* "What happens inside the computer" blocks */
+    .under-the-hood {
+      background: linear-gradient(135deg, var(--accent-soft), transparent);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .under-the-hood h4 { margin-top: 0; font-size: 0.95rem; }
+    .under-the-hood h4::before { content: "🔍 "; }
+
+    /* Common mistake blocks */
+    .common-mistake {
+      background: var(--bg-card);
+      border: 1px solid var(--warning);
+      border-left: 4px solid var(--warning);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .common-mistake h4 { margin-top: 0; color: var(--warning); font-size: 0.95rem; }
+    .common-mistake h4::before { content: "❌ "; }
+
+    /* Real world connection blocks */
+    .real-world {
+      background: var(--success-soft);
+      border: 1px solid var(--success);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .real-world h4 { margin-top: 0; color: var(--success); font-size: 0.95rem; }
+    .real-world h4::before { content: "🌍 "; }
+
+    /* Interview perspective blocks */
+    .interview-block {
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      border-left: 4px solid #cba6f7;
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .interview-block h4 { margin-top: 0; color: #cba6f7; font-size: 0.95rem; }
+    .interview-block h4::before { content: "🎯 "; }
+
+    /* Line-by-line breakdown */
+    .line-breakdown { margin: 1rem 0; padding: 0; }
+    .line-breakdown .line-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+    .line-breakdown .line-item:last-child { border-bottom: none; }
+    .line-breakdown .line-code {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      background: var(--bg-page);
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+    }
+    .line-breakdown .line-explain {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    /* Memory box visualization */
+    .memory-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0.5rem 1rem 0.5rem 0;
+    }
+    .memory-box .box-label {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+    .memory-box .box-value {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      background: var(--bg-card);
+      border: 2px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.4rem 0.8rem;
+      min-width: 60px;
+      text-align: center;
+    }
+    .memory-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      margin: 1rem 0;
+    }
+
+    /* Comparison table */
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.88rem;
+    }
+    .comparison-table th {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .comparison-table td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.8rem;
+      vertical-align: top;
+    }
+    .comparison-table tr:nth-child(even) td {
+      background: var(--bg-card);
+    }
+
+    /* Call stack visualization */
+    .call-stack {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      gap: 0;
+      margin: 1.5rem auto;
+      max-width: 280px;
+    }
+    .call-stack-frame {
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.5rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      text-align: center;
+      width: 100%;
+      margin-top: -1px;
+    }
+    .call-stack-frame.active {
+      background: var(--success-soft);
+      border-color: var(--success);
+      font-weight: 700;
+    }
+    .call-stack-frame.global {
+      background: var(--bg-page);
+      border-color: var(--border-focus);
+    }
+    .call-stack-label {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+
+    /* Practice item styling */
+    .practice-list {
+      counter-reset: practice;
+      padding-left: 0;
+      list-style: none;
+    }
+    .practice-list li {
+      counter-increment: practice;
+      margin-bottom: 1rem;
+      padding: 0.75rem 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      line-height: 1.6;
+    }
+    .practice-list li::before {
+      content: "Q" counter(practice) ". ";
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .practice-list li .difficulty {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+    }
+    .difficulty.easy { background: var(--success-soft); color: var(--success); }
+    .difficulty.medium { background: var(--warning-soft); color: var(--warning); }
+    .difficulty.hard { background: #f38ba850; color: #e64553; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="lesson-phase">Phase 3 — JavaScript</span>
+      <div class="lesson-meta">Lesson 0010 • Beginner → Intermediate • Deep Dive Edition</div>
+      <h1>Functions &amp; Events</h1>
+      <p>In Lesson 9, you stored data in variables and injected HTML into the page. But your page still couldn't <em>react</em> to what the user does. This lesson gives JavaScript its superpower: <strong>functions</strong> (reusable blocks of code) and <strong>events</strong> (responding to clicks, key presses, hovers, and more). After this lesson, your pages will truly come alive.</p>
+      <p>This is the <strong>deep dive edition</strong>. Every concept is broken down step-by-step with real-world analogies, line-by-line explanations, visual execution walkthroughs, interview questions, and build challenges. (<a href="https://javascript.info/function-basics" target="_blank">javascript.info: Functions</a> · <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events" target="_blank">MDN: Introduction to events</a>)</p>
+    </header>
+
+    <main>
+      <!-- ====================================================================
+           PART 1: FUNCTIONS
+           ==================================================================== -->
+
+      <h2>1. Learning Objective</h2>
+      <p>By the end of this lesson you will:</p>
+      <ul>
+        <li>Understand <strong>what a function is</strong> and why we need them</li>
+        <li>Create functions using <strong>function declarations</strong>, <strong>function expressions</strong>, and <strong>arrow functions</strong></li>
+        <li>Pass data into functions with <strong>parameters</strong> and get data back with <strong>return values</strong></li>
+        <li>Understand <strong>scope</strong> — where variables live and die</li>
+        <li>Wire up functions to user actions using <strong>addEventListener</strong></li>
+        <li>Use the <strong>event object</strong> to know <em>what</em> the user did</li>
+        <li>Handle multiple event types: click, input, keydown, submit</li>
+      </ul>
+
+      <div class="real-world">
+        <h4>Why This Matters</h4>
+        <p>Every button click, every form submission, every dropdown menu, every search bar on every website you've ever used — they all work because of functions and events. In React, every component is literally a function. In Next.js, every page is a function. In Node.js/Express, every API route handler is a function. This lesson is <strong>the single most important JavaScript lesson</strong> in your entire journey.</p>
+      </div>
+
+      <!-- ==================== SECTION 2: PREREQUISITES ==================== -->
+      <h2>2. Prerequisites — Quick Revision</h2>
+      <p>Before we start, let's make sure the Lesson 9 foundations are solid:</p>
+      <table class="comparison-table">
+        <thead>
+          <tr><th>Concept</th><th>What You Should Know</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>let</code> / <code>const</code></td><td><code>const</code> for values that don't change, <code>let</code> for values that do</td></tr>
+          <tr><td>Data Types</td><td>string, number, boolean, null, undefined</td></tr>
+          <tr><td>Template Literals</td><td>Backtick strings with <code>${variable}</code> interpolation</td></tr>
+          <tr><td><code>console.log()</code></td><td>Prints values to the DevTools Console for debugging</td></tr>
+          <tr><td><code>document.getElementById()</code></td><td>Finds an HTML element by its <code>id</code> attribute</td></tr>
+          <tr><td><code>.innerHTML</code></td><td>Sets or gets the HTML content inside an element</td></tr>
+        </tbody>
+      </table>
+      <p>If any of these feel fuzzy, review the <a href="../reference/javascript-foundations.html">JavaScript Foundations reference</a> before continuing.</p>
+
+      <!-- ==================== SECTION 3: WHAT IS A FUNCTION ==================== -->
+      <h2>3. What Is a Function? — The Mental Model</h2>
+
+      <h3>3.1 The Real-Life Analogy</h3>
+      <p>Think of a function like a <strong>recipe card</strong> in a kitchen:</p>
+      <ul>
+        <li>The recipe card has a <strong>name</strong> — "Make Chai"</li>
+        <li>It lists <strong>ingredients you need</strong> (inputs) — water, tea leaves, milk, sugar</li>
+        <li>It has <strong>step-by-step instructions</strong> (the body) — boil water, add leaves, etc.</li>
+        <li>It produces a <strong>result</strong> (the return value) — a cup of chai</li>
+      </ul>
+      <p>You write the recipe <strong>once</strong>. But you can use it <strong>as many times as you want</strong> — every morning, for every guest. That's exactly what a function does: you write the code once, and <em>call</em> it whenever you need it.</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 700 220" width="700" role="img" aria-label="Function anatomy diagram showing name, parameters, body, and return value">
+          <defs>
+            <marker id="arrow10" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" class="dg-arrow-head"/>
+            </marker>
+          </defs>
+          <!-- Function box -->
+          <rect x="20" y="10" width="660" height="200" rx="12" class="dg-box-muted"/>
+          <text x="350" y="35" text-anchor="middle" class="dg-title">Anatomy of a Function</text>
+
+          <!-- Name -->
+          <rect x="50" y="55" width="120" height="50" rx="8" class="dg-box"/>
+          <text x="110" y="78" text-anchor="middle" class="dg-label">makeChai</text>
+          <text x="110" y="94" text-anchor="middle" class="dg-sub">name</text>
+
+          <!-- Parameters -->
+          <rect x="200" y="55" width="160" height="50" rx="8" class="dg-box-warning"/>
+          <text x="280" y="78" text-anchor="middle" class="dg-label">(sugar, milk)</text>
+          <text x="280" y="94" text-anchor="middle" class="dg-sub">parameters (inputs)</text>
+
+          <!-- Body -->
+          <rect x="390" y="55" width="140" height="50" rx="8" class="dg-box"/>
+          <text x="460" y="78" text-anchor="middle" class="dg-label">{ ... code }</text>
+          <text x="460" y="94" text-anchor="middle" class="dg-sub">body (instructions)</text>
+
+          <!-- Return -->
+          <rect x="560" y="55" width="100" height="50" rx="8" class="dg-box-success"/>
+          <text x="610" y="78" text-anchor="middle" class="dg-label">return</text>
+          <text x="610" y="94" text-anchor="middle" class="dg-sub">output</text>
+
+          <!-- Arrows -->
+          <line x1="170" y1="80" x2="195" y2="80" class="dg-arrow" marker-end="url(#arrow10)"/>
+          <line x1="360" y1="80" x2="385" y2="80" class="dg-arrow" marker-end="url(#arrow10)"/>
+          <line x1="530" y1="80" x2="555" y2="80" class="dg-arrow" marker-end="url(#arrow10)"/>
+
+          <!-- Call example -->
+          <rect x="120" y="140" width="460" height="50" rx="8" class="dg-box-success"/>
+          <text x="350" y="163" text-anchor="middle" class="dg-label">const myChai = makeChai(2, "full cream");</text>
+          <text x="350" y="179" text-anchor="middle" class="dg-sub">calling the function — passing arguments, capturing the return value</text>
+        </svg>
+        <p class="diagram-caption">Figure 1 — A function has a name, takes inputs (parameters), runs instructions (body), and gives back an output (return value).</p>
+      </div>
+
+      <!-- ==================== SECTION 4: FUNCTION DECLARATION ==================== -->
+      <h2>4. Creating Functions — Three Ways</h2>
+
+      <h3>4.1 Function Declaration (The Classic Way)</h3>
+      <p>This is the most common and beginner-friendly way to create a function:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js — function declaration</span>
+        </div>
+        <pre><code><span class="syn-kw">function</span> <span class="syn-attr">greet</span>(<span class="syn-kw">name</span>) {
+  <span class="syn-kw">const</span> <span class="syn-attr">message</span> = <span class="syn-str">`Hello, ${</span><span class="syn-kw">name</span><span class="syn-str">}! Welcome.`</span>;
+  <span class="syn-kw">return</span> <span class="syn-kw">message</span>;
+}
+
+<span class="syn-cmt">// Calling the function</span>
+<span class="syn-kw">const</span> <span class="syn-attr">result</span> = <span class="syn-attr">greet</span>(<span class="syn-str">"Altamash"</span>);
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">result</span>); <span class="syn-cmt">// "Hello, Altamash! Welcome."</span></code></pre>
+      </div>
+
+      <div class="line-breakdown">
+        <div class="line-item">
+          <span class="line-code">function greet(name) {</span>
+          <span class="line-explain"><code>function</code> is the keyword that tells JavaScript "I'm creating a recipe." <code>greet</code> is the name of the recipe. <code>name</code> is a <strong>parameter</strong> — a placeholder for the actual value you'll pass in later. The <code>{</code> opens the body.</span>
+        </div>
+        <div class="line-item">
+          <span class="line-code">const message = `Hello, ${name}!`;</span>
+          <span class="line-explain">Inside the function, we create a <strong>local variable</strong> using a template literal. The <code>${name}</code> gets replaced with whatever value was passed in.</span>
+        </div>
+        <div class="line-item">
+          <span class="line-code">return message;</span>
+          <span class="line-explain"><code>return</code> sends the value <strong>back</strong> to whoever called the function. Without <code>return</code>, the function gives back <code>undefined</code>.</span>
+        </div>
+        <div class="line-item">
+          <span class="line-code">const result = greet("Altamash");</span>
+          <span class="line-explain">This is the <strong>function call</strong>. <code>"Altamash"</code> is the <strong>argument</strong> — the actual value that replaces the <code>name</code> parameter. The returned value gets stored in <code>result</code>.</span>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <strong>📝 Parameter vs. Argument — What's the Difference?</strong>
+        <br>• <strong>Parameter</strong> = the variable name in the function definition: <code>function greet(<u>name</u>)</code>
+        <br>• <strong>Argument</strong> = the actual value you pass when calling: <code>greet(<u>"Altamash"</u>)</code>
+        <br>Think of it this way: the parameter is the <em>parking spot</em>, the argument is the <em>car</em> you park in it.
+      </div>
+
+      <!-- ==================== 4.2 FUNCTION EXPRESSION ==================== -->
+      <h3>4.2 Function Expression (Storing a Function in a Variable)</h3>
+      <p>A function can also be stored in a variable, just like a number or a string:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js — function expression</span>
+        </div>
+        <pre><code><span class="syn-kw">const</span> <span class="syn-attr">greet</span> = <span class="syn-kw">function</span>(<span class="syn-kw">name</span>) {
+  <span class="syn-kw">return</span> <span class="syn-str">`Hello, ${</span><span class="syn-kw">name</span><span class="syn-str">}!`</span>;
+};
+
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-attr">greet</span>(<span class="syn-str">"Altamash"</span>)); <span class="syn-cmt">// "Hello, Altamash!"</span></code></pre>
+      </div>
+
+      <p>Notice: the function has <strong>no name after the <code>function</code> keyword</strong>. It's "anonymous" — it gets its name from the variable. The semicolon at the end is required because this is a variable assignment, not a declaration.</p>
+
+      <!-- ==================== 4.3 ARROW FUNCTION ==================== -->
+      <h3>4.3 Arrow Function (The Modern Way) ⭐</h3>
+      <p>Arrow functions were introduced in ES6 (2015) and are the <strong>preferred way to write short functions</strong> in modern JavaScript, React, and Next.js:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js — arrow function</span>
+        </div>
+        <pre><code><span class="syn-cmt">// Full syntax</span>
+<span class="syn-kw">const</span> <span class="syn-attr">greet</span> = (<span class="syn-kw">name</span>) => {
+  <span class="syn-kw">return</span> <span class="syn-str">`Hello, ${</span><span class="syn-kw">name</span><span class="syn-str">}!`</span>;
+};
+
+<span class="syn-cmt">// Shorthand: if the body is a single expression, skip { } and return</span>
+<span class="syn-kw">const</span> <span class="syn-attr">greetShort</span> = (<span class="syn-kw">name</span>) => <span class="syn-str">`Hello, ${</span><span class="syn-kw">name</span><span class="syn-str">}!`</span>;
+
+<span class="syn-cmt">// If only one parameter, skip the parentheses too</span>
+<span class="syn-kw">const</span> <span class="syn-attr">greetShorter</span> = <span class="syn-kw">name</span> => <span class="syn-str">`Hello, ${</span><span class="syn-kw">name</span><span class="syn-str">}!`</span>;
+
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-attr">greetShorter</span>(<span class="syn-str">"Altamash"</span>)); <span class="syn-cmt">// "Hello, Altamash!"</span></code></pre>
+      </div>
+
+      <div class="line-breakdown">
+        <div class="line-item">
+          <span class="line-code">(name) => { ... }</span>
+          <span class="line-explain">The <code>=></code> is called the <strong>fat arrow</strong>. It replaces the <code>function</code> keyword. Read it as: "takes <code>name</code>, then does this."</span>
+        </div>
+        <div class="line-item">
+          <span class="line-code">(name) => `Hello, ${name}!`</span>
+          <span class="line-explain">When the function body is a <strong>single expression</strong>, you can remove the <code>{ }</code> and the <code>return</code> keyword. The expression's value is automatically returned. This is called an <strong>implicit return</strong>.</span>
+        </div>
+        <div class="line-item">
+          <span class="line-code">name => ...</span>
+          <span class="line-explain">When there's <strong>exactly one parameter</strong>, the parentheses around it are optional.</span>
+        </div>
+      </div>
+
+      <!-- ==================== COMPARISON TABLE ==================== -->
+      <h3>4.4 Comparison: Three Ways to Write Functions</h3>
+      <table class="comparison-table">
+        <thead>
+          <tr><th>Feature</th><th>Declaration</th><th>Expression</th><th>Arrow ⭐</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Syntax</td>
+            <td><code>function name() {}</code></td>
+            <td><code>const name = function() {};</code></td>
+            <td><code>const name = () => {};</code></td>
+          </tr>
+          <tr>
+            <td>Hoisted?</td>
+            <td>✅ Yes — can call before it's defined</td>
+            <td>❌ No</td>
+            <td>❌ No</td>
+          </tr>
+          <tr>
+            <td>Has own <code>this</code>?</td>
+            <td>✅ Yes</td>
+            <td>✅ Yes</td>
+            <td>❌ No — inherits from parent</td>
+          </tr>
+          <tr>
+            <td>Implicit return?</td>
+            <td>❌ No</td>
+            <td>❌ No</td>
+            <td>✅ Yes (single-expression body)</td>
+          </tr>
+          <tr>
+            <td>Best for</td>
+            <td>Top-level named functions</td>
+            <td>Callbacks (older code)</td>
+            <td>Callbacks, React components, event handlers</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout tip">
+        <strong>💡 Professional Recommendation</strong>
+        In modern codebases (React, Next.js), <strong>arrow functions</strong> are used for almost everything: event handlers, callbacks, array methods, and component definitions. Use <strong>function declarations</strong> only for top-level utility functions that benefit from hoisting. Avoid function expressions — arrow functions do the same thing with cleaner syntax.
+      </div>
+
+      <!-- ==================== SECTION 5: PARAMETERS & RETURN ==================== -->
+      <h2>5. Parameters, Default Values, and Return</h2>
+
+      <h3>5.1 Multiple Parameters</h3>
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js — multiple parameters</span>
+        </div>
+        <pre><code><span class="syn-kw">const</span> <span class="syn-attr">calculateTotal</span> = (<span class="syn-kw">price</span>, <span class="syn-kw">quantity</span>, <span class="syn-kw">taxRate</span>) => {
+  <span class="syn-kw">const</span> <span class="syn-attr">subtotal</span> = <span class="syn-kw">price</span> * <span class="syn-kw">quantity</span>;
+  <span class="syn-kw">const</span> <span class="syn-attr">tax</span> = <span class="syn-kw">subtotal</span> * <span class="syn-kw">taxRate</span>;
+  <span class="syn-kw">return</span> <span class="syn-kw">subtotal</span> + <span class="syn-kw">tax</span>;
+};
+
+<span class="syn-kw">const</span> <span class="syn-attr">total</span> = <span class="syn-attr">calculateTotal</span>(<span class="syn-str">499</span>, <span class="syn-str">2</span>, <span class="syn-str">0.18</span>);
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">total</span>); <span class="syn-cmt">// 1177.64</span></code></pre>
+      </div>
+
+      <h3>5.2 Default Parameters</h3>
+      <p>What if someone calls your function but forgets to pass a value? You can provide a <strong>fallback</strong>:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js — default parameter values</span>
+        </div>
+        <pre><code><span class="syn-kw">const</span> <span class="syn-attr">greet</span> = (<span class="syn-kw">name</span> = <span class="syn-str">"stranger"</span>) => <span class="syn-str">`Hello, ${</span><span class="syn-kw">name</span><span class="syn-str">}!`</span>;
+
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-attr">greet</span>(<span class="syn-str">"Altamash"</span>)); <span class="syn-cmt">// "Hello, Altamash!"</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-attr">greet</span>());             <span class="syn-cmt">// "Hello, stranger!"</span></code></pre>
+      </div>
+
+      <p>The <code>= "stranger"</code> after the parameter means: "If no argument is passed, use <code>"stranger"</code> as the default." The default is only used when the argument is <code>undefined</code> (which is what happens when you don't pass anything).</p>
+
+      <h3>5.3 Return — The Function's Output</h3>
+      <p>Three critical rules about <code>return</code>:</p>
+      <ol>
+        <li><code>return</code> <strong>immediately stops</strong> the function — any code after it is unreachable</li>
+        <li>A function without <code>return</code> gives back <code>undefined</code></li>
+        <li><strong>Never</strong> put a newline between <code>return</code> and the value (JavaScript auto-inserts a semicolon!)</li>
+      </ol>
+
+      <div class="common-mistake">
+        <h4>The Newline Trap</h4>
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-filename">❌ BROKEN — return on its own line</span>
+          </div>
+          <pre><code><span class="syn-kw">function</span> <span class="syn-attr">getPrice</span>() {
+  <span class="syn-kw">return</span>          <span class="syn-cmt">// ← JavaScript inserts a semicolon HERE!</span>
+    <span class="syn-str">499</span>;           <span class="syn-cmt">// ← This line is never reached</span>
+}
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-attr">getPrice</span>()); <span class="syn-cmt">// undefined (not 499!)</span></code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-filename">✅ CORRECT — value starts on the same line</span>
+          </div>
+          <pre><code><span class="syn-kw">function</span> <span class="syn-attr">getPrice</span>() {
+  <span class="syn-kw">return</span> <span class="syn-str">499</span>;
+}</code></pre>
+        </div>
+        <p><strong>Why?</strong> JavaScript has a feature called <strong>Automatic Semicolon Insertion (ASI)</strong>. If <code>return</code> is alone on a line, JS thinks the statement is <code>return;</code> (return undefined). This is a real-world production bug that has bitten professional developers.</p>
+      </div>
+
+      <!-- ==================== SECTION 6: SCOPE ==================== -->
+      <h2>6. Scope — Where Variables Live and Die</h2>
+
+      <p><strong>Scope</strong> means: "Where in the code can I access this variable?" Think of it like rooms in a house:</p>
+      <ul>
+        <li><strong>Global scope</strong> = the living room. Everyone in the house can access things here.</li>
+        <li><strong>Function scope</strong> = a bedroom. Only the person inside that room can access what's in it. People in the living room can't see inside the bedroom.</li>
+      </ul>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js — scope demonstration</span>
+        </div>
+        <pre><code><span class="syn-kw">const</span> <span class="syn-attr">appName</span> = <span class="syn-str">"My Portfolio"</span>; <span class="syn-cmt">// GLOBAL — visible everywhere</span>
+
+<span class="syn-kw">function</span> <span class="syn-attr">showWelcome</span>() {
+  <span class="syn-kw">const</span> <span class="syn-attr">greeting</span> = <span class="syn-str">"Welcome!"</span>; <span class="syn-cmt">// LOCAL — only visible inside this function</span>
+  <span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">appName</span>);  <span class="syn-cmt">// ✅ Can access global from inside function</span>
+  <span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">greeting</span>); <span class="syn-cmt">// ✅ Can access own local variable</span>
+}
+
+<span class="syn-attr">showWelcome</span>();
+
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">appName</span>);  <span class="syn-cmt">// ✅ Global — accessible here</span>
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">greeting</span>); <span class="syn-cmt">// ❌ ReferenceError! greeting is LOCAL to showWelcome</span></code></pre>
+      </div>
+
+      <div class="under-the-hood">
+        <h4>Scope Rule — Simple Version</h4>
+        <ul>
+          <li>A function <strong>can see out</strong> (access variables from the scope where it was created)</li>
+          <li>But the outside <strong>cannot see in</strong> (cannot access variables declared inside a function)</li>
+          <li>This is like a one-way mirror: the function sees the world, but the world can't see inside the function</li>
+        </ul>
+      </div>
+
+      <!-- ==================== SECTION 7: VISUAL EXECUTION ==================== -->
+      <h2>7. Visual Execution — The Call Stack</h2>
+
+      <p>When JavaScript runs your code, it uses a <strong>call stack</strong> — a stack of "frames" that track which function is currently running. Think of it like a stack of plates:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js — call stack example</span>
+        </div>
+        <pre><code><span class="syn-kw">function</span> <span class="syn-attr">multiply</span>(<span class="syn-kw">a</span>, <span class="syn-kw">b</span>) {
+  <span class="syn-kw">return</span> <span class="syn-kw">a</span> * <span class="syn-kw">b</span>;
+}
+
+<span class="syn-kw">function</span> <span class="syn-attr">calculateArea</span>(<span class="syn-kw">width</span>, <span class="syn-kw">height</span>) {
+  <span class="syn-kw">const</span> <span class="syn-attr">area</span> = <span class="syn-attr">multiply</span>(<span class="syn-kw">width</span>, <span class="syn-kw">height</span>);
+  <span class="syn-kw">return</span> <span class="syn-kw">area</span>;
+}
+
+<span class="syn-kw">const</span> <span class="syn-attr">result</span> = <span class="syn-attr">calculateArea</span>(<span class="syn-str">5</span>, <span class="syn-str">10</span>);
+<span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">result</span>); <span class="syn-cmt">// 50</span></code></pre>
+      </div>
+
+      <p>Here's how the call stack evolves, step by step:</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 700 260" width="700" role="img" aria-label="Call stack evolution over 4 steps">
+          <!-- Step 1 -->
+          <text x="80" y="20" text-anchor="middle" class="dg-title">Step 1</text>
+          <rect x="20" y="200" width="120" height="35" rx="6" class="dg-box-muted"/>
+          <text x="80" y="222" text-anchor="middle" class="dg-label">global</text>
+          <text x="80" y="250" text-anchor="middle" class="dg-sub">Script starts</text>
+
+          <!-- Step 2 -->
+          <text x="265" y="20" text-anchor="middle" class="dg-title">Step 2</text>
+          <rect x="205" y="200" width="120" height="35" rx="6" class="dg-box-muted"/>
+          <text x="265" y="222" text-anchor="middle" class="dg-label">global</text>
+          <rect x="205" y="160" width="120" height="35" rx="6" class="dg-box"/>
+          <text x="265" y="182" text-anchor="middle" class="dg-label">calculateArea</text>
+          <text x="265" y="250" text-anchor="middle" class="dg-sub">Call calculateArea</text>
+
+          <!-- Step 3 -->
+          <text x="450" y="20" text-anchor="middle" class="dg-title">Step 3</text>
+          <rect x="390" y="200" width="120" height="35" rx="6" class="dg-box-muted"/>
+          <text x="450" y="222" text-anchor="middle" class="dg-label">global</text>
+          <rect x="390" y="160" width="120" height="35" rx="6" class="dg-box"/>
+          <text x="450" y="182" text-anchor="middle" class="dg-label">calculateArea</text>
+          <rect x="390" y="120" width="120" height="35" rx="6" class="dg-box-success"/>
+          <text x="450" y="142" text-anchor="middle" class="dg-label">multiply</text>
+          <text x="450" y="250" text-anchor="middle" class="dg-sub">Call multiply</text>
+
+          <!-- Step 4 -->
+          <text x="635" y="20" text-anchor="middle" class="dg-title">Step 4</text>
+          <rect x="575" y="200" width="120" height="35" rx="6" class="dg-box-muted"/>
+          <text x="635" y="222" text-anchor="middle" class="dg-label">global</text>
+          <text x="635" y="250" text-anchor="middle" class="dg-sub">All returned</text>
+        </svg>
+        <p class="diagram-caption">Figure 2 — The call stack: functions are pushed on when called, popped off when they return. Last in, first out (LIFO).</p>
+      </div>
+
+      <div class="under-the-hood">
+        <h4>What Happens in Memory</h4>
+        <ol>
+          <li>JavaScript starts running your script — it creates a <strong>Global Execution Context</strong> and pushes it onto the call stack</li>
+          <li>When it hits <code>calculateArea(5, 10)</code>, it creates a <strong>new execution context</strong> for that function, with its own local variables (<code>width = 5</code>, <code>height = 10</code>), and pushes it onto the stack</li>
+          <li>Inside <code>calculateArea</code>, it hits <code>multiply(width, height)</code> — another execution context is created and pushed</li>
+          <li><code>multiply</code> returns <code>50</code> — its context is <strong>popped off</strong> the stack</li>
+          <li><code>calculateArea</code> returns <code>50</code> — its context is popped off</li>
+          <li>We're back in the global context. <code>result</code> is now <code>50</code>.</li>
+        </ol>
+      </div>
+
+      <!-- Try it in the playground -->
+      <h3>7.1 Try It Yourself</h3>
+      <div class="js-playground" data-reset='function multiply(a, b) {
+  console.log("  multiply called with", a, b);
+  return a * b;
+}
+
+function calculateArea(width, height) {
+  console.log("calculateArea called with", width, height);
+  const area = multiply(width, height);
+  console.log("  area =", area);
+  return area;
+}
+
+const result = calculateArea(5, 10);
+console.log("result =", result);'>
+        <div class="jsp-wrapper">
+          <div class="jsp-editor-row">
+            <pre class="jsp-line-numbers" aria-hidden="true"></pre>
+            <textarea class="jsp-editor" spellcheck="false" aria-label="JavaScript editor"></textarea>
+          </div>
+          <div class="jsp-toolbar">
+            <button class="jsp-run-btn" title="Run (Ctrl + Enter)">▶ Run</button>
+            <button class="jsp-reset-btn" title="Reset to starter code">↺ Reset</button>
+            <span class="jsp-hint">Ctrl + Enter to run</span>
+          </div>
+          <pre class="jsp-console" aria-label="Console output"></pre>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           PART 2: EVENTS
+           ==================================================================== -->
+      <h2>8. Events — Making Pages React to Users</h2>
+
+      <h3>8.1 What Is an Event?</h3>
+      <p>An <strong>event</strong> is anything that happens in the browser that you can respond to:</p>
+      <ul>
+        <li>The user <strong>clicks</strong> a button → <code>"click"</code> event</li>
+        <li>The user <strong>types</strong> in an input field → <code>"input"</code> event</li>
+        <li>The user <strong>presses a key</strong> → <code>"keydown"</code> event</li>
+        <li>The user <strong>submits a form</strong> → <code>"submit"</code> event</li>
+        <li>The user <strong>hovers over</strong> an element → <code>"mouseenter"</code> event</li>
+        <li>The page <strong>finishes loading</strong> → <code>"DOMContentLoaded"</code> event</li>
+      </ul>
+
+      <p>The real-life analogy: events are like a <strong>doorbell</strong>. The doorbell itself does nothing until someone rings it. You set up a function (the "handler") that should run when the doorbell rings. The browser is the house — it watches for rings and calls your handler when one happens.</p>
+
+      <h3>8.2 addEventListener — The Right Way</h3>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">index.html</span>
+        </div>
+        <pre><code><span class="syn-tag">&lt;button</span> <span class="syn-attr">id</span>=<span class="syn-str">"greet-btn"</span><span class="syn-tag">&gt;</span>Click me!<span class="syn-tag">&lt;/button&gt;</span>
+<span class="syn-tag">&lt;p</span> <span class="syn-attr">id</span>=<span class="syn-str">"output"</span><span class="syn-tag">&gt;&lt;/p&gt;</span></code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js</span>
+        </div>
+        <pre><code><span class="syn-cmt">// Step 1: Find the elements</span>
+<span class="syn-kw">const</span> <span class="syn-attr">button</span> = <span class="syn-kw">document</span>.<span class="syn-attr">getElementById</span>(<span class="syn-str">"greet-btn"</span>);
+<span class="syn-kw">const</span> <span class="syn-attr">output</span> = <span class="syn-kw">document</span>.<span class="syn-attr">getElementById</span>(<span class="syn-str">"output"</span>);
+
+<span class="syn-cmt">// Step 2: Define what should happen when clicked</span>
+<span class="syn-kw">const</span> <span class="syn-attr">handleClick</span> = () => {
+  <span class="syn-kw">output</span>.<span class="syn-attr">textContent</span> = <span class="syn-str">"Hello! You clicked the button! 🎉"</span>;
+};
+
+<span class="syn-cmt">// Step 3: Wire the function to the event</span>
+<span class="syn-kw">button</span>.<span class="syn-attr">addEventListener</span>(<span class="syn-str">"click"</span>, <span class="syn-kw">handleClick</span>);</code></pre>
+      </div>
+
+      <div class="line-breakdown">
+        <div class="line-item">
+          <span class="line-code">button.addEventListener("click", handleClick);</span>
+          <span class="line-explain">This says: "Hey browser, when the <code>button</code> fires a <code>"click"</code> event, run the <code>handleClick</code> function."
+            <br>• First argument: the event type (a string — <code>"click"</code>, <code>"input"</code>, <code>"keydown"</code>, etc.)
+            <br>• Second argument: the function to call (the <strong>event handler</strong> / <strong>callback</strong>)
+            <br><strong>Notice:</strong> We pass <code>handleClick</code> — NOT <code>handleClick()</code>. The parentheses would <em>immediately call</em> the function instead of waiting for the click!
+          </span>
+        </div>
+      </div>
+
+      <div class="common-mistake">
+        <h4>Calling Instead of Passing</h4>
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-filename">❌ WRONG</span>
+          </div>
+          <pre><code><span class="syn-kw">button</span>.<span class="syn-attr">addEventListener</span>(<span class="syn-str">"click"</span>, <span class="syn-attr">handleClick</span>()); <span class="syn-cmt">// ← () calls it NOW, not on click!</span></code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-block-header">
+            <div class="code-block-dots"><span></span><span></span><span></span></div>
+            <span class="code-block-filename">✅ CORRECT</span>
+          </div>
+          <pre><code><span class="syn-kw">button</span>.<span class="syn-attr">addEventListener</span>(<span class="syn-str">"click"</span>, <span class="syn-kw">handleClick</span>); <span class="syn-cmt">// ← No () — we're PASSING the function</span></code></pre>
+        </div>
+        <p>This is the <strong>#1 beginner mistake with events</strong>. Remember: you're giving the browser a reference to the function (like handing someone a recipe card), not executing it yourself.</p>
+      </div>
+
+      <!-- ==================== 8.3 INLINE ARROW FUNCTIONS ==================== -->
+      <h3>8.3 Inline Arrow Functions in addEventListener</h3>
+      <p>You don't always need a separate named function. For short handlers, write the arrow function directly:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js — inline arrow handler</span>
+        </div>
+        <pre><code><span class="syn-kw">button</span>.<span class="syn-attr">addEventListener</span>(<span class="syn-str">"click"</span>, () => {
+  <span class="syn-kw">output</span>.<span class="syn-attr">textContent</span> = <span class="syn-str">"Clicked! 🎉"</span>;
+});</code></pre>
+      </div>
+
+      <!-- ==================== 8.4 THE EVENT OBJECT ==================== -->
+      <h3>8.4 The Event Object — Know What Happened</h3>
+      <p>Every time an event fires, the browser automatically passes an <strong>event object</strong> to your handler function. This object contains details about the event:</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js — using the event object</span>
+        </div>
+        <pre><code><span class="syn-kw">button</span>.<span class="syn-attr">addEventListener</span>(<span class="syn-str">"click"</span>, (<span class="syn-kw">event</span>) => {
+  <span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">event</span>.<span class="syn-attr">type</span>);    <span class="syn-cmt">// "click"</span>
+  <span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">event</span>.<span class="syn-attr">target</span>);  <span class="syn-cmt">// the button element that was clicked</span>
+  <span class="syn-kw">console</span>.<span class="syn-attr">log</span>(<span class="syn-kw">event</span>.<span class="syn-attr">clientX</span>); <span class="syn-cmt">// X coordinate of the mouse pointer</span>
+});</code></pre>
+      </div>
+
+      <table class="comparison-table">
+        <thead>
+          <tr><th>Property</th><th>What It Tells You</th><th>Example Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>event.type</code></td><td>Which event fired</td><td><code>"click"</code>, <code>"keydown"</code></td></tr>
+          <tr><td><code>event.target</code></td><td>The element that triggered the event</td><td>The <code>&lt;button&gt;</code> element</td></tr>
+          <tr><td><code>event.key</code></td><td>Which keyboard key was pressed (keydown events)</td><td><code>"Enter"</code>, <code>"a"</code></td></tr>
+          <tr><td><code>event.preventDefault()</code></td><td>Stops the browser's default behavior</td><td>Prevents form from reloading the page</td></tr>
+          <tr><td><code>event.clientX / clientY</code></td><td>Mouse pointer position</td><td><code>142</code>, <code>305</code></td></tr>
+        </tbody>
+      </table>
+
+      <p>The parameter name <code>event</code> is a convention — you can call it <code>e</code> or <code>evt</code> too. Most professionals use <code>e</code> for brevity.</p>
+
+      <!-- ==================== 8.5 COMMON EVENT TYPES ==================== -->
+      <h3>8.5 Common Event Types — A Practical Reference</h3>
+      <table class="comparison-table">
+        <thead>
+          <tr><th>Event</th><th>Fires When…</th><th>Use Case</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>"click"</code></td><td>User clicks an element</td><td>Buttons, links, toggles</td></tr>
+          <tr><td><code>"input"</code></td><td>User types/changes an input field value</td><td>Live search, character counters</td></tr>
+          <tr><td><code>"change"</code></td><td>Input loses focus after being changed</td><td>Dropdown selects, checkboxes</td></tr>
+          <tr><td><code>"keydown"</code></td><td>User presses a key down</td><td>Keyboard shortcuts, game controls</td></tr>
+          <tr><td><code>"submit"</code></td><td>Form is submitted</td><td>Contact forms, login forms</td></tr>
+          <tr><td><code>"mouseenter"</code></td><td>Mouse moves over an element</td><td>Hover effects, tooltips</td></tr>
+          <tr><td><code>"mouseleave"</code></td><td>Mouse moves away from an element</td><td>Closing tooltips</td></tr>
+        </tbody>
+      </table>
+
+      <!-- ==================== SECTION 9: FORM EVENTS ==================== -->
+      <h2>9. Real-World Example — Interactive Form</h2>
+      <p>Let's combine functions and events to build something real: a form that reacts as the user types and prevents the default page reload on submit.</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">index.html</span>
+        </div>
+        <pre><code><span class="syn-tag">&lt;form</span> <span class="syn-attr">id</span>=<span class="syn-str">"contact-form"</span><span class="syn-tag">&gt;</span>
+  <span class="syn-tag">&lt;label</span> <span class="syn-attr">for</span>=<span class="syn-str">"name-input"</span><span class="syn-tag">&gt;</span>Name:<span class="syn-tag">&lt;/label&gt;</span>
+  <span class="syn-tag">&lt;input</span> <span class="syn-attr">type</span>=<span class="syn-str">"text"</span> <span class="syn-attr">id</span>=<span class="syn-str">"name-input"</span> <span class="syn-attr">placeholder</span>=<span class="syn-str">"Your name"</span><span class="syn-tag">&gt;</span>
+  <span class="syn-tag">&lt;p</span> <span class="syn-attr">id</span>=<span class="syn-str">"live-preview"</span><span class="syn-tag">&gt;&lt;/p&gt;</span>
+  <span class="syn-tag">&lt;button</span> <span class="syn-attr">type</span>=<span class="syn-str">"submit"</span><span class="syn-tag">&gt;</span>Submit<span class="syn-tag">&lt;/button&gt;</span>
+<span class="syn-tag">&lt;/form&gt;</span>
+<span class="syn-tag">&lt;p</span> <span class="syn-attr">id</span>=<span class="syn-str">"form-result"</span><span class="syn-tag">&gt;&lt;/p&gt;</span></code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="code-block-dots"><span></span><span></span><span></span></div>
+          <span class="code-block-filename">script.js</span>
+        </div>
+        <pre><code><span class="syn-cmt">// 1. Find the elements</span>
+<span class="syn-kw">const</span> <span class="syn-attr">form</span> = <span class="syn-kw">document</span>.<span class="syn-attr">getElementById</span>(<span class="syn-str">"contact-form"</span>);
+<span class="syn-kw">const</span> <span class="syn-attr">nameInput</span> = <span class="syn-kw">document</span>.<span class="syn-attr">getElementById</span>(<span class="syn-str">"name-input"</span>);
+<span class="syn-kw">const</span> <span class="syn-attr">preview</span> = <span class="syn-kw">document</span>.<span class="syn-attr">getElementById</span>(<span class="syn-str">"live-preview"</span>);
+<span class="syn-kw">const</span> <span class="syn-attr">result</span> = <span class="syn-kw">document</span>.<span class="syn-attr">getElementById</span>(<span class="syn-str">"form-result"</span>);
+
+<span class="syn-cmt">// 2. Live preview as user types</span>
+<span class="syn-kw">nameInput</span>.<span class="syn-attr">addEventListener</span>(<span class="syn-str">"input"</span>, (<span class="syn-kw">e</span>) => {
+  <span class="syn-kw">const</span> <span class="syn-attr">value</span> = <span class="syn-kw">e</span>.<span class="syn-attr">target</span>.<span class="syn-attr">value</span>;
+  <span class="syn-kw">preview</span>.<span class="syn-attr">textContent</span> = <span class="syn-kw">value</span>
+    ? <span class="syn-str">`Hello, ${</span><span class="syn-kw">value</span><span class="syn-str">}! 👋`</span>
+    : <span class="syn-str">""</span>;
+});
+
+<span class="syn-cmt">// 3. Handle form submission</span>
+<span class="syn-kw">form</span>.<span class="syn-attr">addEventListener</span>(<span class="syn-str">"submit"</span>, (<span class="syn-kw">e</span>) => {
+  <span class="syn-kw">e</span>.<span class="syn-attr">preventDefault</span>(); <span class="syn-cmt">// ← CRUCIAL: stops page from reloading!</span>
+
+  <span class="syn-kw">const</span> <span class="syn-attr">name</span> = <span class="syn-kw">nameInput</span>.<span class="syn-attr">value</span>.<span class="syn-attr">trim</span>();
+
+  <span class="syn-kw">if</span> (<span class="syn-kw">name</span> === <span class="syn-str">""</span>) {
+    <span class="syn-kw">result</span>.<span class="syn-attr">textContent</span> = <span class="syn-str">"Please enter your name!"</span>;
+    <span class="syn-kw">return</span>; <span class="syn-cmt">// exit early</span>
+  }
+
+  <span class="syn-kw">result</span>.<span class="syn-attr">textContent</span> = <span class="syn-str">`✅ Form submitted! Welcome, ${</span><span class="syn-kw">name</span><span class="syn-str">}!`</span>;
+  <span class="syn-kw">nameInput</span>.<span class="syn-attr">value</span> = <span class="syn-str">""</span>; <span class="syn-cmt">// clear the input</span>
+  <span class="syn-kw">preview</span>.<span class="syn-attr">textContent</span> = <span class="syn-str">""</span>;
+});</code></pre>
+      </div>
+
+      <div class="under-the-hood">
+        <h4>Why <code>e.preventDefault()</code>?</h4>
+        <p>By default, when a form is submitted, the browser <strong>reloads the entire page</strong> (or navigates to a new URL). This destroys all your JavaScript state. <code>e.preventDefault()</code> says: "Don't do the default thing. I'll handle it with JavaScript instead." This is used in <strong>every single React and Next.js form</strong>.</p>
+      </div>
+
+      <!-- ==================== SECTION 10: COMMON MISTAKES ==================== -->
+      <h2>10. Common Mistakes — The Pitfall Gallery</h2>
+
+      <div class="common-mistake">
+        <h4>Mistake 1: Forgetting <code>return</code></h4>
+        <pre><code>const double = (n) => { n * 2; };      // ❌ Returns undefined!
+const double = (n) => { return n * 2; }; // ✅ Explicit return
+const double = (n) => n * 2;             // ✅ Implicit return (no braces)</code></pre>
+        <p>If you use <code>{ }</code> in an arrow function, you <strong>must</strong> write <code>return</code> explicitly.</p>
+      </div>
+
+      <div class="common-mistake">
+        <h4>Mistake 2: Shadowing Variables</h4>
+        <pre><code>let count = 0;
+function increment() {
+  let count = 0;  // ❌ Creates a NEW local variable — doesn't change the outer one!
+  count++;
+}
+increment();
+console.log(count); // Still 0!</code></pre>
+        <p>If you declare a variable with the <strong>same name inside a function</strong>, it "shadows" (hides) the outer variable. Remove the <code>let</code> inside the function if you want to modify the outer variable.</p>
+      </div>
+
+      <div class="common-mistake">
+        <h4>Mistake 3: Using an Element Before It Exists</h4>
+        <pre><code>&lt;head&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;  &lt;!-- ❌ Runs before the HTML body loads --&gt;
+&lt;/head&gt;</code></pre>
+        <p><strong>Fix:</strong> Put your <code>&lt;script&gt;</code> at the <strong>end of the body</strong>, or use the <code>defer</code> attribute: <code>&lt;script src="script.js" defer&gt;</code>.</p>
+      </div>
+
+      <!-- ==================== SECTION 11: INTERVIEW ==================== -->
+      <h2>11. Interview Perspective</h2>
+
+      <div class="interview-block">
+        <h4>What interviewers ask about functions &amp; events</h4>
+        <ol>
+          <li><strong>"What is the difference between a parameter and an argument?"</strong>
+            <br>Parameter = placeholder in the definition. Argument = actual value at call time.</li>
+          <li><strong>"What is hoisting?"</strong>
+            <br>Function declarations are "hoisted" — moved to the top of their scope before execution. You can call them before they appear in the code. Function expressions and arrow functions are NOT hoisted.</li>
+          <li><strong>"What happens if you call a function that doesn't return anything?"</strong>
+            <br>It returns <code>undefined</code>.</li>
+          <li><strong>"What is the difference between <code>addEventListener</code> and <code>onclick</code>?"</strong>
+            <br><code>addEventListener</code> lets you attach <strong>multiple</strong> handlers to the same event. <code>onclick</code> only allows <strong>one</strong> — the latest one overwrites previous ones. Always use <code>addEventListener</code>.</li>
+          <li><strong>"What does <code>e.preventDefault()</code> do?"</strong>
+            <br>Stops the browser's default behavior for that event (e.g., form submission reloading the page, link navigation).</li>
+          <li><strong>Tricky: "What does this code output?"</strong>
+<pre><code>const x = 10;
+function test() {
+  console.log(x);
+  const x = 20;
+}
+test();</code></pre>
+            Answer: <strong>ReferenceError!</strong> Due to the <strong>Temporal Dead Zone (TDZ)</strong>. The <code>const x = 20</code> inside the function shadows the outer <code>x</code>, but it can't be used before its declaration line. This is a scope + hoisting trap.</li>
+        </ol>
+      </div>
+
+      <!-- ==================== SECTION 12: BEST PRACTICES ==================== -->
+      <h2>12. Best Practices — How Professionals Write Functions</h2>
+      <ol>
+        <li><strong>Use arrow functions</strong> for callbacks and event handlers</li>
+        <li><strong>Use function declarations</strong> for top-level utility functions</li>
+        <li><strong>Name functions descriptively</strong> — <code>handleClick</code>, <code>calculateTotal</code>, <code>formatDate</code>, not <code>fn</code>, <code>doStuff</code>, <code>x</code></li>
+        <li><strong>Keep functions small</strong> — a function should do ONE thing. If it's doing 5 things, split it into 5 functions</li>
+        <li><strong>Always use <code>addEventListener</code></strong> — never use <code>onclick</code> attributes in HTML</li>
+        <li><strong>Always use <code>e.preventDefault()</code></strong> on form submit handlers</li>
+        <li><strong>Prefer <code>const</code> for function expressions</strong> — prevents accidental reassignment</li>
+        <li><strong>Use default parameters</strong> instead of checking for <code>undefined</code> manually</li>
+      </ol>
+
+      <!-- ==================== SECTION 13: REAL WORLD ==================== -->
+      <h2>13. Real-World Use Cases</h2>
+
+      <div class="real-world">
+        <h4>Where You'll See This in the Wild</h4>
+        <ul>
+          <li><strong>React:</strong> Every React component is a function. Every <code>onClick</code> handler is a function passed to an event listener under the hood.</li>
+          <li><strong>Next.js:</strong> Every page and API route is a function. Server Actions are async functions.</li>
+          <li><strong>Node.js / Express:</strong> Every route handler is a function: <code>app.get("/api/users", (req, res) => { ... })</code></li>
+          <li><strong>Array methods:</strong> <code>.map()</code>, <code>.filter()</code>, <code>.forEach()</code> all take a function as an argument (this is called a <strong>callback</strong>)</li>
+          <li><strong>Form validation:</strong> Every "Please enter a valid email" message is triggered by an event listener running a validation function</li>
+        </ul>
+      </div>
+
+      <!-- ==================== SECTION 14: QUIZ ==================== -->
+      <h2>14. Knowledge Check — Quiz</h2>
+      <div class="practice-zone">
+        <h3>Quiz: Functions &amp; Events (6 Questions)</h3>
+
+        <div class="quiz-container" data-quiz="multi-step">
+          <div class="quiz-progress-bar"><div class="quiz-progress-fill"></div></div>
+
+          <!-- Question 1 -->
+          <div class="quiz-step active" data-step="1">
+            <div class="quiz-question">What keyword is used to send a value back from a function?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="true">return — sends the result back and exits immediately</button>
+              <button class="quiz-option" data-correct="false">output — logs the result to the dev console</button>
+              <button class="quiz-option" data-correct="false">send — passes the value to the parent scope</button>
+              <button class="quiz-option" data-correct="false">yield — pauses the function execution state</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. <code>return</code> immediately terminates function execution and specifies the value returned to the caller.</div>
+            <div class="quiz-feedback incorrect"><code>return</code> is the keyword. Without an explicit <code>return</code>, a JavaScript function gives back <code>undefined</code>.</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="quiz-step" data-step="2">
+            <div class="quiz-question">What does <code>addEventListener</code> take as its SECOND argument?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="true">A function reference (the event handler callback)</button>
+              <button class="quiz-option" data-correct="false">The event name string like "click" or "submit"</button>
+              <button class="quiz-option" data-correct="false">The HTML element targeted for user interaction</button>
+              <button class="quiz-option" data-correct="false">A boolean value indicating passive listening</button>
+            </div>
+            <div class="quiz-feedback correct">Correct! First argument is the event name string (<code>"click"</code>), second is the callback function to execute.</div>
+            <div class="quiz-feedback incorrect">The second argument is the function (callback) that the browser calls when the event occurs. Pass its name without <code>()</code>!</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="quiz-step" data-step="3">
+            <div class="quiz-question">What value does a function return if it has NO return statement?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="true">undefined</button>
+              <button class="quiz-option" data-correct="false">null</button>
+              <button class="quiz-option" data-correct="false">0</button>
+              <button class="quiz-option" data-correct="false">false</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. Functions without an explicit <code>return</code> statement return <code>undefined</code> by default.</div>
+            <div class="quiz-feedback incorrect">In JavaScript, if no value is explicitly returned using the <code>return</code> keyword, the result is always <code>undefined</code>.</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 4 -->
+          <div class="quiz-step" data-step="4">
+            <div class="quiz-question">Which function syntax supports IMPLICIT return (no <code>return</code> keyword required)?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="true">Arrow function with single-expression body (no { })</button>
+              <button class="quiz-option" data-correct="false">Function declaration with standard block body</button>
+              <button class="quiz-option" data-correct="false">Function expression assigned to a const variable</button>
+              <button class="quiz-option" data-correct="false">All three function syntaxes support implicit return</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. <code>const add = (a, b) =&gt; a + b;</code> automatically returns <code>a + b</code> without braces or <code>return</code>.</div>
+            <div class="quiz-feedback incorrect">Only arrow functions without curly braces <code>{ }</code> perform an implicit return of the single expression inside.</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 5 -->
+          <div class="quiz-step" data-step="5">
+            <div class="quiz-question">What does <code>e.preventDefault()</code> do inside a form submit handler?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="true">Stops the browser from reloading the page</button>
+              <button class="quiz-option" data-correct="false">Prevents the user from typing inside inputs</button>
+              <button class="quiz-option" data-correct="false">Disables the submit button permanently</button>
+              <button class="quiz-option" data-correct="false">Clears all text inputs inside the form</button>
+            </div>
+            <div class="quiz-feedback correct">Correct. It prevents the default HTTP form submission reload so JavaScript can process input values directly.</div>
+            <div class="quiz-feedback incorrect">Browsers automatically reload the page on form submission. <code>e.preventDefault()</code> stops this default behavior so your JS can run.</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Question 6 -->
+          <div class="quiz-step" data-step="6">
+            <div class="quiz-question">Why is <code>button.addEventListener("click", handleClick())</code> WRONG?</div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="true">The () executes handleClick immediately when setup runs</button>
+              <button class="quiz-option" data-correct="false">addEventListener requires three parameters minimum</button>
+              <button class="quiz-option" data-correct="false">handleClick is not a valid callback function identifier</button>
+              <button class="quiz-option" data-correct="false">The event name "click" must be capitalized as "CLICK"</button>
+            </div>
+            <div class="quiz-feedback correct">Correct! <code>handleClick()</code> runs the function right away during registration. Omit <code>()</code> to pass the function reference!</div>
+            <div class="quiz-feedback incorrect">Adding <code>()</code> invokes the function right away instead of passing it as a handler for future clicks. Omit <code>()</code>!</div>
+            <button class="quiz-next-btn">Next →</button>
+          </div>
+
+          <!-- Results -->
+          <div class="quiz-step" data-step="results">
+            <div class="quiz-results-card">
+              <div class="quiz-score-circle">–</div>
+              <p><strong>Quiz Complete!</strong></p>
+              <p>Review any concepts you got wrong using the <a href="../reference/functions-and-events.html">Functions &amp; Events cheatsheet</a>.</p>
+              <button class="quiz-retry-btn">Retry Quiz</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SECTION 15: FILL IN THE BLANK ==================== -->
+      <h2>15. Retrieval Practice — Fill in the Blanks</h2>
+      <p>Write from memory. Effortful recall is how knowledge moves into long-term memory.</p>
+
+      <div class="fill-blank-exercise" data-answers='["arrow", "callback", "event", "preventDefault", "local", "undefined"]'>
+        <div class="fill-blank-line">
+          <span>/* 1. The modern, concise function syntax is called an _____ function. */</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>const add = (a, b) =&gt; a + b; // </span>
+          <input class="fill-blank-input" data-index="0" placeholder="___">
+        </div>
+
+        <div class="fill-blank-line" style="margin-top: 1rem;">
+          <span>/* 2. A function passed into addEventListener is called a _____ function. */</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>button.addEventListener("click", </span>
+          <input class="fill-blank-input" data-index="1" placeholder="___">
+          <span>);</span>
+        </div>
+
+        <div class="fill-blank-line" style="margin-top: 1rem;">
+          <span>/* 3. The browser automatically passes an _____ object to the handler. */</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>button.addEventListener("click", (</span>
+          <input class="fill-blank-input" data-index="2" placeholder="___">
+          <span>) =&gt; {});</span>
+        </div>
+
+        <div class="fill-blank-line" style="margin-top: 1rem;">
+          <span>/* 4. To prevent page reload on submit, call e._____() */</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>e.</span>
+          <input class="fill-blank-input" data-index="3" placeholder="___">
+          <span>();</span>
+        </div>
+
+        <div class="fill-blank-line" style="margin-top: 1rem;">
+          <span>/* 5. Variables declared inside a function have _____ scope. */</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>// Scope restricted to inside function → </span>
+          <input class="fill-blank-input" data-index="4" placeholder="___">
+        </div>
+
+        <div class="fill-blank-line" style="margin-top: 1rem;">
+          <span>/* 6. A function without a return statement gives back _____ */</span>
+        </div>
+        <div class="fill-blank-line">
+          <span>// Default function return value → </span>
+          <input class="fill-blank-input" data-index="5" placeholder="___">
+        </div>
+
+        <button class="fill-blank-check-btn">Check Answers</button>
+        <div class="fill-blank-feedback"></div>
+      </div>
+
+      <!-- ==================== SECTION 16: PRACTICE QUESTIONS ==================== -->
+      <h2>16. Practice Questions (Easy → Hard)</h2>
+      <p>Do NOT look at answers. Write the code yourself, run it, and verify.</p>
+      <ol class="practice-list">
+        <li>Write a function <code>square</code> that takes a number and returns its square. <span class="difficulty easy">Easy</span></li>
+        <li>Write an arrow function <code>isEven</code> that returns <code>true</code> if a number is even, <code>false</code> otherwise. <span class="difficulty easy">Easy</span></li>
+        <li>Write a function <code>greetUser</code> with a default parameter so that <code>greetUser()</code> returns <code>"Hello, Guest!"</code>. <span class="difficulty easy">Easy</span></li>
+        <li>Create a button in HTML. When clicked, it changes its own text to "Clicked!". <span class="difficulty easy">Easy</span></li>
+        <li>Create an input field and a paragraph. As the user types, the paragraph shows a live character count. <span class="difficulty medium">Medium</span></li>
+        <li>Write a function <code>max</code> that takes two numbers and returns the larger one. Do NOT use <code>Math.max</code>. <span class="difficulty medium">Medium</span></li>
+        <li>Create a "Toggle Dark Mode" button. Clicking it adds/removes a class <code>"dark"</code> on the <code>&lt;body&gt;</code> tag. <span class="difficulty medium">Medium</span></li>
+        <li>Write a function <code>factorial</code> that calculates the factorial of a number using a loop. <code>factorial(5)</code> should return <code>120</code>. <span class="difficulty medium">Medium</span></li>
+        <li>Build a mini calculator: two input fields, four buttons (+, −, ×, ÷), and a result display. Each button calls a calculation function and updates the result. <span class="difficulty hard">Hard</span></li>
+        <li>Create a password input with a "Show/Hide" toggle button. When clicked, it switches the input type between <code>"password"</code> and <code>"text"</code>. <span class="difficulty hard">Hard</span></li>
+      </ol>
+
+      <!-- ==================== SECTION 17: MINI PROJECT ==================== -->
+      <h2>17. Mini Project — Interactive Profile Card</h2>
+
+      <div class="step-walkthrough">
+        <h4>🛠️ Build Challenge: Make Your Portfolio Card Interactive</h4>
+        <p>Take the profile card you built in Lesson 9 (using the data → template → inject pattern) and upgrade it with functions and events:</p>
+        <ol>
+          <li><strong>Create a function</strong> called <code>renderProfile</code> that takes <code>name</code>, <code>focus</code>, and <code>skills</code> as parameters, builds the template literal HTML, and returns it.</li>
+          <li><strong>Create a form</strong> with three input fields: Name, Focus, and Skills (comma-separated).</li>
+          <li><strong>Add a "Generate Card" button.</strong> When the form is submitted:
+            <ul>
+              <li>Call <code>e.preventDefault()</code></li>
+              <li>Read the values from the input fields</li>
+              <li>Call <code>renderProfile()</code> with those values</li>
+              <li>Inject the returned HTML into the page using <code>.innerHTML</code></li>
+            </ul>
+          </li>
+          <li><strong>Add live preview:</strong> As the user types in the "Name" field, show a live greeting above the form.</li>
+          <li><strong>Add validation:</strong> If the name is empty, show an error message instead of generating the card.</li>
+        </ol>
+      </div>
+
+      <div class="under-the-hood">
+        <h4>What This Project Teaches</h4>
+        <ol>
+          <li><strong>Functions with parameters and return values</strong> — <code>renderProfile</code> takes data in, produces HTML out</li>
+          <li><strong>Event listeners</strong> — <code>"submit"</code> on the form, <code>"input"</code> on the name field</li>
+          <li><strong><code>e.preventDefault()</code></strong> — stop the form from reloading</li>
+          <li><strong>Reading user input</strong> — <code>inputElement.value</code></li>
+          <li><strong>The data → template → inject pattern</strong> — reinforcing the React mental model</li>
+        </ol>
+        <p>This is literally how React forms work, minus the JSX syntax. If you can build this, you understand the core pattern of 90% of web applications.</p>
+      </div>
+
+      <!-- ==================== SECTION 18: SUMMARY ==================== -->
+      <h2>18. Lesson Summary</h2>
+      <ol>
+        <li>A <strong>function</strong> is a reusable block of code with a name, parameters, a body, and a return value</li>
+        <li>Three ways to create functions: <strong>declaration</strong>, <strong>expression</strong>, <strong>arrow function</strong> (use arrow for most things)</li>
+        <li><strong>Parameters</strong> are placeholders; <strong>arguments</strong> are the actual values you pass</li>
+        <li><strong>Default parameters</strong> provide fallback values when arguments are missing</li>
+        <li><strong><code>return</code></strong> sends a value back. Without it, you get <code>undefined</code></li>
+        <li><strong>Scope</strong>: functions can see out (access globals), but the outside cannot see in (local variables are private)</li>
+        <li><strong>Events</strong> are things that happen in the browser (click, input, submit, keydown)</li>
+        <li><strong><code>addEventListener</code></strong> is the right way to wire a function to an event</li>
+        <li>Pass the function <strong>by name</strong> (no parentheses): <code>addEventListener("click", handler)</code></li>
+        <li>The <strong>event object</strong> (<code>e</code>) gives you details about what happened</li>
+        <li><strong><code>e.preventDefault()</code></strong> stops the browser's default action (essential for forms)</li>
+      </ol>
+
+      <!-- ==================== SECTION 19: QUICK REVISION ==================== -->
+      <h2>19. Quick Revision Notes (5-Minute Review)</h2>
+      <div class="key-concept">
+        <h4>Functions Cheat Sheet</h4>
+        <pre><code>// Declaration (hoisted)
+function add(a, b) { return a + b; }
+
+// Arrow (modern, preferred)
+const add = (a, b) => a + b;
+
+// Default parameter
+const greet = (name = "Guest") => `Hi, ${name}`;
+
+// Functions return undefined if no return keyword</code></pre>
+      </div>
+      <div class="key-concept">
+        <h4>Events Cheat Sheet</h4>
+        <pre><code>// Attach event
+element.addEventListener("click", handler);
+
+// Inline arrow
+button.addEventListener("click", (e) => {
+  e.preventDefault();
+  console.log(e.target);
+});
+
+// Common events: click, input, submit, keydown, change
+// NEVER use handleClick() with () in addEventListener!</code></pre>
+      </div>
+
+      <!-- ==================== SECTION 20: CHALLENGE ==================== -->
+      <h2>20. Challenge — Combine Functions + Events + Lesson 9</h2>
+      <div class="callout warning">
+        <strong>⚠️ Coding Challenge</strong>
+        <p>Build a <strong>"Grade Calculator"</strong> page:</p>
+        <ol>
+          <li>Create a form with 5 input fields for subject marks (out of 100 each).</li>
+          <li>Write a function <code>calculateAverage</code> that takes 5 numbers and returns the average.</li>
+          <li>Write a function <code>getGrade</code> that takes an average and returns a letter grade (A+ for 90+, A for 80+, B for 70+, C for 60+, F otherwise).</li>
+          <li>When the form is submitted, calculate the average and grade, then display both on the page using template literals.</li>
+          <li>Add live preview: as the user types marks, show the running total of entered subjects.</li>
+          <li>Validate: all marks must be between 0 and 100. Show an error for invalid input.</li>
+        </ol>
+        <p>This challenge tests: <strong>functions with parameters & return</strong>, <strong>arrow functions</strong>, <strong>addEventListener</strong>, <strong>e.preventDefault()</strong>, <strong>template literals</strong>, <strong>conditionals</strong>, and <strong>validation</strong>.</p>
+      </div>
+
+      <!-- ==================== COMPREHENSION CHECK ==================== -->
+      <h2>21. Comprehension Check — Answer These Before Moving On</h2>
+      <ol>
+        <li>In your own words, what is the difference between defining a function and calling a function?</li>
+        <li>Why do arrow functions NOT have their own <code>this</code>? (Hint: think about what would happen inside an event handler inside an object method.)</li>
+        <li>If you write <code>addEventListener("click", myFunc())</code> instead of <code>addEventListener("click", myFunc)</code>, what happens and why?</li>
+        <li>What is the call stack, and why does JavaScript need it?</li>
+        <li>Why do we always call <code>e.preventDefault()</code> in form submit handlers?</li>
+      </ol>
+
+      <p><strong>Primary Sources:</strong> <a href="https://javascript.info/function-basics" target="_blank">javascript.info: Functions</a> is the best free deep-dive on function mechanics. <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events" target="_blank">MDN: Introduction to events</a> is the authoritative reference for event handling.</p>
+
+      <p><em>Finished the build? Type <code>/teach</code> and tell me what you built. I'll review your functions, event handlers, and the form validation pattern. After this, we move on to <strong>control flow: conditionals, comparison operators, and logical operators</strong> — where your code starts making decisions.</em></p>
+
+      <div class="callout tip">
+        <strong>💬 Questions? Ask your teacher.</strong>
+        Functions, arrow functions, scope, addEventListener, the event object, e.preventDefault() — if anything feels fuzzy, ask me now. Type your question or paste your code and I'll explain what's happening. Better yet: break something in the playground above and show me the error. Debugging is the fastest way to learn.
+      </div>
+    </main>
+
+    <footer class="navigation-footer">
+      <a href="0009-javascript-foundations.html">← Lesson 9: JavaScript Foundations</a>
+      <a href="0011-conditionals-and-logic.html">Lesson 11: Conditionals &amp; Logic →</a>
+    </footer>
+  </div>
+</body>
+</html>

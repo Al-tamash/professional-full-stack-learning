@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS Reference: Conditionals &amp; Logic</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    body { font-family: var(--font-sans); padding: 2rem; max-width: 900px; margin: 0 auto; line-height: 1.6; }
+    h1 { color: var(--accent); border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; }
+    .ref-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1.5rem; }
+    code { font-family: var(--font-mono); background: #f1f5f9; padding: 0.2rem 0.4rem; border-radius: 4px; }
+    pre code { display: block; padding: 1rem; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>Quick Reference: Conditionals &amp; Logic in JavaScript</h1>
+  
+  <div class="ref-card">
+    <h2>1. Strict vs Loose Equality</h2>
+    <ul>
+      <li><code>===</code> Strict Equality (Checks Value + Type) — <strong>Always use this!</strong></li>
+      <li><code>!==</code> Strict Inequality</li>
+      <li><code>==</code> Loose Equality (Coerces Types) — <em>Avoid!</em></li>
+    </ul>
+  </div>
+
+  <div class="ref-card">
+    <h2>2. The 8 Falsy Values in JavaScript</h2>
+    <p>Only these 8 values evaluate to <code>false</code> in boolean context:</p>
+    <code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>.
+    <p><em>Everything else is Truthy! (Including <code>[]</code> and <code>{}</code>)</em></p>
+  </div>
+
+  <div class="ref-card">
+    <h2>3. Logical &amp; Fallback Operators</h2>
+    <ul>
+      <li><code>&amp;&amp;</code> (AND): Short-circuits on first falsy value.</li>
+      <li><code>||</code> (OR): Short-circuits on first truthy value.</li>
+      <li><code>??</code> (Nullish Coalescing): Returns right side ONLY if left side is <code>null</code> or <code>undefined</code>. Keeps <code>0</code> and <code>""</code>!</li>
+      <li><code>? :</code> (Ternary): <code>condition ? ifTrue : ifFalse</code></li>
+    </ul>
+  </div>
+
+  <div class="ref-card">
+    <h2>4. Clean Code: Guard Clauses Pattern</h2>
+    <pre><code>function processOrder(order) {
+  if (!order) return { error: "No order" };
+  if (!order.paymentReceived) return { error: "Unpaid" };
+  
+  // Happy Path
+  shipItem(order);
+  return { success: true };
+}</code></pre>
+  </div>
+</body>
+</html>

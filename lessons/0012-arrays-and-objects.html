@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 12: Arrays &amp; Objects — Storing Groups of Data</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/quiz.js" defer></script>
+  <script src="../assets/fill-blank.js" defer></script>
+  <script src="../assets/js-playground.js" defer></script>
+  <style>
+    .simple-english-note {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+    .index-strip {
+      display: flex;
+      gap: 0.5rem;
+      margin: 1.25rem 0;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .index-cell {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.5rem 0.75rem;
+      text-align: center;
+      min-width: 60px;
+    }
+    .index-cell .idx {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+    .index-cell.first {
+      border-color: var(--accent);
+      border-width: 2px;
+    }
+  </style>
+</head>
+<body>
+  <header class="lesson-header">
+    <div class="container">
+      <div class="lesson-badge">Phase 3: JavaScript • Lesson 12</div>
+      <h1>Arrays &amp; Objects — Storing Groups of Data</h1>
+      <p class="lesson-subtitle">Learn to store many values in one place, and give each value a name. This is how real apps hold lists of users, products, and messages.</p>
+      <nav class="lesson-nav">
+        <a href="0011-conditionals-and-logic.html">← Lesson 11: Conditionals &amp; Logic</a>
+        <a href="../index.html">Course Index</a>
+        <a href="../reference/arrays-and-objects.html">Reference Sheet →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- SIMPLE ENGLISH NOTE -->
+    <section class="lesson-section">
+      <div class="simple-english-note">
+        <strong>A note on this lesson.</strong>
+        This lesson uses short sentences and plain words. Each sentence has one idea. This makes the ideas easy to hold in your head. Code samples stay in normal JavaScript, because code has its own fixed grammar.
+      </div>
+    </section>
+
+    <!-- SECTION 1: LEARNING OBJECTIVE -->
+    <section class="lesson-section">
+      <h2>1. Learning Objective</h2>
+      <p>So far, you stored one value in one variable. Real apps do not work that way. Real apps store <strong>many</strong> values at once.</p>
+      <p>A list of products. A list of users. A list of chat messages. You need a way to hold groups of data.</p>
+      <p>By the end of this lesson, you will be able to:</p>
+      <ul>
+        <li>Explain what an <strong>array</strong> is, in your own words.</li>
+        <li>Create an array. Read a value from an array. Add a value. Remove a value.</li>
+        <li>Explain what an <strong>object</strong> is, in your own words.</li>
+        <li>Read and change a value inside an object, using two different ways.</li>
+        <li>Build an <strong>array of objects</strong>. This is the pattern real apps use most.</li>
+        <li>Loop through an array with <code>for...of</code>, to visit every item.</li>
+      </ul>
+
+      <div class="real-world-callout">
+        <h4>💡 Why this matters</h4>
+        <p>Open any real API response. It looks like this:</p>
+        <pre><code>[
+  { "id": 1, "name": "Altamash", "role": "Developer" },
+  { "id": 2, "name": "Sara", "role": "Designer" }
+]</code></pre>
+        <p>That is an <strong>array of objects</strong>. A database table looks the same way in your code. React lists, Express API responses, and MongoDB documents all use this shape. Learn this pattern once. Use it everywhere.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: QUICK REVISION -->
+    <section class="lesson-section">
+      <h2>2. Quick Revision</h2>
+      <p>Here is a short review of terms you already know. You will need them today.</p>
+      <table class="concept-table">
+        <thead>
+          <tr>
+            <th>Term</th>
+            <th>Meaning</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Variable</strong></td>
+            <td>A name that holds one value.</td>
+            <td><code>const name = "Sara";</code></td>
+          </tr>
+          <tr>
+            <td><strong>String</strong></td>
+            <td>Text, inside quotes.</td>
+            <td><code>"hello"</code></td>
+          </tr>
+          <tr>
+            <td><strong>Number</strong></td>
+            <td>A digit value, no quotes.</td>
+            <td><code>42</code></td>
+          </tr>
+          <tr>
+            <td><strong>Boolean</strong></td>
+            <td>Only two values exist: <code>true</code> or <code>false</code>.</td>
+            <td><code>true</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION 3: ARRAYS -->
+    <section class="lesson-section">
+      <h2>3. Arrays — An Ordered List of Values</h2>
+      <p>An <strong>array</strong> is a list. It holds many values in one variable. The order stays fixed, unless you change it.</p>
+      <p>You write an array with square brackets <code>[ ]</code>. You separate each value with a comma.</p>
+      <pre><code>const fruits = ["apple", "banana", "mango"];</code></pre>
+      <p>This one line replaces three separate variables. It is shorter. It is easier to loop over. It matches how real data looks.</p>
+
+      <h3>3.1 Each Item Has a Position</h3>
+      <p>Every item in an array has a position. This position is called an <strong>index</strong>. The first index is <code>0</code>, not <code>1</code>. This is called <strong>zero-based indexing</strong>. (<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections" target="_blank">MDN: Indexed collections</a>)</p>
+
+      <div class="index-strip">
+        <div class="index-cell first"><span class="idx">index 0</span>"apple"</div>
+        <div class="index-cell"><span class="idx">index 1</span>"banana"</div>
+        <div class="index-cell"><span class="idx">index 2</span>"mango"</div>
+      </div>
+
+      <p>You read an item with square brackets and its index.</p>
+      <pre><code>console.log(fruits[0]); // "apple"
+console.log(fruits[2]); // "mango"
+console.log(fruits[5]); // undefined — no item there</code></pre>
+
+      <div class="callout warning">
+        <strong>⚠️ Common Mistake</strong>
+        <p>The last index is not the array length. It is the length minus one. An array with 3 items has index positions 0, 1, and 2. There is no index 3.</p>
+      </div>
+
+      <h3>3.2 Array Length</h3>
+      <p>Use <code>.length</code> to count the items in an array.</p>
+      <pre><code>console.log(fruits.length); // 3</code></pre>
+
+      <h3>3.3 Add and Remove Items</h3>
+      <p>Use <code>.push()</code> to add an item to the end. Use <code>.pop()</code> to remove the last item.</p>
+      <pre><code>const fruits = ["apple", "banana"];
+fruits.push("mango");   // ["apple", "banana", "mango"]
+fruits.pop();            // ["apple", "banana"]</code></pre>
+
+      <div class="vocabulary-box">
+        <h4>Vocabulary — Arrays</h4>
+        <div class="vocabulary-grid">
+          <div class="vocabulary-item">
+            <div class="word">Array</div>
+            <div class="meaning">An ordered list of values, written with <code>[ ]</code></div>
+          </div>
+          <div class="vocabulary-item">
+            <div class="word">Element / Item</div>
+            <div class="meaning">One value stored inside an array</div>
+          </div>
+          <div class="vocabulary-item">
+            <div class="word">Index</div>
+            <div class="meaning">The position of an item, starting at <code>0</code></div>
+          </div>
+          <div class="vocabulary-item">
+            <div class="word">.length</div>
+            <div class="meaning">A count of how many items are in the array</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: OBJECTS -->
+    <section class="lesson-section">
+      <h2>4. Objects — Named Values</h2>
+      <p>An array uses position to find a value. Sometimes position is not clear enough. You want a <strong>name</strong> instead.</p>
+      <p>An <strong>object</strong> stores values under names. Each name is called a <strong>key</strong>. Each stored value is called that key's <strong>value</strong>. Together, one key and its value form a <strong>property</strong>. (<a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Object_basics" target="_blank">MDN: JavaScript object basics</a>)</p>
+      <p>You write an object with curly braces <code>{ }</code>.</p>
+      <pre><code>const user = {
+  name: "Altamash",
+  age: 25,
+  isStudent: true
+};</code></pre>
+
+      <h3>4.1 Reading a Property — Two Ways</h3>
+      <p>Dot notation is the common way. You write a dot, then the key name.</p>
+      <pre><code>console.log(user.name); // "Altamash"
+console.log(user.age);  // 25</code></pre>
+      <p>Bracket notation uses square brackets and a string. Use this when the key name is stored in a variable, or has a space in it.</p>
+      <pre><code>console.log(user["name"]); // "Altamash"
+
+const key = "age";
+console.log(user[key]); // 25 — key name comes from a variable</code></pre>
+
+      <h3>4.2 Changing a Property</h3>
+      <pre><code>user.age = 26;          // update an existing property
+user.city = "Mumbai";   // add a new property</code></pre>
+
+      <h3>4.3 Objects Inside Objects</h3>
+      <p>A property's value can be another object. This is called <strong>nesting</strong>. Chain the dots to reach a deep value.</p>
+      <pre><code>const user = {
+  name: "Altamash",
+  address: {
+    city: "Mumbai",
+    zip: "400001"
+  }
+};
+
+console.log(user.address.city); // "Mumbai"</code></pre>
+
+      <div class="vocabulary-box">
+        <h4>Vocabulary — Objects</h4>
+        <div class="vocabulary-grid">
+          <div class="vocabulary-item">
+            <div class="word">Object</div>
+            <div class="meaning">A set of named values, written with <code>{ }</code></div>
+          </div>
+          <div class="vocabulary-item">
+            <div class="word">Key</div>
+            <div class="meaning">The name given to a stored value</div>
+          </div>
+          <div class="vocabulary-item">
+            <div class="word">Property</div>
+            <div class="meaning">One key and its value, together</div>
+          </div>
+          <div class="vocabulary-item">
+            <div class="word">Dot notation</div>
+            <div class="meaning"><code>object.key</code> — the common way to read a value</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ARRAYS OF OBJECTS -->
+    <section class="lesson-section">
+      <h2>5. The Real-World Pattern: an Array of Objects</h2>
+      <p>Most real data is a list of records. Each record has named fields. This means: an <strong>array</strong> that holds <strong>objects</strong>.</p>
+      <pre><code>const contacts = [
+  { name: "Sara",  phone: "555-0101" },
+  { name: "Kabir", phone: "555-0192" },
+  { name: "Meera", phone: "555-0133" }
+];</code></pre>
+      <p>Read one record by its index. Then read a field on that record with a dot.</p>
+      <pre><code>console.log(contacts[0]);       // { name: "Sara", phone: "555-0101" }
+console.log(contacts[0].name);  // "Sara"
+console.log(contacts[1].phone); // "555-0192"</code></pre>
+
+      <div class="callout tip">
+        <strong>💡 Say the shape out loud</strong>
+        <p>"An array of objects" is not just a phrase. It is the shape of almost every list you will build: a product catalog, a user list, a to-do list, a set of blog posts. Learn to spot this shape on sight.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 6: LOOPING THROUGH AN ARRAY -->
+    <section class="lesson-section">
+      <h2>6. Visiting Every Item — the <code>for...of</code> Loop</h2>
+      <p>Reading <code>contacts[0]</code>, then <code>contacts[1]</code>, then <code>contacts[2]</code> by hand does not scale. A list of 1,000 contacts needs a better way.</p>
+      <p>A <code>for...of</code> loop visits every item in an array, one at a time. Give the current item a temporary name.</p>
+      <pre><code>const contacts = [
+  { name: "Sara",  phone: "555-0101" },
+  { name: "Kabir", phone: "555-0192" }
+];
+
+for (const contact of contacts) {
+  console.log(contact.name);
+}
+// Sara
+// Kabir</code></pre>
+      <p><code>contact</code> is a name you choose. On each pass through the loop, it holds the next item in the array. (<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of" target="_blank">MDN: for...of</a>)</p>
+
+      <div class="callout info">
+        <strong>📝 A preview, not the full picture</strong>
+        <p>This is the smallest loop you need today. The next lesson covers array methods like <code>.map()</code>, <code>.filter()</code>, and <code>.forEach()</code>. Those methods do more work in less code, and React uses <code>.map()</code> constantly. For now, <code>for...of</code> is enough to read every item in a list.</p>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PLAYGROUND -->
+    <section class="lesson-section">
+      <h2>7. Try It Yourself</h2>
+      <p>Change the values below. Add a contact with <code>.push()</code>. Run the code again. Watch the loop pick up your new item.</p>
+      <div class="js-playground" data-reset='const contacts = [
+  { name: "Sara", phone: "555-0101" },
+  { name: "Kabir", phone: "555-0192" },
+  { name: "Meera", phone: "555-0133" }
+];
+
+console.log("Total contacts:", contacts.length);
+
+for (const contact of contacts) {
+  console.log(contact.name, "-", contact.phone);
+}
+
+// Try adding a new contact, then run again:
+contacts.push({ name: "You", phone: "555-0000" });
+console.log("New total:", contacts.length);'>
+        <div class="jsp-wrapper">
+          <div class="jsp-editor-row">
+            <pre class="jsp-line-numbers" aria-hidden="true"></pre>
+            <textarea class="jsp-editor" spellcheck="false" aria-label="JavaScript editor"></textarea>
+          </div>
+          <div class="jsp-toolbar">
+            <button class="jsp-run-btn" title="Run (Ctrl + Enter)">▶ Run</button>
+            <button class="jsp-reset-btn" title="Reset to starter code">↺ Reset</button>
+            <span class="jsp-hint">Ctrl + Enter to run</span>
+          </div>
+          <pre class="jsp-console" aria-label="Console output"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: PRACTICE QUESTIONS -->
+    <section class="lesson-section">
+      <h2>8. Practice Questions</h2>
+      <p>Answer these in your head, or write them down. Ask your teacher if any answer feels unsure.</p>
+      <ol>
+        <li>What index holds the first item in an array?</li>
+        <li>Given <code>const nums = [10, 20, 30];</code>, what does <code>nums[1]</code> return?</li>
+        <li>Given the same array, what does <code>nums.length</code> return?</li>
+        <li>What method adds one item to the end of an array?</li>
+        <li>What are the two ways to read a property on an object?</li>
+        <li>Given <code>const user = { name: "Sara" };</code>, how do you add a new property called <code>age</code> with value <code>30</code>?</li>
+        <li>What do we call an array that holds objects instead of plain values?</li>
+        <li>What loop visits every item in an array, one at a time?</li>
+      </ol>
+    </section>
+
+    <!-- SECTION 9: BUILD CHALLENGE -->
+    <section class="lesson-section">
+      <h2>9. Build Challenge — a Contact List</h2>
+      <div class="callout warning">
+        <strong>🏆 Challenge</strong>
+        <p>Open a fresh JavaScript file, or use the playground above. Build this:</p>
+        <ol>
+          <li>Create an array called <code>contacts</code>. Add three objects. Give each object a <code>name</code> and an <code>email</code>.</li>
+          <li>Use <code>console.log</code> to print the <code>name</code> of the second contact, using its index.</li>
+          <li>Write a <code>for...of</code> loop. Print each contact as one line: <code>"Sara — sara@example.com"</code>.</li>
+          <li>Use <code>.push()</code> to add a fourth contact. Run your loop again. Confirm the new contact appears.</li>
+        </ol>
+        <p>Finished the build? Type <code>/teach</code> and tell me what you built. I will check your array, your object shape, and your loop.</p>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE QUIZ & FILL-BLANK -->
+    <section class="lesson-section">
+      <h2>10. Interactive Self-Assessment</h2>
+
+      <h3>Concept Quiz</h3>
+      <div id="lesson-quiz"></div>
+      <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          if (window.QuizWidget) {
+            new QuizWidget("#lesson-quiz", [
+              {
+                question: "What is the index of the first item in a JavaScript array?",
+                options: ["1", "0", "-1", "first"],
+                correct: 1,
+                explanation: "JavaScript arrays use zero-based indexing. The first item always sits at index 0."
+              },
+              {
+                question: "Which symbol pair creates an object literal?",
+                options: ["[ ]", "( )", "{ }", "< >"],
+                correct: 2,
+                explanation: "Curly braces { } create an object. Square brackets [ ] create an array."
+              },
+              {
+                question: "Given contacts[0].name, what does this read?",
+                options: ["The array length", "The name field on the first object", "The first array", "An error"],
+                correct: 1,
+                explanation: "contacts[0] reads the first object in the array. .name then reads the name field on that object."
+              }
+            ]);
+          }
+        });
+      </script>
+
+      <h3 style="margin-top: 2rem;">Fill-in-the-Blank Practice</h3>
+      <div id="fill-blank-exercise"></div>
+      <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          if (window.FillInTheBlank) {
+            new FillInTheBlank("#fill-blank-exercise", [
+              {
+                sentence: "An array stores a list of values inside ___ brackets.",
+                answer: "square",
+                hint: "The shape is [ ]"
+              },
+              {
+                sentence: "An object stores named values inside ___ braces.",
+                answer: "curly",
+                hint: "The shape is { }"
+              },
+              {
+                sentence: "A loop that visits every item in an array, one at a time, is written as for...___.",
+                answer: "of",
+                hint: "Two letters"
+              }
+            ]);
+          }
+        });
+      </script>
+    </section>
+
+    <!-- SECTION 11: SUMMARY -->
+    <section class="lesson-section">
+      <h2>11. Lesson Summary</h2>
+      <ul>
+        <li>An <strong>array</strong> is an ordered list. Access items by <strong>index</strong>, starting at <code>0</code>.</li>
+        <li>An <strong>object</strong> is a set of named values. Access a value by its <strong>key</strong>, using a dot or brackets.</li>
+        <li>An <strong>array of objects</strong> is the shape of most real-world data: user lists, product lists, API responses.</li>
+        <li>A <code>for...of</code> loop visits every item in an array without repeating code.</li>
+      </ul>
+
+      <div class="key-concept">
+        <h4>Quick Revision — Copy/Paste Patterns</h4>
+        <pre><code>// Array
+const list = ["a", "b", "c"];
+list[0];          // "a"
+list.length;      // 3
+list.push("d");   // add to end
+list.pop();       // remove from end
+
+// Object
+const item = { key: "value" };
+item.key;         // dot notation
+item["key"];      // bracket notation
+
+// Array of objects
+const rows = [{ id: 1 }, { id: 2 }];
+rows[0].id;       // 1
+
+// Loop
+for (const row of rows) {
+  console.log(row.id);
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- SECTION 12: PRIMARY SOURCES & NEXT STEP -->
+    <section class="lesson-section">
+      <h2>12. Primary Sources &amp; Next Step</h2>
+      <p>Read these two MDN pages this week. They are the source of truth for everything in this lesson:</p>
+      <ul>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections" target="_blank">MDN: Indexed collections (Arrays)</a></li>
+        <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Object_basics" target="_blank">MDN: JavaScript object basics</a></li>
+      </ul>
+      <p>Next lesson: <strong>Array Methods</strong> — <code>.map()</code>, <code>.filter()</code>, and <code>.reduce()</code>. These build directly on the array shape you learned today, and they are the exact tool React uses to render lists on screen.</p>
+
+      <div class="callout tip">
+        <strong>💬 Questions? Ask your teacher.</strong>
+        Arrays, objects, index vs. key, dot vs. bracket notation — if anything feels unclear, ask me now. Paste your code from the build challenge and I will check it line by line.
+      </div>
+    </section>
+  </main>
+
+  <footer class="lesson-footer">
+    <div class="container">
+      <p>Professional Full Stack Web Development Curriculum • Altamash Learning Workspace</p>
+    </div>
+  </footer>
+</body>
+</html>
